@@ -119,3 +119,4 @@ ADDITIONAL_TOOL_SEO['color-palette'] = {
 }
 
 print("additional_tools_seo module loaded base templates.")
+

@@ -55,3 +55,4 @@ IMAGE_FAQS = {
         ("Can I download the thumbnail directly?", "Yes, one-click download buttons allow you to save the thumbnail graphic in high definition.")
     ]
 }
+
