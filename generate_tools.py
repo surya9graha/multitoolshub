@@ -42,7 +42,7 @@ tools_data = {
         "leap-year", "timezone-converter", "date-formatter"
     ],
     "web": [
-        "html-preview", "markdown-converter", "url-shortener", "yt-thumbnail-downloader", "youtube-video-downloader", "favicon-generator",
+        "html-preview", "markdown-converter", "url-shortener", "yt-thumbnail-downloader", "youtube-metadata-inspector", "favicon-generator",
         "website-status", "dns-lookup", "source-viewer", "favicon-grabber"
     ],
     "misc": [
@@ -3648,7 +3648,7 @@ for category, tools in tools_data.items():
             current_input = INPUT_TEXT_DIFF
         elif tool_name == "regex-tester":
             current_input = INPUT_REGEX_TESTER
-        elif tool_name == "youtube-video-downloader":
+        elif tool_name == "youtube-metadata-inspector":
             current_input = INPUT_YOUTUBE_DOWNLOADER
         elif tool_name == "percentage-calc":
             current_input = INPUT_PERCENTAGE_CALC
