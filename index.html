@@ -17,19 +17,31 @@
     <meta name="description" content="Access 100+ free online tools for image editing, PDF, AI writing, SEO, and productivity. Fast, secure, and mobile-friendly.">
     <link rel="canonical" href="https://www.multitoolshub.co.in/index.html">
     
-    <!-- Google Fonts -->
+    <!-- Google Fonts & CDN Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
-    <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Style -->
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+
+    <!-- Preload Critical Above-The-Fold LCP Image -->
+    <link rel="preload" href="assets/img/app_icon_160.webp" as="image" type="image/webp" fetchpriority="high">
+
+    <!-- Non-render-blocking Google Fonts -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@700;800&display=swap"></noscript>
+
+    <!-- Non-render-blocking FontAwesome -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+
+    <!-- Core Stylesheets -->
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/ads.css">
 
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1356057643477835" crossorigin="anonymous"></script>
-  <script src="https://www.google.com/recaptcha/enterprise.js?render=6Lcrj_EsAAAAANplwbZm6dfMCWoiSVmwDLRytvie"></script>
+    <script async defer src="https://www.google.com/recaptcha/enterprise.js?render=6Lcrj_EsAAAAANplwbZm6dfMCWoiSVmwDLRytvie"></script>
 </head>
 
 <body data-theme="dark">
@@ -58,7 +70,10 @@
                     <div class="app-promo-inner">
                         <div class="app-promo-content">
                             <div class="app-icon-wrapper">
-                                <img src="icon.png.png" onerror="this.src='https://raw.githubusercontent.com/surya9graha/multitoolshub/main/icon.png'" alt="MultiToolsHub App Icon" class="app-icon">
+                                <picture>
+                                    <source srcset="assets/img/app_icon_160.webp" type="image/webp">
+                                    <img src="assets/img/app_icon_160.png" width="80" height="80" alt="MultiToolsHub App Icon" class="app-icon" fetchpriority="high" decoding="async">
+                                </picture>
                             </div>
                             <div class="app-promo-text">
                                 <h2>MultiToolsHub App</h2>
@@ -81,7 +96,10 @@
                         <div class="app-promo-mockup">
                             <div class="phone-mockup">
                                 <div class="phone-screen">
-                                    <img src="icon.png.png" onerror="this.src='https://raw.githubusercontent.com/surya9graha/multitoolshub/main/icon.png'" alt="App Preview" style="width: 70px;">
+                                    <picture>
+                                        <source srcset="assets/img/app_icon_160.webp" type="image/webp">
+                                        <img src="assets/img/app_icon_160.png" width="70" height="70" alt="App Preview" loading="lazy" decoding="async" style="width: 70px; height: 70px; border-radius: 16px;">
+                                    </picture>
                                     <h3 style="color: #333; margin-top: 15px; font-size: 1.1rem;">MultiToolsHub</h3>
                                     <p style="color: #666; font-size: 0.9rem;">Your all-in-one toolkit</p>
                                 </div>
@@ -95,7 +113,10 @@
                     <div class="app-promo-inner">
                         <div class="app-promo-content">
                             <div class="app-icon-wrapper">
-                                <img src="assets/img/doc_scanner_icon.png" alt="Doc Scanner Pro App Icon" class="app-icon" style="border: 1px solid #e0e0e0;">
+                                <picture>
+                                    <source srcset="assets/img/doc_scanner_icon_160.webp" type="image/webp">
+                                    <img src="assets/img/doc_scanner_icon_160.png" width="80" height="80" alt="Doc Scanner Pro App Icon" class="app-icon" loading="lazy" decoding="async" style="border: 1px solid #e0e0e0;">
+                                </picture>
                             </div>
                             <div class="app-promo-text">
                                 <h2>Doc Scanner Pro</h2>
@@ -118,7 +139,10 @@
                         <div class="app-promo-mockup">
                             <div class="phone-mockup" style="border-color: #0284c7;">
                                 <div class="phone-screen" style="background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);">
-                                    <img src="assets/img/doc_scanner_icon.png" alt="Doc Scanner Pro Preview" style="width: 70px; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+                                    <picture>
+                                        <source srcset="assets/img/doc_scanner_icon_160.webp" type="image/webp">
+                                        <img src="assets/img/doc_scanner_icon_160.png" width="70" height="70" alt="Doc Scanner Pro Preview" loading="lazy" decoding="async" style="width: 70px; height: 70px; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+                                    </picture>
                                     <h3 style="color: #1e293b; margin-top: 15px; font-size: 1.1rem; font-weight: 700;">Doc Scanner Pro</h3>
                                     <p style="color: #64748b; font-size: 0.9rem;">Your scan assistant</p>
                                 </div>
@@ -132,7 +156,10 @@
                     <div class="app-promo-inner">
                         <div class="app-promo-content">
                             <div class="app-icon-wrapper">
-                                <img src="assets/img/magic_trace_draw_icon.jpg" alt="Magic Trace & Draw App Icon" class="app-icon" style="border: 1px solid #e0e0e0;">
+                                <picture>
+                                    <source srcset="assets/img/magic_trace_draw_icon_160.webp" type="image/webp">
+                                    <img src="assets/img/magic_trace_draw_icon_160.jpg" width="80" height="80" alt="Magic Trace & Draw App Icon" class="app-icon" loading="lazy" decoding="async" style="border: 1px solid #e0e0e0;">
+                                </picture>
                             </div>
                             <div class="app-promo-text">
                                 <h2>Magic Trace & Draw</h2>
@@ -155,7 +182,10 @@
                         <div class="app-promo-mockup">
                             <div class="phone-mockup" style="border-color: #8b5cf6;">
                                 <div class="phone-screen" style="background: linear-gradient(135deg, #f5f3ff 0%, #ffffff 100%);">
-                                    <img src="assets/img/magic_trace_draw_icon.jpg" alt="Magic Trace Draw Preview" style="width: 70px; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+                                    <picture>
+                                        <source srcset="assets/img/magic_trace_draw_icon_160.webp" type="image/webp">
+                                        <img src="assets/img/magic_trace_draw_icon_160.jpg" width="70" height="70" alt="Magic Trace Draw Preview" loading="lazy" decoding="async" style="width: 70px; height: 70px; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+                                    </picture>
                                     <h3 style="color: #1e293b; margin-top: 15px; font-size: 1.1rem; font-weight: 700;">Magic Trace Draw</h3>
                                     <p style="color: #64748b; font-size: 0.9rem;">Your AR sketchpad</p>
                                 </div>
@@ -169,7 +199,10 @@
                     <div class="app-promo-inner">
                         <div class="app-promo-content">
                             <div class="app-icon-wrapper">
-                                <img src="assets/img/mystic_tarot_ai_icon.jpg" alt="Mystic Tarot AI App Icon" class="app-icon" style="border: 1px solid #e0e0e0;">
+                                <picture>
+                                    <source srcset="assets/img/mystic_tarot_ai_icon_160.webp" type="image/webp">
+                                    <img src="assets/img/mystic_tarot_ai_icon_160.jpg" width="80" height="80" alt="Mystic Tarot AI App Icon" class="app-icon" loading="lazy" decoding="async" style="border: 1px solid #e0e0e0;">
+                                </picture>
                             </div>
                             <div class="app-promo-text">
                                 <h2>Mystic Tarot AI</h2>
@@ -192,7 +225,10 @@
                         <div class="app-promo-mockup">
                             <div class="phone-mockup" style="border-color: #6366f1;">
                                 <div class="phone-screen" style="background: linear-gradient(135deg, #e0e7ff 0%, #ffffff 100%);">
-                                    <img src="assets/img/mystic_tarot_ai_icon.jpg" alt="Mystic Tarot AI Preview" style="width: 70px; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+                                    <picture>
+                                        <source srcset="assets/img/mystic_tarot_ai_icon_160.webp" type="image/webp">
+                                        <img src="assets/img/mystic_tarot_ai_icon_160.jpg" width="70" height="70" alt="Mystic Tarot AI Preview" loading="lazy" decoding="async" style="width: 70px; height: 70px; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+                                    </picture>
                                     <h3 style="color: #1e293b; margin-top: 15px; font-size: 1.1rem; font-weight: 700;">Mystic Tarot AI</h3>
                                     <p style="color: #64748b; font-size: 0.9rem;">Your cosmic guide</p>
                                 </div>
@@ -206,7 +242,10 @@
                     <div class="app-promo-inner">
                         <div class="app-promo-content">
                             <div class="app-icon-wrapper">
-                                <img src="assets/img/sky_defense_icon.jpg" alt="Sky Defense App Icon" class="app-icon" style="border: 1px solid #e0e0e0;">
+                                <picture>
+                                    <source srcset="assets/img/sky_defense_icon_160.webp" type="image/webp">
+                                    <img src="assets/img/sky_defense_icon_160.jpg" width="80" height="80" alt="Sky Defense App Icon" class="app-icon" loading="lazy" decoding="async" style="border: 1px solid #e0e0e0;">
+                                </picture>
                             </div>
                             <div class="app-promo-text">
                                 <h2>Sky Defense</h2>
@@ -229,7 +268,10 @@
                         <div class="app-promo-mockup">
                             <div class="phone-mockup" style="border-color: #ea580c;">
                                 <div class="phone-screen" style="background: linear-gradient(135deg, #fff7ed 0%, #ffffff 100%);">
-                                    <img src="assets/img/sky_defense_icon.jpg" alt="Sky Defense Preview" style="width: 70px; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+                                    <picture>
+                                        <source srcset="assets/img/sky_defense_icon_160.webp" type="image/webp">
+                                        <img src="assets/img/sky_defense_icon_160.jpg" width="70" height="70" alt="Sky Defense Preview" loading="lazy" decoding="async" style="width: 70px; height: 70px; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+                                    </picture>
                                     <h3 style="color: #1e293b; margin-top: 15px; font-size: 1.1rem; font-weight: 700;">Sky Defense</h3>
                                     <p style="color: #64748b; font-size: 0.9rem;">Defend the skies</p>
                                 </div>

@@ -30,11 +30,10 @@
    margin: 0;
    padding: 0;
    box-sizing: border-box;
-   transition: all 0.3s ease;
 }
 
 body {
-   font-family: 'Inter', sans-serif;
+   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
    background-color: var(--bg-main);
    color: var(--text-main);
    line-height: 1.6;
@@ -227,6 +226,7 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    aspect-ratio: 260 / 120;
 }
 
 .rail-card-content {
@@ -388,6 +388,8 @@ body {
     position: relative;
     margin-top: 30px;
     margin-bottom: 20px;
+    min-height: 380px;
+    contain: layout;
 }
 
 .app-promo-slides {
@@ -637,6 +639,10 @@ body {
 }
 
 @media (max-width: 992px) {
+    .app-promo-banner {
+        min-height: 360px;
+    }
+    
     .app-promo-inner {
         flex-direction: column;
     }
@@ -647,6 +653,10 @@ body {
 }
 
 @media (max-width: 576px) {
+    .app-promo-banner {
+        min-height: 480px;
+    }
+    
     .app-promo-content {
         flex-direction: column;
         align-items: center;

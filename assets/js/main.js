@@ -145,7 +145,7 @@ const TOOLS_DATA = {
 
 
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('MultiTools Hub Redesign Active (RETRY)');
+    console.log('MultiTools Hub Active');
     
     const safeInit = (name, fn) => {
         try {
@@ -159,11 +159,16 @@ document.addEventListener('DOMContentLoaded', () => {
     safeInit('ToolGrid', initToolGrid);
     safeInit('Search', initSearch);
     safeInit('CategoryFilter', initCategoryFilter);
-    safeInit('ToolEngine', initToolEngine);
-    safeInit('ImageTools', initImageTools);
-    safeInit('CSSListeners', initCSSListeners);
+
+    // Only initialize heavy tool engines if on an actual tool workspace page
+    const hasToolWorkspace = !!(document.getElementById('processBtn') || document.querySelector('.tool-workspace') || document.querySelector('.tool-container'));
+    if (hasToolWorkspace) {
+        safeInit('ToolEngine', initToolEngine);
+        safeInit('ImageTools', initImageTools);
+        safeInit('CSSListeners', initCSSListeners);
+    }
     
-    // New Initializations for Redesigned Homepage
+    // Initializations for Redesigned Homepage
     safeInit('PopularToolsRail', initPopularToolsRail);
     safeInit('LatestBlogsRail', initLatestBlogsRail);
     safeInit('TrendingGuidesRail', initTrendingGuidesRail);
@@ -240,6 +245,7 @@ function initToolGrid() {
     };
 
 
+    const fragment = document.createDocumentFragment();
     Object.entries(TOOLS_DATA).forEach(([cat, tools]) => {
         tools.forEach(([id, name, desc]) => {
             const card = document.createElement('a');
@@ -258,14 +264,17 @@ function initToolGrid() {
                 <h3>${name}</h3>
                 <p>${desc}</p>
             `;
-            container.appendChild(card);
+            fragment.appendChild(card);
         });
     });
+    container.appendChild(fragment);
 }
 
 function initPopularToolsRail() {
     const rail = document.getElementById('popularToolsRail');
     if (!rail) return;
+    rail.innerHTML = '';
+    const fragment = document.createDocumentFragment();
     
     const popularTools = [
         ["image", "remove-background", "Background Remover", "Remove image backgrounds using AI.", "fas fa-magic"],
@@ -288,54 +297,57 @@ function initPopularToolsRail() {
             <p>${desc}</p>
             <div class="btn-small">Use Tool</div>
         `;
-        rail.appendChild(card);
+        fragment.appendChild(card);
     });
+    rail.appendChild(fragment);
 }
 
 function initLatestBlogsRail() {
     const rail = document.getElementById('latestBlogsRail');
     if (!rail) return;
+    rail.innerHTML = '';
+    const fragment = document.createDocumentFragment();
 
     const blogs = [
         {
             title: "Mastering SGE SEO 2026: Ultimate Strategy",
             excerpt: "Learn how to optimize for Google's AI search experience and dominate the new digital landscape.",
-            img: "assets/img/blog/mastering-sge-seo-2026.png",
+            img: "assets/img/blog/thumbs/mastering-sge-seo-2026.webp",
             url: "blog/mastering-sge-seo-2026.html",
             tag: "SEO & AI"
         },
         {
             title: "Best AI Video Tools for Creators in 2026",
             excerpt: "Create viral content in minutes. Review the top AI tools for text-to-video and avatars.",
-            img: "assets/img/blog/best-ai-writing-tools-2026.png",
+            img: "assets/img/blog/thumbs/best-ai-writing-tools-2026.webp",
             url: "blog/best-ai-video-tools-2026.html",
             tag: "Video • AI"
         },
         {
             title: "Ultimate Guide to PDF Tools in 2026",
             excerpt: "Master your PDF workflow. Convert, compress, merge, split, and secure documents easily.",
-            img: "assets/img/blog/ultimate-guide-pdf-tools.png",
+            img: "assets/img/blog/thumbs/ultimate-guide-pdf-tools.webp",
             url: "blog/ultimate-guide-pdf-tools.html",
             tag: "Tools • PDF"
         },
         {
             title: "High-Performance Cloud Computing in 2026",
             excerpt: "AWS vs. Azure vs. Google Cloud. Choose the right provider for your small business.",
-            img: "assets/img/blog/best-cloud-storage-2026.png",
+            img: "assets/img/blog/thumbs/best-cloud-storage-2026.webp",
             url: "blog/cloud-computing-2026.html",
             tag: "Cloud • Tech"
         },
         {
             title: "Complete Guide to Document Scanning",
             excerpt: "Learn how to scan documents using your mobile phone like a pro with perfect lighting.",
-            img: "assets/img/blog/document-scanning-mobile.png",
+            img: "assets/img/blog/thumbs/document-scanning-mobile.webp",
             url: "blog/document-scanning-mobile-phone.html",
             tag: "Tech • Guide"
         },
         {
             title: "Future of Professional Photography in 2026",
             excerpt: "Explore how AI is transforming photography, from computational imaging to new models.",
-            img: "assets/img/blog/start-freelancing-2026.png",
+            img: "assets/img/blog/thumbs/free-image-editing-2025.webp",
             url: "blog/photography-future-2026.html",
             tag: "Photography"
         }
@@ -347,7 +359,7 @@ function initLatestBlogsRail() {
         card.className = 'rail-card blog-rail-card';
         card.innerHTML = `
             <div class="rail-card-img">
-                <img src="${blog.img}" alt="${blog.title}" loading="lazy">
+                <img src="${blog.img}" alt="${blog.title}" width="260" height="120" loading="lazy" decoding="async">
             </div>
             <div class="rail-card-content">
                 <div class="rail-card-tag">${blog.tag}</div>
@@ -356,33 +368,36 @@ function initLatestBlogsRail() {
                 <div class="btn-small">Read More</div>
             </div>
         `;
-        rail.appendChild(card);
+        fragment.appendChild(card);
     });
+    rail.appendChild(fragment);
 }
 
 function initTrendingGuidesRail() {
     const rail = document.getElementById('trendingGuidesRail');
     if (!rail) return;
+    rail.innerHTML = '';
+    const fragment = document.createDocumentFragment();
 
     const guides = [
         {
             title: "How to Build a Paperless Office in 2026",
             excerpt: "Tired of paper clutter? Build a fully paperless digital office with this guide.",
-            img: "assets/img/blog/paperless-office-guide.png",
+            img: "assets/img/blog/thumbs/paperless-office-guide.webp",
             url: "blog/paperless-digital-office-guide.html",
             tag: "Productivity"
         },
         {
             title: "PNG to JPG Optimization Guide 2026",
             excerpt: "Optimize images to save storage and improve website loading times dramatically.",
-            img: "assets/img/blog/top-image-tools.png",
+            img: "assets/img/blog/thumbs/top-image-tools.webp",
             url: "blog/png-to-jpg-optimization-guide.html",
             tag: "Image Tools"
         },
         {
             title: "E-commerce SEO Guide 2026: Rank #1",
             excerpt: "Dominate search results with AI optimization and high-converting pages.",
-            img: "assets/img/blog/ecommerce-seo-2026.png",
+            img: "assets/img/blog/thumbs/ecommerce-seo-2026.webp",
             url: "blog/ecommerce-seo-2026.html",
             tag: "E-commerce"
         }
@@ -394,7 +409,7 @@ function initTrendingGuidesRail() {
         card.className = 'rail-card blog-rail-card';
         card.innerHTML = `
             <div class="rail-card-img">
-                <img src="${guide.img}" alt="${guide.title}" loading="lazy">
+                <img src="${guide.img}" alt="${guide.title}" width="260" height="120" loading="lazy" decoding="async">
             </div>
             <div class="rail-card-content">
                 <div class="rail-card-tag">${guide.tag}</div>
@@ -403,8 +418,9 @@ function initTrendingGuidesRail() {
                 <div class="btn-small">Learn Now</div>
             </div>
         `;
-        rail.appendChild(card);
+        fragment.appendChild(card);
     });
+    rail.appendChild(fragment);
 }
 
 function initSearch() {
@@ -441,63 +457,69 @@ function initSearch() {
     });
     
     let activeIdx = -1;
+    let searchDebounceTimer = null;
     
     sInput.addEventListener('input', () => {
-        const val = sInput.value.toLowerCase().trim();
-        activeIdx = -1;
-        
-        document.querySelectorAll('.tool-card').forEach(c => {
-            const match = c.innerText.toLowerCase().includes(val);
-            c.style.display = match ? 'block' : 'none';
-        });
-        
-        if (!val) {
-            suggestBox.style.display = 'none';
+        clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = setTimeout(() => {
+            const val = sInput.value.toLowerCase().trim();
+            activeIdx = -1;
+            
+            const toolCards = document.querySelectorAll('.tool-card');
+            for (let i = 0; i < toolCards.length; i++) {
+                const c = toolCards[i];
+                const match = !val || c.textContent.toLowerCase().includes(val);
+                c.style.display = match ? 'block' : 'none';
+            }
+            
+            if (!val) {
+                suggestBox.style.display = 'none';
+                suggestBox.innerHTML = '';
+                return;
+            }
+            
+            const matches = flatTools.filter(t => 
+                t.name.toLowerCase().includes(val) || 
+                t.desc.toLowerCase().includes(val) || 
+                t.cat.toLowerCase().includes(val)
+            );
+            
+            if (matches.length === 0) {
+                suggestBox.innerHTML = `<div style="padding: 12px 20px; color: var(--text-muted); font-size: 0.95rem;">No matching tools found.</div>`;
+                suggestBox.style.display = 'block';
+                return;
+            }
+            
             suggestBox.innerHTML = '';
-            return;
-        }
-        
-        const matches = flatTools.filter(t => 
-            t.name.toLowerCase().includes(val) || 
-            t.desc.toLowerCase().includes(val) || 
-            t.cat.toLowerCase().includes(val)
-        );
-        
-        if (matches.length === 0) {
-            suggestBox.innerHTML = `<div style="padding: 12px 20px; color: var(--text-muted); font-size: 0.95rem;">No matching tools found.</div>`;
-            suggestBox.style.display = 'block';
-            return;
-        }
-        
-        suggestBox.innerHTML = '';
-        matches.forEach((t, idx) => {
-            const item = document.createElement('a');
-            item.href = `tools/${t.cat}/${t.id}.html`;
-            item.style.display = 'block';
-            item.style.padding = '12px 20px';
-            item.style.borderRadius = '8px';
-            item.style.color = 'var(--text-main)';
-            item.style.textDecoration = 'none';
-            item.style.transition = 'background 0.2s';
-            item.style.cursor = 'pointer';
-            item.className = 'suggest-item';
-            
-            item.innerHTML = `
-                <div style="font-weight: 700; font-size: 1rem; color: var(--primary);">${t.name}</div>
-                <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Category: ${t.cat.toUpperCase()} — ${t.desc}</div>
-            `;
-            
-            item.addEventListener('mouseenter', () => {
-                const activeElms = suggestBox.querySelectorAll('.suggest-item');
-                activeElms.forEach(el => el.style.background = 'transparent');
-                item.style.background = 'rgba(255, 255, 255, 0.05)';
-                activeIdx = idx;
+            matches.forEach((t, idx) => {
+                const item = document.createElement('a');
+                item.href = `tools/${t.cat}/${t.id}.html`;
+                item.style.display = 'block';
+                item.style.padding = '12px 20px';
+                item.style.borderRadius = '8px';
+                item.style.color = 'var(--text-main)';
+                item.style.textDecoration = 'none';
+                item.style.transition = 'background 0.2s';
+                item.style.cursor = 'pointer';
+                item.className = 'suggest-item';
+                
+                item.innerHTML = `
+                    <div style="font-weight: 700; font-size: 1rem; color: var(--primary);">${t.name}</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Category: ${t.cat.toUpperCase()} — ${t.desc}</div>
+                `;
+                
+                item.addEventListener('mouseenter', () => {
+                    const activeElms = suggestBox.querySelectorAll('.suggest-item');
+                    activeElms.forEach(el => el.style.background = 'transparent');
+                    item.style.background = 'rgba(255, 255, 255, 0.05)';
+                    activeIdx = idx;
+                });
+                
+                suggestBox.appendChild(item);
             });
             
-            suggestBox.appendChild(item);
-        });
-        
-        suggestBox.style.display = 'block';
+            suggestBox.style.display = 'block';
+        }, 100);
     });
     
     sInput.addEventListener('keydown', (e) => {
