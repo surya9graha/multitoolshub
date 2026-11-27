@@ -2,17 +2,36 @@
  * MultiTools Hub - Modern, Premium Design System v2.2 (FIXED)
  */
 
+/* Metric-matched fallback fonts to eliminate layout shifts (0 CLS) */
+@font-face {
+   font-family: 'Inter-Fallback';
+   src: local('Arial'), local('Helvetica'), local('sans-serif');
+   ascent-override: 90%;
+   descent-override: 22.5%;
+   line-gap-override: 0%;
+   size-adjust: 107%;
+}
+
+@font-face {
+   font-family: 'Outfit-Fallback';
+   src: local('Arial'), local('Helvetica'), local('sans-serif');
+   ascent-override: 95%;
+   descent-override: 25%;
+   line-gap-override: 0%;
+   size-adjust: 102%;
+}
+
 :root {
    --p-hue: 240;
-   --primary: hsl(var(--p-hue), 90%, 65%);
+   --primary: hsl(var(--p-hue), 90%, 68%);
    --primary-alt: hsl(var(--p-hue), 100%, 75%);
    --secondary: hsl(190, 80%, 55%);
    --accent: hsl(300, 85%, 65%);
    --bg-main: hsl(var(--p-hue), 40%, 4%);
    --bg-card: hsla(var(--p-hue), 40%, 12%, 0.85);
    --text-main: #ffffff;
-   --text-muted: #a0a0c0;
-   --border: hsla(var(--p-hue), 20%, 30%, 0.6);
+   --text-muted: #cbd5e1;
+   --border: hsla(var(--p-hue), 20%, 35%, 0.7);
    --glass-blur: blur(25px);
    --shadow: 0 15px 50px rgba(0, 0, 0, 0.45);
 }
@@ -20,9 +39,11 @@
 [data-theme="light"] {
    --bg-main: #f8f9fa;
    --bg-card: #ffffff;
-   --text-main: #1a1a1a;
-   --text-muted: #6c757d;
-   --border: #dee2e6;
+   --primary: #4338ca;
+   --primary-alt: #3730a3;
+   --text-main: #0f172a;
+   --text-muted: #475569;
+   --border: #cbd5e1;
    --shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
 }
 
@@ -33,11 +54,22 @@
 }
 
 body {
-   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+   font-family: 'Inter', 'Inter-Fallback', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
    background-color: var(--bg-main);
    color: var(--text-main);
    line-height: 1.6;
    overflow-x: hidden;
+}
+
+/* Base icon sizing to prevent reflow before FontAwesome arrives */
+i.fas, i.fab, i.far {
+   display: inline-block;
+   width: 1em;
+   height: 1em;
+   line-height: 1;
+   font-style: normal;
+   text-rendering: auto;
+   -webkit-font-smoothing: antialiased;
 }
 
 .container {
@@ -61,7 +93,7 @@ body {
 }
 
 .logo {
-   font-family: 'Outfit', sans-serif;
+   font-family: 'Outfit', 'Outfit-Fallback', sans-serif;
    font-size: 1.8rem;
    font-weight: 800;
    text-decoration: none;
@@ -82,12 +114,25 @@ body {
    text-decoration: none;
    font-weight: 600;
    font-size: 0.95rem;
-   opacity: 0.8;
+   opacity: 0.95;
 }
 
 .nav-links a:hover {
    opacity: 1;
    color: var(--primary);
+}
+
+.theme-btn {
+   width: 44px;
+   height: 44px;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   border-radius: 50%;
+   border: 1px solid var(--border);
+   background: var(--bg-card);
+   color: var(--text-main);
+   cursor: pointer;
 }
 
 /* Hero Section */
@@ -97,7 +142,7 @@ body {
 }
 
 .hero-section h1 {
-   font-family: 'Outfit', sans-serif;
+   font-family: 'Outfit', 'Outfit-Fallback', sans-serif;
    line-height: 1.1;
 }
 
@@ -125,6 +170,11 @@ body {
    transform: translateY(-50%);
    color: var(--primary);
    font-size: 1.3rem;
+   width: 24px;
+   height: 24px;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
 }
 
 /* Content Rails */
@@ -136,6 +186,12 @@ body {
    padding: 10px 5px 30px;
    scrollbar-width: none;
    width: 100%;
+   min-height: 290px;
+   contain: layout;
+}
+
+#latestBlogsRail, #trendingGuidesRail {
+   min-height: 350px;
 }
 
 .swipe-rail::-webkit-scrollbar { display: none; }
@@ -163,7 +219,7 @@ body {
    margin: 40px 0 20px;
 }
 
-.rail-header h2 { font-family: 'Outfit', sans-serif; font-size: 2rem; }
+.rail-header h2 { font-family: 'Outfit', 'Outfit-Fallback', sans-serif; font-size: 2rem; }
 
 .rail-nav {
     display: flex;
@@ -300,6 +356,8 @@ body {
    display: grid;
    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
    gap: 30px;
+   min-height: 600px;
+   contain: layout;
 }
 
 .tool-card {
@@ -366,17 +424,6 @@ body {
     margin-left: 15px;
 }
 
-.adsense-slot {
-    background: rgba(255,255,255,0.02);
-    border: 1px dashed var(--border);
-    border-radius: 20px;
-    min-height: 100px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 40px 0;
-}
-
 /* App Promotion Banner & Slider */
 .app-promo-banner {
     background: #ffffff;
@@ -388,23 +435,25 @@ body {
     position: relative;
     margin-top: 30px;
     margin-bottom: 20px;
-    min-height: 380px;
+    min-height: 400px;
     contain: layout;
 }
 
 .app-promo-slides {
     position: relative;
     width: 100%;
+    min-height: 320px;
+    contain: layout;
 }
 
 .app-promo-slide {
     display: none;
     width: 100%;
+    min-height: 320px;
 }
 
 .app-promo-slide.active {
     display: block;
-    animation: promoFade 0.6s ease-in-out forwards;
 }
 
 @keyframes promoFade {
@@ -496,22 +545,22 @@ body {
 }
 
 .app-promo-text h2 {
-    font-family: 'Outfit', sans-serif;
-    color: #1a1a1a;
+    font-family: 'Outfit', 'Outfit-Fallback', sans-serif;
+    color: #0f172a;
     font-size: 1.8rem;
     margin-bottom: 5px;
     line-height: 1.2;
 }
 
 .app-subtitle {
-    color: #2e7d32;
+    color: #15803d;
     font-weight: 700;
     font-size: 1.1rem;
     margin-bottom: 15px;
 }
 
 .app-desc {
-    color: #555555;
+    color: #334155;
     font-size: 1rem;
     line-height: 1.5;
     margin-bottom: 15px;
@@ -531,17 +580,17 @@ body {
     display: flex;
     align-items: center;
     gap: 6px;
-    color: #333333;
+    color: #0f172a;
     font-size: 0.95rem;
     font-weight: 600;
     background: #f0fdf4;
     padding: 6px 12px;
     border-radius: 50px;
-    border: 1px solid #bbf7d0;
+    border: 1px solid #86efac;
 }
 
 .app-features i {
-    color: #16a34a;
+    color: #15803d;
 }
 
 .app-promo-btns {
@@ -555,18 +604,18 @@ body {
     align-items: center;
     gap: 10px;
     padding: 12px 24px;
-    background: #16a34a;
+    background: #15803d;
     color: #ffffff !important;
     border-radius: 50px;
     text-decoration: none;
     font-weight: 700;
-    box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3);
+    box-shadow: 0 4px 15px rgba(21, 128, 61, 0.3);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-play-store:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(22, 163, 74, 0.4);
+    box-shadow: 0 6px 20px rgba(21, 128, 61, 0.4);
     color: #ffffff !important;
 }
 
@@ -575,8 +624,8 @@ body {
     align-items: center;
     padding: 12px 24px;
     background: transparent;
-    color: #333333 !important;
-    border: 2px solid #e0e0e0;
+    color: #0f172a !important;
+    border: 2px solid #64748b;
     border-radius: 50px;
     text-decoration: none;
     font-weight: 600;
@@ -584,9 +633,9 @@ body {
 }
 
 .btn-learn-more:hover {
-    background: #f9fafb;
-    border-color: #d1d5db;
-    color: #333333 !important;
+    background: #f1f5f9;
+    border-color: #334155;
+    color: #0f172a !important;
 }
 
 /* Mobile Mockup */
@@ -600,7 +649,7 @@ body {
     width: 190px;
     height: 380px;
     background: #ffffff;
-    border: 8px solid #1a1a1a;
+    border: 8px solid #0f172a;
     border-radius: 36px;
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
     position: relative;
@@ -616,7 +665,7 @@ body {
     transform: translateX(-50%);
     width: 80px;
     height: 16px;
-    background: #1a1a1a;
+    background: #0f172a;
     border-bottom-left-radius: 12px;
     border-bottom-right-radius: 12px;
     z-index: 2;
@@ -640,9 +689,13 @@ body {
 
 @media (max-width: 992px) {
     .app-promo-banner {
-        min-height: 360px;
+        min-height: 400px;
     }
     
+    .app-promo-slides, .app-promo-slide {
+        min-height: 320px;
+    }
+
     .app-promo-inner {
         flex-direction: column;
     }
@@ -654,7 +707,11 @@ body {
 
 @media (max-width: 576px) {
     .app-promo-banner {
-        min-height: 480px;
+        min-height: 520px;
+    }
+
+    .app-promo-slides, .app-promo-slide {
+        min-height: 440px;
     }
     
     .app-promo-content {

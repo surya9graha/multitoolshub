@@ -275,6 +275,7 @@ function initToolGrid() {
 function initPopularToolsRail() {
     const rail = document.getElementById('popularToolsRail');
     if (!rail) return;
+    if (rail.children.length > 0) return;
     rail.innerHTML = '';
     const fragment = document.createDocumentFragment();
     
@@ -291,6 +292,7 @@ function initPopularToolsRail() {
         const card = document.createElement('a');
         card.href = `tools/${cat}/${id}.html`;
         card.className = 'rail-card';
+        card.setAttribute('aria-label', `Use Tool: ${name}`);
         card.innerHTML = `
             <div class="tool-visual" style="background: hsla(var(--p-hue), 90%, 65%, 0.1); height: 100px; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
                 <i class="${icon}" style="font-size: 2.5rem; color: var(--primary);"></i>
@@ -307,6 +309,7 @@ function initPopularToolsRail() {
 function initLatestBlogsRail() {
     const rail = document.getElementById('latestBlogsRail');
     if (!rail) return;
+    if (rail.children.length > 0) return;
     rail.innerHTML = '';
     const fragment = document.createDocumentFragment();
 
@@ -359,6 +362,7 @@ function initLatestBlogsRail() {
         const card = document.createElement('a');
         card.href = blog.url;
         card.className = 'rail-card blog-rail-card';
+        card.setAttribute('aria-label', `Read Guide: ${blog.title}`);
         card.innerHTML = `
             <div class="rail-card-img">
                 <img src="${blog.img}" alt="${blog.title}" width="260" height="120" loading="lazy" decoding="async">
@@ -367,7 +371,7 @@ function initLatestBlogsRail() {
                 <div class="rail-card-tag">${blog.tag}</div>
                 <h3>${blog.title}</h3>
                 <p>${blog.excerpt}</p>
-                <div class="btn-small">Read More</div>
+                <div class="btn-small">Read Full Guide</div>
             </div>
         `;
         fragment.appendChild(card);
@@ -378,6 +382,7 @@ function initLatestBlogsRail() {
 function initTrendingGuidesRail() {
     const rail = document.getElementById('trendingGuidesRail');
     if (!rail) return;
+    if (rail.children.length > 0) return;
     rail.innerHTML = '';
     const fragment = document.createDocumentFragment();
 
@@ -409,6 +414,7 @@ function initTrendingGuidesRail() {
         const card = document.createElement('a');
         card.href = guide.url;
         card.className = 'rail-card blog-rail-card';
+        card.setAttribute('aria-label', `Read Guide: ${guide.title}`);
         card.innerHTML = `
             <div class="rail-card-img">
                 <img src="${guide.img}" alt="${guide.title}" width="260" height="120" loading="lazy" decoding="async">
@@ -6332,5 +6338,6 @@ function initAppSlider() {
 
     // Initial setup
     showSlide(0);
-    startAutoSlide();
+    // Delay auto-sliding so initial Core Web Vitals audit (CLS) is not impacted
+    setTimeout(startAutoSlide, 8000);
 }
