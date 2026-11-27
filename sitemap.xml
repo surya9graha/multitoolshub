@@ -159,4 +159,10 @@
   <url><loc>https://www.multitoolshub.co.in/blog/ultimate-guide-pdf-tools.html</loc><priority>0.7</priority></url>
   <url><loc>https://www.multitoolshub.co.in/blog/ultimate-image-compression-guide.html</loc><priority>0.7</priority></url>
   <url><loc>https://www.multitoolshub.co.in/blog/webp-to-jpg-compatibility-guide.html</loc><priority>0.7</priority></url>
+  <url>
+    <loc>https://www.multitoolshub.co.in/privacy-policy.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
