@@ -7,13 +7,12 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-
       gtag('config', 'G-FSZPL7TBSE');
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Background Remover Online - 100% Free, Fast & Private | MultiTools Hub</title>
-    <meta name="description" content="Remove image backgrounds instantly in your browser with smart edge detection and AI cutout. Free, client-side processing, transparent PNG download, and zero server uploads.">
+    <title>AI Background Remover Online - 100% Free, Private & High-Resolution | MultiTools Hub</title>
+    <meta name="description" content="Remove image backgrounds online instantly using client-side AI neural segmentation. Preserves hair strands, clothing, and facial features. 100% free, private WebAssembly processing, and transparent PNG download.">
     <!-- Google Fonts & Preconnects -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,8 +54,30 @@
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid var(--border);
             border-radius: 16px;
-            padding: 20px;
+            padding: 24px;
             margin-top: 20px;
+        }
+        .bg-preview-btn {
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-main);
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .bg-preview-btn:hover, .bg-preview-btn.active {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--primary);
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6366f1, #a855f7, #ec4899);
+            border-radius: 4px;
+            transition: width 0.25s ease;
         }
     </style>
 
@@ -68,18 +89,18 @@
         "mainEntity": [
             {
                 "@type": "Question",
-                "name": "Is this background remover tool completely free to use?",
+                "name": "Is this AI background remover tool completely free to use?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes, MultiTools Hub provides this Background Remover 100% free with unlimited usages, no watermarks, and no registration required."
+                    "text": "Yes, MultiTools Hub provides this AI Background Remover 100% free with unlimited usages, zero subscription fees, no watermarks, and no registration required."
                 }
             },
             {
                 "@type": "Question",
-                "name": "How does client-side background removal protect my privacy?",
+                "name": "How does client-side AI protect my image privacy?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "All image processing occurs directly inside your local web browser memory using HTML5 Canvas. Your photos never leave your device and are never sent or stored on any remote cloud server."
+                    "text": "All neural network segmentation executes entirely inside your browser using client-side WebAssembly (WASM) and WebGL GPU acceleration. Your personal photos never touch an external cloud server and remain strictly on your local device."
                 }
             },
             {
@@ -87,23 +108,23 @@
                 "name": "What image formats can I upload and download?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "You can upload JPG, JPEG, PNG, WEBP, and GIF images. The tool exports high-resolution transparent cutouts in PNG format to preserve transparency."
+                    "text": "You can upload standard JPG, JPEG, PNG, WEBP, and GIF images. The tool exports crisp, high-resolution transparent cutouts in full-quality PNG format."
                 }
             },
             {
                 "@type": "Question",
-                "name": "Can I remove backgrounds from products, signatures, and logos?",
+                "name": "How does AI prevent accidental erosion of dark hair, eyes, and clothing?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. The Smart Color-Threshold mode is designed for e-commerce products, logos, signatures, and graphic illustrations, allowing you to fine-tune the tolerance slider for crisp edges."
+                    "text": "Unlike basic color-threshold tools that accidentally erase dark eyes, eyebrows, hair, and black suits, our AI segmentation model understands human anatomical and semantic boundaries. It isolates the full foreground silhouette while cleanly removing the surrounding background."
                 }
             },
             {
                 "@type": "Question",
-                "name": "What is the tolerance setting and how should I adjust it?",
+                "name": "Can I remove backgrounds from products, objects, and signatures?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Tolerance determines how closely surrounding pixel colors must match the background to be removed. Lower tolerance (15-25%) preserves subtle foreground details, while higher tolerance (35-50%) cleans out uneven shadows and gradients."
+                    "text": "Yes! In addition to the AI Portrait Engine, you can select the AI Universal Object model for e-commerce products or the Solid Color Keying mode for green screens, digital logos, and scanned signatures."
                 }
             }
         ]
@@ -113,11 +134,11 @@
     {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "Background Remover Online",
+        "name": "AI Background Remover Online",
         "url": "https://www.multitoolshub.co.in/tools/image/remove-background.html",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "All",
-        "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
+        "browserRequirements": "Requires HTML5, CSS3, and JavaScript with WebGL/WASM support",
         "offers": {
             "@type": "Offer",
             "price": "0",
@@ -150,7 +171,7 @@
             {
                 "@type": "ListItem",
                 "position": 3,
-                "name": "Background Remover",
+                "name": "AI Background Remover",
                 "item": "https://www.multitoolshub.co.in/tools/image/remove-background.html"
             }
         ]
@@ -177,7 +198,7 @@
 
     <main class="container">
         <div class="breadcrumb" style="margin-top: 50px;">
-            <a href="../../index.html">Home</a> / Image / <span>Background Remover</span>
+            <a href="../../index.html">Home</a> / Image / <span>AI Background Remover</span>
         </div>
 
         <!-- Ad Slot: Top -->
@@ -189,91 +210,123 @@
             <div class="tool-header-visual" style="position: absolute; top: 0; right: 0; width: 300px; height: 100%; background: radial-gradient(circle at center, hsla(var(--p-hue), 90%, 65%, 0.08), transparent 70%); z-index: 0; pointer-events: none;"></div>
             
             <div style="position: relative; z-index: 1;">
-                <h1 style="font-size: 3.5rem; margin-bottom: 20px; background: linear-gradient(135deg, var(--text-main), var(--primary)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Background Remover</h1>
-                <p style="color: var(--text-muted); font-size: 1.2rem; max-width: 800px; margin-bottom: 30px;">Remove image backgrounds online in seconds. Fast, secure, and 100% processed directly inside your browser for complete privacy.</p>
+                <h1 style="font-size: 3.2rem; margin-bottom: 15px; background: linear-gradient(135deg, var(--text-main), var(--primary)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">AI Background Remover</h1>
+                <p style="color: var(--text-muted); font-size: 1.15rem; max-width: 820px; margin-bottom: 25px;">Remove image backgrounds instantly with real client-side AI segmentation. Preserves fine hair, facial features, and clothing with zero privacy leaks or server uploads.</p>
                 
                 <div id="tool-container">
                     <!-- Drop Zone -->
                     <div class="input-group">
-                        <label>Upload Image</label>
-                        <div id="dropZone" style="border: 2px dashed var(--border); padding: 40px; border-radius: 20px; text-align: center; cursor: pointer; background: rgba(255,255,255,0.02); transition: border-color 0.2s;">
+                        <label style="font-weight: 700; margin-bottom: 8px; display: block;">Upload Image</label>
+                        <div id="dropZone" style="border: 2px dashed var(--border); padding: 40px 20px; border-radius: 20px; text-align: center; cursor: pointer; background: rgba(255,255,255,0.02); transition: border-color 0.2s;">
                             <i class="fas fa-magic" style="font-size: 3rem; color: var(--primary); margin-bottom: 15px;"></i>
-                            <p style="font-weight: 600; margin-bottom: 5px;">Click to Upload or Drag & Drop Image Here</p>
-                            <span style="font-size: 0.85rem; color: var(--text-muted);">Supports PNG, JPG, JPEG, WEBP (Max 15MB)</span>
+                            <p style="font-weight: 600; font-size: 1.1rem; margin-bottom: 6px;">Click to Upload or Drag & Drop Image Here</p>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">Supports PNG, JPG, JPEG, WEBP (Max 20MB) &bull; 100% Private & In-Browser</span>
                             <input type="file" id="fileInput" accept="image/*" style="display: none;">
                         </div>
 
                         <!-- Image Preview -->
                         <div id="filePreviewContainer" style="display:none; margin-top: 20px; text-align: center;">
-                            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 8px;">Original Image Preview:</p>
-                            <img id="filePreview" style="max-width: 240px; max-height: 200px; border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--shadow);" alt="Uploaded Preview">
+                            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 8px;">Original Image:</p>
+                            <img id="filePreview" style="max-width: 260px; max-height: 220px; border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--shadow);" alt="Uploaded Preview">
                         </div>
-                        <textarea id="toolInput" style="display:none"></textarea>
                     </div>
 
-                    <!-- Removal Settings -->
+                    <!-- AI Removal Settings -->
                     <div class="tool-control-card">
-                        <h3 style="font-size: 1.1rem; margin-bottom: 15px; color: var(--primary);"><i class="fas fa-sliders-h"></i> Removal Settings</h3>
+                        <h3 style="font-size: 1.15rem; margin-bottom: 16px; color: var(--primary); display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-brain"></i> AI Segmentation Engine & Controls
+                        </h3>
                         
-                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: start;">
                             <div>
-                                <label style="display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.95rem;">Removal Mode</label>
-                                <select id="removalMode" class="form-control" style="background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); border-radius: 10px; padding: 10px; width: 100%;">
-                                    <option value="auto" selected>Smart Auto-Edge (Color Threshold)</option>
-                                    <option value="white">Remove White / Light Background</option>
-                                    <option value="black">Remove Black / Dark Background</option>
-                                    <option value="custom">Custom Color Pick</option>
+                                <label style="display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.95rem;">
+                                    <i class="fas fa-robot"></i> Removal Engine
+                                </label>
+                                <select id="removalEngine" class="form-control" style="background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); border-radius: 10px; padding: 12px; width: 100%; font-size: 0.95rem; cursor: pointer;">
+                                    <option value="mediapipe" selected>AI Portrait & Person (Fast, Hair & Clothing Preserved)</option>
+                                    <option value="imgly">AI Universal Objects & Products (@imgly ISNet)</option>
+                                    <option value="colorkey">Solid Color / Screen Keying (Fast Pixel Key)</option>
                                 </select>
                             </div>
 
-                            <div id="customColorWrapper" style="display: none;">
-                                <label style="display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.95rem;">Target Background Color</label>
-                                <input type="color" id="bgTargetColor" value="#ffffff" style="width: 100%; height: 42px; border-radius: 10px; border: 1px solid var(--border); cursor: pointer; background: var(--bg-card);">
-                            </div>
-
-                            <div>
+                            <!-- AI Edge Feathering / Softness -->
+                            <div id="aiFeatherWrapper">
                                 <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-                                    <label style="font-weight: 600; font-size: 0.95rem;">Tolerance / Sensitivity</label>
-                                    <span id="toleranceVal" style="font-weight: 700; color: var(--primary);">32%</span>
+                                    <label style="font-weight: 600; font-size: 0.95rem;">
+                                        <i class="fas fa-feather-alt"></i> Edge Feathering (Softness)
+                                    </label>
+                                    <span id="featherVal" style="font-weight: 700; color: var(--primary);">Smooth (3px)</span>
                                 </div>
-                                <input type="range" id="bgTolerance" min="5" max="80" value="32" style="width: 100%; height: 6px; background: var(--border); border-radius: 5px; appearance: none; cursor: pointer;" oninput="document.getElementById('toleranceVal').innerText = this.value + '%'">
-                                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 6px;">Higher values remove similar gradient shades.</p>
+                                <input type="range" id="edgeFeather" min="0" max="10" value="3" style="width: 100%; height: 6px; background: var(--border); border-radius: 5px; appearance: none; cursor: pointer;">
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 6px;">Smooths hair contours & boundary silhouettes seamlessly.</p>
                             </div>
-                        </div>
 
-                        <div style="margin-top: 15px; display: flex; gap: 20px; flex-wrap: wrap;">
-                            <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer; color: var(--text-main);">
-                                <input type="checkbox" id="smoothEdges" checked style="accent-color: var(--primary); width: 16px; height: 16px;"> Smooth Edges (Anti-Aliasing)
-                            </label>
+                            <!-- Color Key Controls (Hidden by default) -->
+                            <div id="colorKeyWrapper" style="display: none;">
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                    <div>
+                                        <label style="display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.95rem;">Backdrop Color</label>
+                                        <input type="color" id="keyColor" value="#ffffff" style="width: 100%; height: 42px; border-radius: 10px; border: 1px solid var(--border); cursor: pointer; background: var(--bg-card);">
+                                    </div>
+                                    <div>
+                                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                            <label style="font-weight: 600; font-size: 0.95rem;">Sensitivity</label>
+                                            <span id="keyTolVal" style="font-weight: 700; color: var(--primary);">25%</span>
+                                        </div>
+                                        <input type="range" id="keyTolerance" min="5" max="80" value="25" style="width: 100%; height: 6px; background: var(--border); border-radius: 5px; appearance: none; cursor: pointer;">
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Action Buttons -->
-                    <div style="display: flex; gap: 15px; margin-top: 30px; margin-bottom: 35px; flex-wrap: wrap;">
+                    <div style="display: flex; gap: 15px; margin-top: 25px; margin-bottom: 30px; flex-wrap: wrap;">
                         <button id="processBtn" class="category-label active" style="border: none; padding: 16px 40px; font-size: 1.1rem; box-shadow: 0 10px 30px hsla(var(--p-hue), 90%, 65%, 0.3); cursor: pointer;">
                             <i class="fas fa-magic"></i> Remove Background
                         </button>
                         <button id="downloadBtn" class="category-label" style="display:none; border: none; padding: 16px 35px; cursor: pointer; background: #16a34a; color: white;">
-                            <i class="fas fa-download"></i> Download Transparent PNG
+                            <i class="fas fa-download"></i> Download Full-Resolution PNG
                         </button>
-                        <button onclick="window.location.reload()" class="category-label" style="border: none; padding: 16px 30px; cursor: pointer;">
+                        <button id="resetBtn" class="category-label" style="border: none; padding: 16px 30px; cursor: pointer;">
                             <i class="fas fa-redo"></i> Reset
                         </button>
                     </div>
 
                     <!-- Result Container -->
-                    <div class="result-container" style="background: rgba(255,255,255,0.02); border-radius: 24px; border: 1px solid var(--border); padding: 35px; min-height: 220px; position: relative;">
-                        <label style="display:block; margin-bottom: 15px; color: var(--primary); font-weight: 800; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 2px;">
-                            <i class="fas fa-check-circle"></i> Resulting Image (Transparent Cutout)
-                        </label>
+                    <div class="result-container" style="background: rgba(255,255,255,0.02); border-radius: 24px; border: 1px solid var(--border); padding: 30px; min-height: 220px; position: relative;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
+                            <label style="display:block; color: var(--primary); font-weight: 800; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 2px; margin: 0;">
+                                <i class="fas fa-check-circle"></i> Resulting Image (Transparent Cutout)
+                            </label>
+                            
+                            <!-- Preview Backdrop Controls -->
+                            <div id="previewBackdropControls" style="display: none; align-items: center; gap: 8px; font-size: 0.85rem;">
+                                <span style="color: var(--text-muted); font-weight: 600;">Preview Backdrop:</span>
+                                <button type="button" class="bg-preview-btn active" data-bg="checker">Transparent</button>
+                                <button type="button" class="bg-preview-btn" data-bg="white">White</button>
+                                <button type="button" class="bg-preview-btn" data-bg="black">Black</button>
+                            </div>
+                        </div>
+
+                        <!-- Animated Progress Indicator -->
+                        <div id="progressIndicator" style="display: none; margin-bottom: 20px; background: rgba(99, 102, 241, 0.08); border: 1px solid rgba(99, 102, 241, 0.3); border-radius: 12px; padding: 18px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.95rem; font-weight: 600; color: var(--text-main);">
+                                <span id="progressStatusText"><i class="fas fa-spinner fa-spin"></i> Initializing AI Engine...</span>
+                                <span id="progressPercent" style="color: var(--primary);">0%</span>
+                            </div>
+                            <div style="width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+                                <div id="progressBar" class="progress-bar-fill" style="width: 0%;"></div>
+                            </div>
+                        </div>
                         
                         <div id="toolOutput" style="min-height: 60px; color: var(--text-muted); font-size: 1rem; line-height: 1.6;">
-                            Upload an image above and click "Remove Background" to see your transparent cutout preview here.
+                            Upload an image above and click "Remove Background" to see your high-definition cutout preview here.
                         </div>
                         
                         <div id="imageResultContainer" style="display:none; text-align: center; margin-top: 20px;">
-                            <div class="checkerboard-bg" style="display: inline-block; padding: 15px; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 15px 40px rgba(0,0,0,0.4); max-width: 100%;">
-                                <img id="imageOutput" style="max-width: 100%; max-height: 500px; display: block; border-radius: 8px;" alt="Transparent Output">
+                            <div id="previewCardWrapper" class="checkerboard-bg" style="display: inline-block; padding: 15px; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 15px 40px rgba(0,0,0,0.4); max-width: 100%; transition: background 0.25s ease;">
+                                <img id="imageOutput" style="max-width: 100%; max-height: 520px; display: block; border-radius: 8px;" alt="Transparent Output">
                             </div>
                         </div>
                     </div>
@@ -288,48 +341,48 @@
 
         <!-- Comprehensive SEO Guide & FAQ Section -->
         <section class="tool-content-guide" style="margin-top: 50px; background: var(--bg-card); border-radius: 24px; border: 1px solid var(--border); padding: 40px; box-shadow: var(--shadow);">
-            <h2 style="font-size: 2rem; margin-bottom: 20px; font-family: 'Outfit', sans-serif;">Complete Guide: Free Online Background Removal</h2>
-            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 20px;">Welcome to the official <strong>Free Background Remover</strong> by MultiTools Hub. Whether you are an e-commerce seller preparing transparent product photos, a designer crafting graphics for social media, a marketer creating transparent logos, or a student assembling digital presentations, extracting the subject from its background is a fundamental design task. Our browser-based utility removes backgrounds quickly and with zero privacy risks.</p>
+            <h2 style="font-size: 2rem; margin-bottom: 20px; font-family: 'Outfit', sans-serif;">Complete Guide: Free AI Online Background Removal</h2>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 20px;">Welcome to the official <strong>AI Background Remover</strong> on MultiTools Hub. In modern digital photography, graphic design, and e-commerce merchandise curation, extracting a subject from its background is one of the most frequent yet tedious requirements. Whether you are creating professional Amazon product listings, designing YouTube video thumbnails, crafting corporate resumes and avatars, or assembling creative posters, clean background separation is essential.</p>
 
-            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 25px;">Unlike cloud-reliant services that demand paid credits, impose watermarks, or force you to upload personal photographs to third-party servers, this tool executes <strong>100% locally on your computer or mobile phone</strong> using high-performance HTML5 Canvas pixel analysis. Your photos remain completely private, secure, and under your control.</p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 25px;">Unlike legacy background removers that rely on crude pixel-color matching—which mistakenly erases dark eyes, black hair, and dark clothing—our tool uses <strong>deep convolutional neural network segmentation</strong> (powered by Google's MediaPipe AI vision models and WebAssembly/WebGL). It understands anatomical contours and silhouettes, cleanly isolating the foreground subject while leaving intricate facial features, delicate hair strands, and apparel intact.</p>
 
-            <h3 style="font-size: 1.4rem; margin: 30px 0 15px; font-family: 'Outfit', sans-serif; color: var(--text-main);">How to Remove Image Backgrounds in 4 Easy Steps</h3>
+            <h3 style="font-size: 1.4rem; margin: 30px 0 15px; font-family: 'Outfit', sans-serif; color: var(--text-main);">How to Remove Image Backgrounds with AI in 4 Easy Steps</h3>
             <ol style="color: var(--text-muted); line-height: 1.9; margin-left: 20px; margin-bottom: 30px;">
-                <li><strong>Upload Your Image:</strong> Drag and drop your photo into the upload box or tap to choose a file from your device (supports JPG, PNG, WEBP).</li>
-                <li><strong>Choose Removal Mode:</strong> Select <em>Smart Auto-Edge</em> (which automatically calculates boundary colors) or select <em>White/Light</em> or <em>Custom Color</em> if your image has a specific backdrop.</li>
-                <li><strong>Fine-Tune Tolerance:</strong> Adjust the sensitivity slider (25% to 40% is ideal for most pictures) to cleanly eliminate stray background shadows without eroding fine foreground details.</li>
-                <li><strong>Process & Download:</strong> Click <strong>Remove Background</strong> to generate the preview on a transparent checkerboard grid, then click <strong>Download Transparent PNG</strong> to save your transparent cutout.</li>
+                <li><strong>Upload Your Image:</strong> Drag and drop your image into the dropzone or click to select a file from your device (JPG, PNG, WEBP supported).</li>
+                <li><strong>Choose Removal Engine:</strong> Keep <em>AI Portrait & Person</em> selected for human portraits, headshots, and group photos; switch to <em>AI Universal Objects</em> for products and animals; or use <em>Solid Color Keying</em> for studio green/white backdrops.</li>
+                <li><strong>Adjust Edge Softness:</strong> Use the Edge Feathering slider to customize boundary softness—from crisp sharp edges to soft, natural hair transitions.</li>
+                <li><strong>Process & Download:</strong> Click <strong>Remove Background</strong>. Review the cutout against transparent, white, or black backdrops, then click <strong>Download Full-Resolution PNG</strong> to save your transparent cutout.</li>
             </ol>
 
             <h3 style="font-size: 1.4rem; margin: 30px 0 15px; font-family: 'Outfit', sans-serif; color: var(--text-main);">Key Features & Technical Advantages</h3>
             <ul style="color: var(--text-muted); line-height: 1.9; margin-left: 20px; margin-bottom: 30px;">
-                <li><strong>100% Client-Side Privacy:</strong> Image processing runs entirely in your browser's local RAM. No photos are ever uploaded, transmitted, or stored on remote web servers.</li>
-                <li><strong>Smart Edge Feathering:</strong> Built-in anti-aliasing algorithms smooth out harsh color transitions, ensuring cutouts blend smoothly onto any new backdrop or graphic layout.</li>
-                <li><strong>E-Commerce & Graphic Ready:</strong> Export transparent PNG files optimized for Amazon, Shopify, eBay product listings, Etsy stores, YouTube thumbnails, and Canva templates.</li>
-                <li><strong>No Restrictions or Watermarks:</strong> Enjoy unlimited background removals without hidden subscription tiers, daily limits, or branding overlays.</li>
+                <li><strong>100% Client-Side Privacy:</strong> The entire AI vision model executes locally inside your web browser using WebAssembly (WASM) and WebGL. Your photos are never uploaded or stored on any remote cloud server.</li>
+                <li><strong>Semantic Foreground Understanding:</strong> The neural network analyzes object boundaries rather than raw pixel colors, ensuring dark eyes, hair strands, and black clothing are never accidentally erased.</li>
+                <li><strong>Full-Resolution Alpha Export:</strong> Unlike services that downscale your photos to low resolution, MultiTools Hub retains 100% of your source photo's native dimensions and exports high-definition 32-bit transparent PNGs.</li>
+                <li><strong>Zero Limits & Zero Watermarks:</strong> Enjoy unlimited background removals without subscription fees, credit systems, or brand overlays.</li>
             </ul>
 
             <h3 style="font-size: 1.4rem; margin: 35px 0 20px; font-family: 'Outfit', sans-serif; color: var(--text-main);">Frequently Asked Questions (FAQ)</h3>
             <div class="faq-container" style="display: flex; flex-direction: column; gap: 20px;">
                 <div class="faq-item" style="border: 1px solid var(--border); border-radius: 14px; padding: 20px; background: rgba(255,255,255,0.02);">
-                    <h4 style="color: var(--primary); margin-bottom: 8px; font-size: 1.05rem;"><i class="fas fa-question-circle"></i> Is this background remover completely free?</h4>
-                    <p style="color: var(--text-muted); line-height: 1.7; margin: 0;">Yes, MultiTools Hub provides this utility completely free of charge with no credit requirements, no watermarks, and no sign-up forms.</p>
+                    <h4 style="color: var(--primary); margin-bottom: 8px; font-size: 1.05rem;"><i class="fas fa-question-circle"></i> Is this AI background remover tool completely free?</h4>
+                    <p style="color: var(--text-muted); line-height: 1.7; margin: 0;">Yes, MultiTools Hub provides this utility 100% free of charge with no hidden subscriptions, no usage quotas, and no watermark branding.</p>
                 </div>
                 <div class="faq-item" style="border: 1px solid var(--border); border-radius: 14px; padding: 20px; background: rgba(255,255,255,0.02);">
-                    <h4 style="color: var(--primary); margin-bottom: 8px; font-size: 1.05rem;"><i class="fas fa-question-circle"></i> How does client-side background removal protect my privacy?</h4>
-                    <p style="color: var(--text-muted); line-height: 1.7; margin: 0;">Because processing occurs entirely inside your web browser via HTML5 Canvas, your files never leave your device. It provides total privacy for personal, confidential, or proprietary product photos.</p>
+                    <h4 style="color: var(--primary); margin-bottom: 8px; font-size: 1.05rem;"><i class="fas fa-question-circle"></i> How does client-side AI protect my privacy?</h4>
+                    <p style="color: var(--text-muted); line-height: 1.7; margin: 0;">Because the neural network model runs directly inside your web browser using WebAssembly and WebGL GPU hardware acceleration, your image data never leaves your device. It provides complete confidentiality for personal portraits and proprietary product images.</p>
                 </div>
                 <div class="faq-item" style="border: 1px solid var(--border); border-radius: 14px; padding: 20px; background: rgba(255,255,255,0.02);">
-                    <h4 style="color: var(--primary); margin-bottom: 8px; font-size: 1.05rem;"><i class="fas fa-question-circle"></i> What image formats can I upload and download?</h4>
-                    <p style="color: var(--text-muted); line-height: 1.7; margin: 0;">You can upload standard JPG, PNG, WEBP, and GIF images. Downloaded files are exported in high-resolution PNG format to preserve alpha transparency.</p>
+                    <h4 style="color: var(--primary); margin-bottom: 8px; font-size: 1.05rem;"><i class="fas fa-question-circle"></i> Why doesn't the AI erase dark clothes or hair?</h4>
+                    <p style="color: var(--text-muted); line-height: 1.7; margin: 0;">Conventional color-threshold algorithms simply erase all pixels that share a color value with the sampled background. In contrast, our AI segmentation model is trained to recognize human anatomy, separating subject pixels (hair, face, skin, fabric) from background geometry regardless of brightness or color.</p>
                 </div>
                 <div class="faq-item" style="border: 1px solid var(--border); border-radius: 14px; padding: 20px; background: rgba(255,255,255,0.02);">
-                    <h4 style="color: var(--primary); margin-bottom: 8px; font-size: 1.05rem;"><i class="fas fa-question-circle"></i> How should I adjust the tolerance slider?</h4>
-                    <p style="color: var(--text-muted); line-height: 1.7; margin: 0;">Tolerance dictates how aggressively similar color hues are stripped. For high-contrast studio shots, a setting of 20-30% is ideal. For backdrops with gradients or soft shadows, increase tolerance to 35-50%.</p>
+                    <h4 style="color: var(--primary); margin-bottom: 8px; font-size: 1.05rem;"><i class="fas fa-question-circle"></i> What image formats are supported?</h4>
+                    <p style="color: var(--text-muted); line-height: 1.7; margin: 0;">You can upload standard JPG, PNG, WEBP, and GIF images. All cutouts are exported as lossless, high-definition transparent PNG files.</p>
                 </div>
                 <div class="faq-item" style="border: 1px solid var(--border); border-radius: 14px; padding: 20px; background: rgba(255,255,255,0.02);">
-                    <h4 style="color: var(--primary); margin-bottom: 8px; font-size: 1.05rem;"><i class="fas fa-question-circle"></i> Can I use this for non-human images like logos and signatures?</h4>
-                    <p style="color: var(--text-muted); line-height: 1.7; margin: 0;">Yes! Our Smart Auto-Edge algorithm is designed for products, brand logos, scanned handwritten signatures, and digital graphics with solid or plain backgrounds.</p>
+                    <h4 style="color: var(--primary); margin-bottom: 8px; font-size: 1.05rem;"><i class="fas fa-question-circle"></i> Can I process e-commerce merchandise or logos?</h4>
+                    <p style="color: var(--text-muted); line-height: 1.7; margin: 0;">Yes! For shoes, electronics, apparel, or furniture, switch the engine to <em>AI Universal Objects</em>. For digital logos, icons, and signatures on solid white or green backdrops, use the <em>Solid Color Keying</em> mode.</p>
                 </div>
             </div>
         </section>
@@ -364,36 +417,110 @@
     <script src="../../assets/js/main.js"></script>
     <script src="../../assets/js/ads.js"></script>
     
-    <!-- Dedicated Client-Side Background Removal Engine -->
+    <!-- True Client-Side AI Background Removal Engine (MediaPipe + @imgly + Color Keying) -->
     <script>
         (function() {
-            const modeSelect = document.getElementById('removalMode');
-            const customColorWrapper = document.getElementById('customColorWrapper');
+            const engineSelect = document.getElementById('removalEngine');
+            const aiFeatherWrapper = document.getElementById('aiFeatherWrapper');
+            const colorKeyWrapper = document.getElementById('colorKeyWrapper');
+            const edgeFeatherInput = document.getElementById('edgeFeather');
+            const featherValLabel = document.getElementById('featherVal');
+            const keyToleranceInput = document.getElementById('keyTolerance');
+            const keyTolValLabel = document.getElementById('keyTolVal');
+            const keyColorInput = document.getElementById('keyColor');
+
             const processBtn = document.getElementById('processBtn');
             const downloadBtn = document.getElementById('downloadBtn');
+            const resetBtn = document.getElementById('resetBtn');
             const fileInput = document.getElementById('fileInput');
             const dropZone = document.getElementById('dropZone');
             const filePreview = document.getElementById('filePreview');
             const filePreviewContainer = document.getElementById('filePreviewContainer');
             const imageOutput = document.getElementById('imageOutput');
             const imageResultContainer = document.getElementById('imageResultContainer');
+            const previewCardWrapper = document.getElementById('previewCardWrapper');
+            const previewBackdropControls = document.getElementById('previewBackdropControls');
             const toolOutput = document.getElementById('toolOutput');
 
-            let currentImg = null;
+            const progressIndicator = document.getElementById('progressIndicator');
+            const progressStatusText = document.getElementById('progressStatusText');
+            const progressPercent = document.getElementById('progressPercent');
+            const progressBar = document.getElementById('progressBar');
 
-            if (modeSelect) {
-                modeSelect.addEventListener('change', () => {
-                    if (customColorWrapper) {
-                        customColorWrapper.style.display = modeSelect.value === 'custom' ? 'block' : 'none';
+            let currentImg = null;
+            let currentFileName = 'image';
+            let currentCutoutDataUrl = null;
+            let cachedSegmenter = null;
+
+            // UI Mode Toggles
+            if (engineSelect) {
+                engineSelect.addEventListener('change', () => {
+                    const mode = engineSelect.value;
+                    if (mode === 'colorkey') {
+                        if (aiFeatherWrapper) aiFeatherWrapper.style.display = 'none';
+                        if (colorKeyWrapper) colorKeyWrapper.style.display = 'block';
+                    } else {
+                        if (aiFeatherWrapper) aiFeatherWrapper.style.display = 'block';
+                        if (colorKeyWrapper) colorKeyWrapper.style.display = 'none';
                     }
                 });
             }
 
+            if (edgeFeatherInput && featherValLabel) {
+                edgeFeatherInput.addEventListener('input', () => {
+                    const val = parseInt(edgeFeatherInput.value, 10);
+                    if (val === 0) featherValLabel.innerText = 'Crisp (0px)';
+                    else if (val <= 3) featherValLabel.innerText = `Smooth (${val}px)`;
+                    else featherValLabel.innerText = `Soft (${val}px)`;
+                });
+            }
+
+            if (keyToleranceInput && keyTolValLabel) {
+                keyToleranceInput.addEventListener('input', () => {
+                    keyTolValLabel.innerText = `${keyToleranceInput.value}%`;
+                });
+            }
+
+            // Preview Backdrop Switching
+            const bgBtns = document.querySelectorAll('.bg-preview-btn');
+            bgBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    bgBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const bgType = btn.getAttribute('data-bg');
+                    if (!previewCardWrapper) return;
+                    if (bgType === 'checker') {
+                        previewCardWrapper.className = 'checkerboard-bg';
+                        previewCardWrapper.style.backgroundColor = '';
+                    } else if (bgType === 'white') {
+                        previewCardWrapper.className = '';
+                        previewCardWrapper.style.backgroundColor = '#ffffff';
+                    } else if (bgType === 'black') {
+                        previewCardWrapper.className = '';
+                        previewCardWrapper.style.backgroundColor = '#000000';
+                    }
+                });
+            });
+
+            // Progress Helper
+            function updateProgress(message, percent) {
+                if (progressIndicator) progressIndicator.style.display = 'block';
+                if (progressStatusText) progressStatusText.innerHTML = message;
+                if (progressPercent) progressPercent.innerText = `${percent}%`;
+                if (progressBar) progressBar.style.width = `${percent}%`;
+            }
+
+            function hideProgress() {
+                if (progressIndicator) progressIndicator.style.display = 'none';
+            }
+
+            // File Handling
             function handleFile(file) {
                 if (!file || !file.type.startsWith('image/')) {
                     alert('Please select a valid image file (PNG, JPG, WEBP).');
                     return;
                 }
+                currentFileName = file.name.replace(/\.[^/.]+$/, "");
                 const reader = new FileReader();
                 reader.onload = (e) => {
                     const img = new Image();
@@ -402,9 +529,18 @@
                         if (filePreview) filePreview.src = e.target.result;
                         if (filePreviewContainer) filePreviewContainer.style.display = 'block';
                         if (imageResultContainer) imageResultContainer.style.display = 'none';
+                        if (previewBackdropControls) previewBackdropControls.style.display = 'none';
                         if (downloadBtn) downloadBtn.style.display = 'none';
+                        hideProgress();
                         if (toolOutput) {
-                            toolOutput.innerHTML = `<span style="color:var(--text-main); font-weight:600;">Image Loaded:</span> ${file.name} (${img.width}x${img.height} px). Click "Remove Background" below to generate transparent cutout.`;
+                            toolOutput.innerHTML = `
+                                <div style="display:flex; align-items:center; gap:8px; color:var(--text-main); font-weight:600;">
+                                    <i class="fas fa-check-circle" style="color:#10b981;"></i> Image Loaded: ${file.name}
+                                </div>
+                                <div style="color:var(--text-muted); font-size:0.9rem; margin-top:4px;">
+                                    Resolution: ${img.naturalWidth || img.width} &times; ${img.naturalHeight || img.height} px &bull; Ready for AI background removal.
+                                </div>
+                            `;
                         }
                     };
                     img.src = e.target.result;
@@ -436,129 +572,242 @@
                 });
             }
 
-            function hexToRgb(hex) {
-                const cleanHex = hex.replace('#', '');
-                const bigint = parseInt(cleanHex, 16);
-                return {
-                    r: (bigint >> 16) & 255,
-                    g: (bigint >> 8) & 255,
-                    b: bigint & 255
-                };
+            if (resetBtn) {
+                resetBtn.addEventListener('click', () => {
+                    currentImg = null;
+                    currentCutoutDataUrl = null;
+                    if (fileInput) fileInput.value = '';
+                    if (filePreviewContainer) filePreviewContainer.style.display = 'none';
+                    if (imageResultContainer) imageResultContainer.style.display = 'none';
+                    if (previewBackdropControls) previewBackdropControls.style.display = 'none';
+                    if (downloadBtn) downloadBtn.style.display = 'none';
+                    hideProgress();
+                    if (toolOutput) {
+                        toolOutput.innerHTML = 'Upload an image above and click "Remove Background" to see your high-definition cutout preview here.';
+                    }
+                });
             }
 
+            // MediaPipe AI Portrait Engine
+            async function processMediaPipe(image) {
+                updateProgress('<i class="fas fa-microchip fa-spin"></i> Initializing MediaPipe AI Vision Engine (WASM/WebGL)...', 25);
+                
+                if (!cachedSegmenter) {
+                    const { FilesetResolver, ImageSegmenter } = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
+                    updateProgress('<i class="fas fa-brain fa-spin"></i> Loading Neural Segmentation Model (249 KB)...', 50);
+                    
+                    const vision = await FilesetResolver.forVisionTasks(
+                        "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+                    );
+
+                    cachedSegmenter = await ImageSegmenter.createFromOptions(vision, {
+                        baseOptions: {
+                            modelAssetPath: "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite",
+                            delegate: "GPU"
+                        },
+                        runningMode: "IMAGE",
+                        outputCategoryMask: false,
+                        outputConfidenceMasks: true
+                    });
+                }
+
+                updateProgress('<i class="fas fa-magic fa-spin"></i> Segmenting Foreground Silhouette & Hair Contours...', 75);
+
+                const width = image.naturalWidth || image.width;
+                const height = image.naturalHeight || image.height;
+
+                // Create full-resolution canvas
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(image, 0, 0, width, height);
+
+                const segmentationResult = await cachedSegmenter.segment(canvas);
+                const confMask = segmentationResult.confidenceMasks[0].getAsFloat32Array();
+
+                updateProgress('<i class="fas fa-layer-group fa-spin"></i> Applying Edge Smoothing & Anti-Aliasing...', 90);
+
+                const imgData = ctx.getImageData(0, 0, width, height);
+                const data = imgData.data;
+
+                const featherVal = parseInt(edgeFeatherInput?.value || '3', 10);
+                const f = (featherVal / 10) * 0.25; // 0 to 0.25 range
+                const threshold = 0.5;
+                const minConf = Math.max(0, threshold - f);
+                const maxConf = Math.min(1, threshold + f);
+                const range = maxConf - minConf || 0.0001;
+
+                for (let i = 0; i < confMask.length; i++) {
+                    const conf = confMask[i];
+                    const alphaIdx = i * 4 + 3;
+
+                    if (f === 0) {
+                        data[alphaIdx] = conf >= 0.5 ? data[alphaIdx] : 0;
+                    } else {
+                        let factor;
+                        if (conf <= minConf) factor = 0;
+                        else if (conf >= maxConf) factor = 1;
+                        else factor = (conf - minConf) / range;
+                        data[alphaIdx] = Math.round(data[alphaIdx] * factor);
+                    }
+                }
+
+                ctx.putImageData(imgData, 0, 0);
+                return canvas.toDataURL('image/png');
+            }
+
+            // @imgly Universal Object Engine
+            async function processImgly(image) {
+                updateProgress('<i class="fas fa-cloud-download-alt fa-spin"></i> Loading Universal Object AI Library...', 20);
+                const { removeBackground } = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');
+
+                const width = image.naturalWidth || image.width;
+                const height = image.naturalHeight || image.height;
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(image, 0, 0, width, height);
+                const dataUrl = canvas.toDataURL('image/png');
+
+                updateProgress('<i class="fas fa-microchip fa-spin"></i> Fetching Neural Weights & Segmenting Object...', 45);
+
+                const blob = await removeBackground(dataUrl, {
+                    model: 'small',
+                    publicPath: 'https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/',
+                    progress: (key, current, total) => {
+                        const pct = total ? Math.min(92, Math.round((current / total) * 100)) : 60;
+                        updateProgress(`<i class="fas fa-spinner fa-spin"></i> Neural Compute (${key}): ${pct}%`, pct);
+                    }
+                });
+
+                return new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.onloadend = () => resolve(reader.result);
+                    reader.readAsDataURL(blob);
+                });
+            }
+
+            // Solid Color Keying Engine
+            function processColorKey(image) {
+                updateProgress('<i class="fas fa-tint fa-spin"></i> Processing Color Keying...', 50);
+
+                const width = image.naturalWidth || image.width;
+                const height = image.naturalHeight || image.height;
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(image, 0, 0, width, height);
+
+                const imgData = ctx.getImageData(0, 0, width, height);
+                const data = imgData.data;
+
+                const hex = keyColorInput?.value || '#ffffff';
+                const bigint = parseInt(hex.replace('#', ''), 16);
+                const targetR = (bigint >> 16) & 255;
+                const targetG = (bigint >> 8) & 255;
+                const targetB = bigint & 255;
+
+                const tolPercent = parseInt(keyToleranceInput?.value || '25', 10);
+                const tolerance = (tolPercent / 100) * 255;
+                const feather = 15;
+
+                for (let i = 0; i < data.length; i += 4) {
+                    const r = data[i];
+                    const g = data[i + 1];
+                    const b = data[i + 2];
+
+                    const dist = Math.sqrt(
+                        (r - targetR) * (r - targetR) +
+                        (g - targetG) * (g - targetG) +
+                        (b - targetB) * (b - targetB)
+                    );
+
+                    if (dist <= tolerance) {
+                        data[i + 3] = 0;
+                    } else if (dist < tolerance + feather) {
+                        const factor = (dist - tolerance) / feather;
+                        data[i + 3] = Math.round(data[i + 3] * factor);
+                    }
+                }
+
+                ctx.putImageData(imgData, 0, 0);
+                return canvas.toDataURL('image/png');
+            }
+
+            // Main Trigger
             if (processBtn) {
-                processBtn.addEventListener('click', () => {
+                processBtn.addEventListener('click', async () => {
                     if (!currentImg) {
                         alert('Please upload an image first!');
                         return;
                     }
 
                     const originalBtnText = processBtn.innerHTML;
-                    processBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing Cutout...';
+                    processBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing AI Cutout...';
                     processBtn.disabled = true;
 
-                    setTimeout(() => {
-                        try {
-                            const canvas = document.createElement('canvas');
-                            const ctx = canvas.getContext('2d');
-                            canvas.width = currentImg.width;
-                            canvas.height = currentImg.height;
+                    const startTime = performance.now();
 
-                            ctx.drawImage(currentImg, 0, 0);
-                            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-                            const data = imgData.data;
+                    try {
+                        const mode = engineSelect?.value || 'mediapipe';
+                        let resultDataUrl = null;
 
-                            const mode = modeSelect ? modeSelect.value : 'auto';
-                            const tolPercent = parseInt(document.getElementById('bgTolerance')?.value || '32', 10);
-                            const tolerance = (tolPercent / 100) * 255;
-                            const feather = document.getElementById('smoothEdges')?.checked ? 18 : 0;
-
-                            let targetR = 255, targetG = 255, targetB = 255;
-
-                            if (mode === 'white') {
-                                targetR = 255; targetG = 255; targetB = 255;
-                            } else if (mode === 'black') {
-                                targetR = 0; targetG = 0; targetB = 0;
-                            } else if (mode === 'custom') {
-                                const hex = document.getElementById('bgTargetColor')?.value || '#ffffff';
-                                const rgb = hexToRgb(hex);
-                                targetR = rgb.r; targetG = rgb.g; targetB = rgb.b;
-                            } else {
-                                // Auto mode: Sample corner pixels to find background color
-                                const cornerIndices = [
-                                    0, // Top-left
-                                    (canvas.width - 1) * 4, // Top-right
-                                    ((canvas.height - 1) * canvas.width) * 4, // Bottom-left
-                                    ((canvas.height - 1) * canvas.width + canvas.width - 1) * 4 // Bottom-right
-                                ];
-                                let sumR = 0, sumG = 0, sumB = 0;
-                                cornerIndices.forEach(idx => {
-                                    sumR += data[idx];
-                                    sumG += data[idx + 1];
-                                    sumB += data[idx + 2];
-                                });
-                                targetR = Math.round(sumR / cornerIndices.length);
-                                targetG = Math.round(sumG / cornerIndices.length);
-                                targetB = Math.round(sumB / cornerIndices.length);
-                            }
-
-                            // Process pixels
-                            for (let i = 0; i < data.length; i += 4) {
-                                const r = data[i];
-                                const g = data[i + 1];
-                                const b = data[i + 2];
-
-                                // Color distance in RGB space
-                                const dist = Math.sqrt(
-                                    (r - targetR) * (r - targetR) +
-                                    (g - targetG) * (g - targetG) +
-                                    (b - targetB) * (b - targetB)
-                                );
-
-                                if (dist <= tolerance) {
-                                    data[i + 3] = 0; // Transparent
-                                } else if (feather > 0 && dist < tolerance + feather) {
-                                    // Smooth edge anti-aliasing
-                                    const factor = (dist - tolerance) / feather;
-                                    data[i + 3] = Math.round(data[i + 3] * factor);
-                                }
-                            }
-
-                            ctx.putImageData(imgData, 0, 0);
-
-                            const dataUrl = canvas.toDataURL('image/png');
-                            if (imageOutput) imageOutput.src = dataUrl;
-                            if (imageResultContainer) imageResultContainer.style.display = 'block';
-
-                            if (toolOutput) {
-                                toolOutput.innerHTML = `
-                                    <div style="color:#10b981; font-weight:700; margin-bottom:6px;">
-                                        <i class="fas fa-check-circle"></i> Background Successfully Removed!
-                                    </div>
-                                    <div style="color:var(--text-muted); font-size:0.9rem;">
-                                        Resolution: ${canvas.width}x${canvas.height} px | Format: PNG (Transparent) | Tolerance: ${tolPercent}%
-                                    </div>
-                                `;
-                            }
-
-                            if (downloadBtn) {
-                                downloadBtn.style.display = 'inline-block';
-                                downloadBtn.onclick = () => {
-                                    const a = document.createElement('a');
-                                    a.download = `removed-bg-${Date.now()}.png`;
-                                    a.href = dataUrl;
-                                    document.body.appendChild(a);
-                                    a.click();
-                                    document.body.removeChild(a);
-                                };
-                            }
-                        } catch (err) {
-                            alert('Error processing background: ' + err.message);
-                        } finally {
-                            processBtn.innerHTML = originalBtnText;
-                            processBtn.disabled = false;
+                        if (mode === 'mediapipe') {
+                            resultDataUrl = await processMediaPipe(currentImg);
+                        } else if (mode === 'imgly') {
+                            resultDataUrl = await processImgly(currentImg);
+                        } else {
+                            resultDataUrl = processColorKey(currentImg);
                         }
-                    }, 80);
+
+                        currentCutoutDataUrl = resultDataUrl;
+                        const duration = ((performance.now() - startTime) / 1000).toFixed(2);
+
+                        updateProgress('<i class="fas fa-check-circle"></i> Complete!', 100);
+
+                        if (imageOutput) imageOutput.src = resultDataUrl;
+                        if (imageResultContainer) imageResultContainer.style.display = 'block';
+                        if (previewBackdropControls) previewBackdropControls.style.display = 'flex';
+
+                        const width = currentImg.naturalWidth || currentImg.width;
+                        const height = currentImg.naturalHeight || currentImg.height;
+
+                        if (toolOutput) {
+                            toolOutput.innerHTML = `
+                                <div style="color:#10b981; font-weight:700; margin-bottom:6px; display:flex; align-items:center; gap:8px;">
+                                    <i class="fas fa-check-circle"></i> Background Successfully Removed in ${duration}s!
+                                </div>
+                                <div style="color:var(--text-muted); font-size:0.9rem;">
+                                    Full Resolution: ${width} &times; ${height} px &bull; Format: Lossless PNG (Transparent Alpha) &bull; Mode: ${engineSelect.options[engineSelect.selectedIndex].text}
+                                </div>
+                            `;
+                        }
+
+                        if (downloadBtn) {
+                            downloadBtn.style.display = 'inline-block';
+                            downloadBtn.onclick = () => {
+                                const a = document.createElement('a');
+                                a.download = `${currentFileName}-transparent.png`;
+                                a.href = currentCutoutDataUrl;
+                                document.body.appendChild(a);
+                                a.click();
+                                document.body.removeChild(a);
+                            };
+                        }
+
+                        setTimeout(hideProgress, 1200);
+
+                    } catch (err) {
+                        console.error('Background removal error:', err);
+                        alert('Error removing background: ' + err.message + '\n\nPlease check that your browser supports WebGL or try another removal mode.');
+                        hideProgress();
+                    } finally {
+                        processBtn.innerHTML = originalBtnText;
+                        processBtn.disabled = false;
+                    }
                 });
             }
         })();
