@@ -35,13 +35,106 @@
     <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 
-    <!-- Core Stylesheets -->
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/ads.css">
+    <!-- Critical Inline Above-The-Fold CSS -->
+    <style>
+/* Metric-matched fallback fonts (0 CLS) */
+@font-face{font-family:'Inter-Fallback';src:local('Arial'),local('Helvetica'),local('sans-serif');ascent-override:90%;descent-override:22.5%;line-gap-override:0%;size-adjust:107%;}
+@font-face{font-family:'Outfit-Fallback';src:local('Arial'),local('Helvetica'),local('sans-serif');ascent-override:95%;descent-override:25%;line-gap-override:0%;size-adjust:102%;}
+
+:root{
+  --p-hue:240;--primary:hsl(var(--p-hue),90%,68%);--primary-alt:hsl(var(--p-hue),100%,75%);--secondary:hsl(190,80%,55%);
+  --accent:hsl(300,85%,65%);--bg-main:hsl(var(--p-hue),40%,4%);--bg-card:hsla(var(--p-hue),40%,12%,0.85);--text-main:#ffffff;
+  --text-muted:#cbd5e1;--border:hsla(var(--p-hue),20%,35%,0.7);--glass-blur:blur(25px);--shadow:0 15px 50px rgba(0,0,0,0.45);
+}
+[data-theme="light"]{
+  --bg-main:#f8f9fa;--bg-card:#ffffff;--primary:#4338ca;--primary-alt:#3730a3;--text-main:#0f172a;--text-muted:#475569;
+  --border:#cbd5e1;--shadow:0 10px 40px rgba(0,0,0,0.05);
+}
+*,::before,::after{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Inter','Inter-Fallback',system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  background-color:var(--bg-main);color:var(--text-main);line-height:1.6;overflow-x:hidden;
+}
+i.fas,i.fab,i.far{display:inline-block;width:1em;height:1em;line-height:1;font-style:normal;text-rendering:auto;-webkit-font-smoothing:antialiased;}
+.container{max-width:1400px;margin:0 auto;padding:0 5%;}
+
+/* Header & Nav */
+header{min-height:95px;contain:layout;}
+.nav-inner{
+  height:80px;display:flex;align-items:center;justify-content:space-between;background:var(--bg-card);
+  backdrop-filter:var(--glass-blur);border:1px solid var(--border);border-radius:20px;padding:0 30px;margin-top:15px;
+}
+.logo{
+  font-family:'Outfit','Outfit-Fallback',sans-serif;font-size:1.8rem;font-weight:800;text-decoration:none;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.nav-links{display:flex;gap:25px;list-style:none;}
+.nav-links a{color:var(--text-main);text-decoration:none;font-weight:600;font-size:0.95rem;opacity:0.95;}
+.theme-btn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--border);background:var(--bg-card);color:var(--text-main);cursor:pointer;}
+
+/* Strict Container Locks for 0 CLS */
+.app-promo-banner{
+  background:#ffffff;border-radius:24px;padding:25px 35px 45px;box-shadow:0 10px 30px rgba(0,0,0,0.05);border:1px solid #e0e0e0;
+  overflow:hidden;position:relative;margin-top:30px;margin-bottom:20px;min-height:400px;contain:layout;
+}
+.app-promo-slides{position:relative;width:100%;min-height:320px;contain:layout;}
+.app-promo-slide{display:none;width:100%;min-height:320px;}
+.app-promo-slide.active{display:block;}
+.app-promo-inner{display:flex;align-items:center;justify-content:space-between;gap:40px;}
+.app-promo-content{display:flex;gap:25px;flex:1;}
+.app-icon-wrapper{flex-shrink:0;}
+.app-icon{width:80px;height:80px;border-radius:22px;box-shadow:0 8px 20px rgba(0,0,0,0.1);display:block;}
+.app-promo-text h2{font-family:'Outfit','Outfit-Fallback',sans-serif;color:#0f172a;font-size:1.8rem;margin-bottom:5px;line-height:1.2;}
+.app-subtitle{color:#15803d;font-weight:700;font-size:1.1rem;margin-bottom:15px;}
+.app-desc{color:#334155;font-size:1rem;line-height:1.5;margin-bottom:15px;max-width:600px;}
+.app-features{display:flex;flex-wrap:wrap;gap:15px;list-style:none;margin-bottom:18px;padding:0;}
+.app-features li{display:flex;align-items:center;gap:6px;color:#0f172a;font-size:0.95rem;font-weight:600;background:#f0fdf4;padding:6px 12px;border-radius:50px;border:1px solid #86efac;}
+.app-features i{color:#15803d;}
+.app-promo-btns{display:flex;gap:15px;flex-wrap:wrap;}
+.btn-play-store{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;background:#15803d;color:#ffffff!important;border-radius:50px;text-decoration:none;font-weight:700;box-shadow:0 4px 15px rgba(21,128,61,0.3);}
+.btn-learn-more{display:inline-flex;align-items:center;padding:12px 24px;background:transparent;color:#0f172a!important;border:2px solid #64748b;border-radius:50px;text-decoration:none;font-weight:600;}
+.app-promo-mockup{flex-shrink:0;display:flex;justify-content:center;}
+.phone-mockup{width:190px;height:380px;background:#ffffff;border:8px solid #0f172a;border-radius:36px;box-shadow:0 15px 35px rgba(0,0,0,0.15);position:relative;overflow:hidden;}
+.phone-mockup::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:80px;height:16px;background:#0f172a;border-bottom-left-radius:12px;border-bottom-right-radius:12px;z-index:2;}
+.phone-screen{background:linear-gradient(135deg,#f0fdf4 0%,#ffffff 100%);width:100%;height:100%;display:flex;flex-direction:column;align-items:center;padding-top:45px;text-align:center;}
+.phone-screen img{border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,0.08);}
+.app-promo-controls{display:flex;align-items:center;justify-content:center;gap:15px;position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:10;}
+.app-promo-arrow{background:rgba(0,0,0,0.04);border:none;color:#4b5563;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.app-promo-dots{display:flex;gap:6px;align-items:center;}
+.app-promo-dot{width:8px;height:8px;border-radius:50%;background:#d1d5db;cursor:pointer;}
+.app-promo-dot.active{background:#16a34a;transform:scale(1.25);}
+
+/* Mobile Layout Constraints */
+@media (max-width:992px){
+  .app-promo-banner{min-height:400px;}
+  .app-promo-slides,.app-promo-slide{min-height:320px;}
+  .app-promo-inner{flex-direction:column;}
+  .app-promo-mockup{display:none;}
+  .nav-links{display:none;}
+}
+@media (max-width:576px){
+  .app-promo-banner{min-height:520px;}
+  .app-promo-slides,.app-promo-slide{min-height:440px;}
+  .app-promo-content{flex-direction:column;align-items:center;text-align:center;}
+  .app-features{justify-content:center;}
+  .app-promo-btns{justify-content:center;}
+}
+
+/* Ad slots and rails layout reservations */
+.adsense-slot,.ads-container,#ad-hero,.ads-middle{min-height:280px;contain:layout;display:block;overflow:hidden;}
+.swipe-rail{min-height:290px;contain:layout;}
+#latestBlogsRail,#trendingGuidesRail{min-height:350px;}
+.tool-grid{min-height:600px;contain:layout;}
+    </style>
+
+    <!-- Asynchronous Non-Critical Stylesheets -->
+    <link rel="stylesheet" href="assets/css/style.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="assets/css/style.css"></noscript>
+    <link rel="stylesheet" href="assets/css/ads.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="assets/css/ads.css"></noscript>
 
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1356057643477835" crossorigin="anonymous"></script>
-    <script async defer src="https://www.google.com/recaptcha/enterprise.js?render=6Lcrj_EsAAAAANplwbZm6dfMCWoiSVmwDLRytvie"></script>
 </head>
 
 <body data-theme="dark">
@@ -98,7 +191,7 @@
                                 <div class="phone-screen">
                                     <picture>
                                         <source srcset="assets/img/app_icon_160.webp" type="image/webp">
-                                        <img src="assets/img/app_icon_160.png" width="70" height="70" alt="MultiToolsHub App Preview" loading="lazy" decoding="async" style="width: 70px; height: 70px; border-radius: 16px;">
+                                        <img src="assets/img/app_icon_160.png" width="70" height="70" alt="MultiToolsHub App Preview" fetchpriority="high" decoding="async" style="width: 70px; height: 70px; border-radius: 16px;">
                                     </picture>
                                     <h3 style="color: #0f172a; margin-top: 15px; font-size: 1.1rem; font-weight: 700;">MultiToolsHub</h3>
                                     <p style="color: #334155; font-size: 0.9rem; font-weight: 500;">Your all-in-one toolkit</p>
@@ -582,8 +675,8 @@
         </div>
     </footer>
 
-    <script src="assets/js/main.js"></script>
-    <script src="assets/js/ads.js"></script>
+    <script src="assets/js/main.js" defer></script>
+    <script src="assets/js/ads.js" defer></script>
     <script>
         function filterCategory(cat) {
             const tabs = document.querySelectorAll('.category-label');

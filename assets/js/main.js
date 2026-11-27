@@ -157,9 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     safeInit('Theme', initTheme);
-    safeInit('ToolGrid', initToolGrid);
-    safeInit('Search', initSearch);
-    safeInit('CategoryFilter', initCategoryFilter);
+    safeInit('AppSlider', initAppSlider);
 
     // Only initialize heavy tool engines if on an actual tool workspace page
     const hasToolWorkspace = !!(document.getElementById('processBtn') || document.querySelector('.tool-workspace') || document.querySelector('.tool-container'));
@@ -168,12 +166,22 @@ document.addEventListener('DOMContentLoaded', () => {
         safeInit('ImageTools', initImageTools);
         safeInit('CSSListeners', initCSSListeners);
     }
-    
-    // Initializations for Redesigned Homepage
-    safeInit('PopularToolsRail', initPopularToolsRail);
-    safeInit('LatestBlogsRail', initLatestBlogsRail);
-    safeInit('TrendingGuidesRail', initTrendingGuidesRail);
-    safeInit('AppSlider', initAppSlider);
+
+    // Defer below-the-fold dynamic generators to keep main thread idle for instant FCP/LCP
+    const deferNonCritical = () => {
+        safeInit('ToolGrid', initToolGrid);
+        safeInit('Search', initSearch);
+        safeInit('CategoryFilter', initCategoryFilter);
+        safeInit('PopularToolsRail', initPopularToolsRail);
+        safeInit('LatestBlogsRail', initLatestBlogsRail);
+        safeInit('TrendingGuidesRail', initTrendingGuidesRail);
+    };
+
+    if ('requestIdleCallback' in window) {
+        requestIdleCallback(deferNonCritical, { timeout: 1000 });
+    } else {
+        setTimeout(deferNonCritical, 50);
+    }
 });
 
 function initTheme() {
