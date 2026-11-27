@@ -6,6 +6,7 @@ const TOOLS_DATA = {
         ["content-writer", "AI Content Writer", "Generate high-quality articles, blogs, titles, and rewritten content instantly using AI."]
     ],
     "image": [
+        ["remove-background", "Background Remover", "Remove image backgrounds online with transparent cutout export."],
         ["image-resizer", "Image Resizer", "Easily resize images to any dimension."],
         ["image-compressor", "Image Compressor", "Reduce image file size while keeping quality."],
         ["jpg-to-png", "JPG to PNG", "Convert JPG images to PNG format instantly."],
@@ -109,7 +110,7 @@ const TOOLS_DATA = {
         ["markdown-converter", "Markdown Converter", "Convert Markdown text into styled HTML."],
         ["url-shortener", "URL Shortener", "Shorten long URLs for easier sharing."],
         ["yt-thumbnail-downloader", "YouTube Thumbnail Downloader", "Preview and download YouTube video thumbnails and cover graphics."],
-        ["youtube-video-downloader", "YouTube Video Downloader", "Preview, extract details, and download YouTube videos online in multiple formats."],
+        ["youtube-metadata-inspector", "YouTube Metadata Inspector", "Inspect YouTube video metadata, title, tags, description, and SEO data online."],
         ["favicon-generator", "Favicon Generator", "Create multi-size favicons from images."],
         ["website-status", "Website Status", "Check if a website is up or down."],
         ["dns-lookup", "DNS Lookup", "Look up DNS records for any domain name."],
@@ -232,6 +233,7 @@ function initToolGrid() {
         // Web
         "html-preview": "fas fa-eye", "markdown-converter": "fab fa-markdown",
         "url-shortener": "fas fa-link", "yt-thumbnail-downloader": "fab fa-youtube",
+        "youtube-metadata-inspector": "fab fa-youtube",
         // Misc
         "morse-code": "fas fa-ellipsis-h", "nato-alphabet": "fas fa-microphone-alt",
         "text-to-speech": "fas fa-volume-up", "color-picker": "fas fa-eye-dropper",
