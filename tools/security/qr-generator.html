@@ -26,6 +26,8 @@
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1356057643477835"
      crossorigin="anonymous"></script>
+    <!-- QRCode.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <link rel="canonical" href="https://www.multitoolshub.co.in/tools/security/qr-generator.html">
 
     
@@ -184,45 +186,45 @@
             <div class="tool-header-visual" style="position: absolute; top: 0; right: 0; width: 300px; height: 100%; background: radial-gradient(circle at center, hsla(var(--p-hue), 90%, 65%, 0.08), transparent 70%); z-index: 0; pointer-events: none;"></div>
             
             <div style="position: relative; z-index: 1;">
-                <h1 style="font-size: 3.5rem; margin-bottom: 20px; background: linear-gradient(135deg, var(--text-main), var(--primary)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Qr Generator</h1>
-                <p style="color: var(--text-muted); font-size: 1.2rem; max-width: 800px; margin-bottom: 40px;">Professional-grade Qr Generator utility. Fast, secure, and processing 100% in your browser for maximum privacy.</p>
+                <h1 style="font-size: 3.2rem; margin-bottom: 15px; background: linear-gradient(135deg, var(--text-main), var(--primary)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">QR Code Generator</h1>
+                <p style="color: var(--text-muted); font-size: 1.15rem; max-width: 800px; margin-bottom: 35px;">Generate custom, high-resolution QR codes for websites, text, and contacts in seconds. 100% private and generated locally in your browser.</p>
                 
                 <div id="tool-container">
                     
 <div class="input-group" style="display: grid; gap: 20px;">
     <div>
-        <label for="toolInput">Text or URL to Encode</label>
-        <textarea id="toolInput" class="form-control" placeholder="Enter text or URL to generate QR code..." style="height: 80px;"></textarea>
+        <label for="toolInput" style="display: block; font-weight: 700; margin-bottom: 8px; color: var(--text-main);">Text or URL to Encode</label>
+        <textarea id="toolInput" class="form-control" placeholder="Enter text or URL to generate QR code (e.g., https://www.multitoolshub.co.in)..." style="width: 100%; min-height: 100px; padding: 14px 16px; font-family: inherit; font-size: 1rem; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: var(--text-main); resize: vertical; box-sizing: border-box; line-height: 1.6;"></textarea>
     </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
         <div>
-            <label for="qrSize">QR Code Size (px)</label>
-            <select id="qrSize" class="form-control" style="padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 10px; color: var(--text-main); width: 100%; height: auto;">
-                <option value="150">150 x 150</option>
-                <option value="200" selected>200 x 200</option>
-                <option value="250">250 x 250</option>
-                <option value="300">300 x 300</option>
-                <option value="400">400 x 400</option>
+            <label for="qrSize" style="display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.95rem; color: var(--text-main);">QR Code Size (px)</label>
+            <select id="qrSize" class="form-control" style="padding: 12px 14px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 10px; color: var(--text-main); width: 100%; box-sizing: border-box;">
+                <option value="150">150 x 150 px</option>
+                <option value="200">200 x 200 px</option>
+                <option value="250">250 x 250 px</option>
+                <option value="300" selected>300 x 300 px (Recommended)</option>
+                <option value="400">400 x 400 px (High-Res)</option>
             </select>
         </div>
         <div>
-            <label for="qrECC">Error Correction Level</label>
-            <select id="qrECC" class="form-control" style="padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 10px; color: var(--text-main); width: 100%; height: auto;">
+            <label for="qrECC" style="display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.95rem; color: var(--text-main);">Error Correction Level</label>
+            <select id="qrECC" class="form-control" style="padding: 12px 14px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 10px; color: var(--text-main); width: 100%; box-sizing: border-box;">
                 <option value="L">Low (7% recovery)</option>
                 <option value="M">Medium (15% recovery)</option>
                 <option value="Q">Quartile (25% recovery)</option>
-                <option value="H" selected>High (30% recovery)</option>
+                <option value="H" selected>High (30% recovery - Best for print)</option>
             </select>
         </div>
     </div>
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
         <div>
-            <label for="qrColorDark">Foreground Color (Dark)</label>
-            <input type="color" id="qrColorDark" value="#000000" style="width: 100%; height: 50px; border: none; border-radius: 10px; cursor: pointer; background: transparent;">
+            <label for="qrColorDark" style="display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.95rem; color: var(--text-main);">Foreground Color (Dark)</label>
+            <input type="color" id="qrColorDark" value="#000000" style="width: 100%; height: 48px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; background: rgba(255,255,255,0.05); padding: 4px; box-sizing: border-box;">
         </div>
         <div>
-            <label for="qrColorLight">Background Color (Light)</label>
-            <input type="color" id="qrColorLight" value="#ffffff" style="width: 100%; height: 50px; border: none; border-radius: 10px; cursor: pointer; background: transparent;">
+            <label for="qrColorLight" style="display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.95rem; color: var(--text-main);">Background Color (Light)</label>
+            <input type="color" id="qrColorLight" value="#ffffff" style="width: 100%; height: 48px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; background: rgba(255,255,255,0.05); padding: 4px; box-sizing: border-box;">
         </div>
     </div>
     <!-- Hidden container for library visual target -->
@@ -230,22 +232,24 @@
 </div>
 
                     
-                    <div style="display: flex; gap: 15px; margin-top: 35px; margin-bottom: 40px; flex-wrap: wrap;">
-                        <button id="processBtn" class="category-label active" style="border: none; padding: 18px 45px; font-size: 1.1rem; box-shadow: 0 10px 30px hsla(var(--p-hue), 90%, 65%, 0.3);">Process Qr Generator</button>
-                        <button id="downloadBtn" class="category-label" style="display:none; border: none; padding: 18px 35px;">Download Result</button>
-                        <button onclick="copyToClipboard('toolOutput')" class="category-label" style="border: none; padding: 18px 35px;">Copy Output</button>
-                        <button onclick="window.location.reload()" class="category-label" style="border: none; padding: 18px 35px;">Clear</button>
+                    <div style="display: flex; gap: 15px; margin-top: 30px; margin-bottom: 35px; flex-wrap: wrap;">
+                        <button id="processBtn" class="category-label active" style="border: none; padding: 16px 38px; font-size: 1.05rem; box-shadow: 0 10px 30px hsla(var(--p-hue), 90%, 65%, 0.3); cursor: pointer;"><i class="fas fa-qrcode" style="margin-right: 8px;"></i> Generate QR Code</button>
+                        <button id="downloadBtn" class="category-label" style="display:none; border: none; padding: 16px 30px; background: #16a34a; color: #fff; cursor: pointer;"><i class="fas fa-download" style="margin-right: 8px;"></i> Download PNG</button>
+                        <button onclick="copyToClipboard('toolOutput')" class="category-label" style="border: none; padding: 16px 28px; cursor: pointer;"><i class="fas fa-copy" style="margin-right: 8px;"></i> Copy Output</button>
+                        <button id="clearBtn" class="category-label" style="border: none; padding: 16px 28px; cursor: pointer;"><i class="fas fa-redo" style="margin-right: 8px;"></i> Clear</button>
                     </div>
 
-                    <div class="result-container" style="background: rgba(255,255,255,0.02); border-radius: 30px; border: 1px solid var(--border); padding: 40px; min-height: 200px; position: relative; backdrop-filter: blur(10px);">
-                        <label style="display:block; margin-bottom: 20px; color: var(--primary); font-weight: 800; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 3px;">Output Result</label>
+                    <div class="result-container" style="background: rgba(255,255,255,0.02); border-radius: 26px; border: 1px solid var(--border); padding: 35px; min-height: 200px; position: relative; backdrop-filter: blur(10px);">
+                        <label style="display:block; margin-bottom: 20px; color: var(--primary); font-weight: 800; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 3px;">QR Code Preview & Output</label>
                         
-                        <div id="toolOutput" class="form-control" style="min-height: 120px; white-space: pre-wrap; background: transparent; border: none; padding: 0; font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; line-height: 1.8;">
-                            The generated results will appear here...
+                        <div id="imageResultContainer" style="display:none; text-align: center; margin-bottom: 25px;">
+                            <div style="display: inline-block; padding: 18px; background: #ffffff; border-radius: 18px; border: 1px solid var(--border); box-shadow: 0 12px 35px rgba(0,0,0,0.25);">
+                                <img id="imageOutput" alt="Generated QR Code" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+                            </div>
                         </div>
-                        
-                        <div id="imageResultContainer" style="display:none; text-align: center; margin-top: 20px;">
-                            <img id="imageOutput" style="max-width: 100%; border-radius: 20px; border: 1px solid var(--border); box-shadow: 0 20px 50px rgba(0,0,0,0.3);">
+
+                        <div id="toolOutput" class="form-control" style="min-height: 80px; white-space: pre-wrap; word-break: break-word; overflow-wrap: break-word; background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 12px; padding: 18px; font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; line-height: 1.8; color: var(--text-muted); box-sizing: border-box;">
+Your generated QR code and details will appear here...
                         </div>
                     </div>
                 </div>
@@ -524,6 +528,115 @@
         if (localStorage.getItem('theme') === 'light') {
             document.documentElement.setAttribute('data-theme', 'light');
         }
+
+        // Dedicated, real client-side QR generation logic
+        function generateQRCodeNow() {
+            const inputEl = document.getElementById('toolInput');
+            const outputEl = document.getElementById('toolOutput');
+            const targetEl = document.getElementById('qrCodeTarget');
+            const resContainer = document.getElementById('imageResultContainer');
+            const imgOut = document.getElementById('imageOutput');
+            const downloadBtn = document.getElementById('downloadBtn');
+
+            const text = inputEl ? inputEl.value.trim() : "";
+            if (!text) {
+                if (outputEl) outputEl.innerText = "Validation Error: Please enter some text or a URL to generate a QR Code.";
+                if (resContainer) resContainer.style.display = 'none';
+                if (downloadBtn) downloadBtn.style.display = 'none';
+                return;
+            }
+
+            if (typeof QRCode === 'undefined') {
+                if (outputEl) outputEl.innerText = "Error: QR Code library is still loading. Please check your internet connection.";
+                return;
+            }
+
+            const size = parseInt(document.getElementById('qrSize')?.value || "300", 10);
+            const colorDark = document.getElementById('qrColorDark')?.value || "#000000";
+            const colorLight = document.getElementById('qrColorLight')?.value || "#ffffff";
+            const ecc = document.getElementById('qrECC')?.value || "H";
+
+            let eccLevel = QRCode.CorrectLevel.H;
+            if (ecc === 'L') eccLevel = QRCode.CorrectLevel.L;
+            else if (ecc === 'M') eccLevel = QRCode.CorrectLevel.M;
+            else if (ecc === 'Q') eccLevel = QRCode.CorrectLevel.Q;
+
+            targetEl.innerHTML = '';
+            new QRCode(targetEl, {
+                text: text,
+                width: size,
+                height: size,
+                colorDark: colorDark,
+                colorLight: colorLight,
+                correctLevel: eccLevel
+            });
+
+            setTimeout(() => {
+                const canvas = targetEl.querySelector('canvas');
+                const img = targetEl.querySelector('img');
+                let dataUrl = "";
+                if (canvas && canvas.toDataURL) {
+                    try { dataUrl = canvas.toDataURL("image/png"); } catch (e) {}
+                }
+                if (!dataUrl && img && img.src && img.src.startsWith('data:')) {
+                    dataUrl = img.src;
+                }
+
+                if (dataUrl && imgOut) {
+                    imgOut.src = dataUrl;
+                    imgOut.width = size;
+                    imgOut.height = size;
+                    if (resContainer) resContainer.style.display = 'block';
+
+                    if (downloadBtn) {
+                        downloadBtn.style.display = 'inline-block';
+                        downloadBtn.onclick = () => {
+                            const link = document.createElement('a');
+                            link.download = `qrcode-${Date.now()}.png`;
+                            link.href = dataUrl;
+                            link.click();
+                        };
+                    }
+                }
+            }, 60);
+
+            if (outputEl) {
+                outputEl.innerText = `QR Code Generated Successfully!\n\n• Content: ${text}\n• Resolution: ${size} x ${size} px\n• Foreground: ${colorDark}\n• Background: ${colorLight}\n• Error Correction: Level ${ecc} (Reed-Solomon recovery)`;
+            }
+        }
+
+        document.getElementById('processBtn')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            generateQRCodeNow();
+        });
+
+        // Live update on input change
+        let debounceTimer;
+        document.getElementById('toolInput')?.addEventListener('input', () => {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(generateQRCodeNow, 200);
+        });
+        ['qrSize', 'qrECC', 'qrColorDark', 'qrColorLight'].forEach(id => {
+            document.getElementById(id)?.addEventListener('change', generateQRCodeNow);
+        });
+
+        document.getElementById('clearBtn')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            const inputEl = document.getElementById('toolInput');
+            if (inputEl) inputEl.value = '';
+            document.getElementById('imageResultContainer').style.display = 'none';
+            document.getElementById('downloadBtn').style.display = 'none';
+            document.getElementById('toolOutput').innerText = 'The generated results will appear here...';
+        });
+
+        // Generate default QR on load for instant interactive demo
+        window.addEventListener('DOMContentLoaded', () => {
+            const inputEl = document.getElementById('toolInput');
+            if (inputEl && !inputEl.value) {
+                inputEl.value = 'https://www.multitoolshub.co.in';
+                setTimeout(generateQRCodeNow, 150);
+            }
+        });
     </script>
 </body>
 </html>

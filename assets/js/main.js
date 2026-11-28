@@ -1104,8 +1104,9 @@ function initToolEngine() {
         const input = document.getElementById('toolInput')?.value || "";
         const output = document.getElementById('toolOutput');
         
-        // PDF Tool Routing (handled by pdf-tools.js)
-        if (h1.includes('pdf') || h1.includes('word to') || h1.includes('to word') || h1.includes('to excel')) {
+        // Dedicated Tool Routing (handled by dedicated scripts)
+        if (h1.includes('pdf') || h1.includes('word to') || h1.includes('to word') || h1.includes('to excel') ||
+            h1.includes('background remover') || h1.includes('ai content writer') || h1.includes('qr generator') || h1.includes('qr code generator')) {
             return;
         }
 
@@ -3460,6 +3461,22 @@ async function runCoreLogic(tool, input, output) {
             result = `QR Code Generated Successfully!\n\n• Encoded Content: ${input}\n• Dimensions: ${size} x ${size} px\n• Color Palette: Foreground ${colorDark} / Background ${colorLight}\n• ECC Level: ${ecc}`;
         } else {
             result = "Validation Error: Please enter some data or a URL to generate a QR Code.";
+        }
+    } else if (tool.includes('thumbnail preview')) {
+        const fileInput = document.getElementById('fileInput');
+        const file = (fileInput && fileInput.files && fileInput.files[0]) || CURRENT_FILE;
+        if (!file) {
+            result = "Validation Error: Please select or drop an image into the upload box first.";
+        } else {
+            result = `Thumbnail Analysis & Previews Generated Successfully!\n\n` +
+                     `• Image Name: ${file.name}\n` +
+                     `• File Size: ${(file.size / 1024).toFixed(1)} KB\n` +
+                     `• Image Format: ${file.type}\n` +
+                     `• Multi-Platform Formats Generated:\n` +
+                     `   1. YouTube Video Thumbnail: 120 x 68 px (16:9 widescreen format)\n` +
+                     `   2. Profile / Avatar Icon: 64 x 64 px (1:1 circular format)\n` +
+                     `   3. Social Media Feed Card: 150 x 150 px (1:1 square format)\n\n` +
+                     `Inspect the visual thumbnail cards rendered above to verify image scaling and crop margins.`;
         }
     } else if (tool.includes('credit card validator')) {
         const ccInputVal = document.getElementById('ccInput')?.value.replace(/\D/g, '') || input.replace(/\D/g, '');
