@@ -178,15 +178,19 @@
     <header>
         <div class="container nav-inner">
             <a href="../index.html" class="logo">MultiTools Hub</a>
-            <ul class="nav-links" style="display: flex;">
+            <ul class="nav-links">
                 <li><a href="../index.html">Home</a></li>
+                <li><a href="../games.html" class="nav-arcade-link">Arcade <span class="nav-new-badge">NEW</span></a></li>
                 <li><a href="index.html" style="color: var(--primary);">Blog</a></li>
                 <li><a href="../about.html">About</a></li>
                 <li><a href="../contact.html">Contact</a></li>
             </ul>
-            <button class="theme-btn" id="themeSwitch" title="Toggle Dark/Light Mode">
+            <div class="nav-actions">
+                <button class="theme-btn" id="themeSwitch" title="Toggle Dark/Light Mode">
                 <i class="fas fa-sun"></i>
             </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" title="Toggle Navigation Menu" aria-label="Toggle Navigation Menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+            </div>
         </div>
     </header>
 

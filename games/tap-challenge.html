@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FSZPL7TBSE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-FSZPL7TBSE');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tap Challenge (CPS Speed Test) - Free Reflex Game | MultiTools Hub</title>
+    <meta name="description" content="Test your tapping and clicking speed in Tap Challenge! Measure live Clicks Per Second (CPS) across 5s, 10s, and 30s sprints on mobile or desktop.">
+    <link rel="canonical" href="https://www.multitoolshub.co.in/games/tap-challenge.html">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1356057643477835" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --bg: #080a16; --card: rgba(18, 22, 46, 0.92); --surface: #111632;
+            --text: #ffffff; --muted: #cbd5e1; --border: rgba(148, 163, 184, 0.25); --primary: #ec4899;
+        }
+        [data-theme="light"] {
+            --bg: #f8fafc; --card: #ffffff; --surface: #f1f5f9;
+            --text: #0f172a; --muted: #475569; --border: #cbd5e1; --primary: #db2777;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+        .topbar { max-width: 960px; margin: 14px auto 0; padding: 12px 18px; background: var(--card); border: 1px solid var(--border); border-radius: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        .back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: linear-gradient(135deg, #ec4899, #f43f5e); color: #fff; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+        .game-brand { font-weight: 800; font-size: 1.15rem; }
+        .top-controls { display: flex; gap: 8px; }
+        .icon-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+        .container { max-width: 960px; margin: 22px auto; padding: 0 16px; }
+        .mode-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+        .mode-btn { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+        .mode-btn.active { background: linear-gradient(135deg, #ec4899, #f43f5e); color: #fff; border-color: transparent; }
+        .hud-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+        .hud-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 10px 12px; text-align: center; }
+        .hud-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); font-weight: 700; }
+        .hud-val { font-size: 1.35rem; font-weight: 800; }
+        .stage-wrap { position: relative; background: var(--card); border: 2px solid var(--border); border-radius: 26px; padding: 24px; }
+        .progress-track { width: 100%; height: 10px; border-radius: 999px; background: var(--surface); overflow: hidden; margin-bottom: 18px; border: 1px solid var(--border); }
+        .progress-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #ec4899, #f43f5e); transform-origin: left; }
+        .tap-pad { width: 100%; min-height: 290px; border-radius: 22px; background: radial-gradient(circle at center, rgba(236, 72, 153, 0.25), rgba(15, 23, 42, 0.92)); border: 2px dashed rgba(244, 63, 94, 0.65); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; position: relative; overflow: hidden; user-select: none; touch-action: manipulation; }
+        .tap-pad:active { transform: scale(0.99); }
+        .tap-title { font-size: clamp(1.8rem, 5vw, 2.7rem); font-weight: 900; color: #ffffff; pointer-events: none; }
+        .tap-sub { font-size: 0.98rem; color: #fbcfe8; margin-top: 8px; pointer-events: none; }
+        .ripple { position: absolute; width: 24px; height: 24px; border-radius: 50%; background: rgba(244, 63, 94, 0.55); transform: translate(-50%, -50%) scale(1); animation: rippleAnim 0.45s ease-out forwards; pointer-events: none; }
+        @keyframes rippleAnim { to { transform: translate(-50%, -50%) scale(7); opacity: 0; } }
+        .overlay-modal { position: absolute; inset: 0; background: rgba(8,10,24,0.9); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 20px; border-radius: 24px; z-index: 10; }
+        .overlay-modal.hidden { display: none; }
+        .modal-card { background: #131836; border: 1px solid rgba(255,255,255,0.16); border-radius: 24px; padding: 26px 24px; max-width: 440px; width: 100%; text-align: center; color: #fff; }
+        .modal-card h2 { font-size: 1.85rem; margin-bottom: 8px; }
+        .modal-stats { display: flex; justify-content: center; gap: 20px; margin: 16px 0; padding: 12px; background: rgba(255,255,255,0.06); border-radius: 14px; }
+        .modal-stats div strong { display: block; font-size: 1.4rem; color: #f472b6; }
+        .modal-stats div span { font-size: 0.78rem; color: #cbd5e1; }
+        .primary-btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 13px 22px; border: none; border-radius: 14px; background: linear-gradient(135deg, #ec4899, #f43f5e); color: #fff; font-size: 1rem; font-weight: 800; cursor: pointer; margin-bottom: 10px; }
+        .secondary-link { display: inline-block; color: #cbd5e1; font-size: 0.88rem; text-decoration: underline; margin-bottom: 16px; }
+        .play-promo-box { border-top: 1px solid rgba(255,255,255,0.12); padding-top: 14px; margin-top: 6px; text-align: left; }
+        .play-promo-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.8px; color: #94a3b8; font-weight: 700; margin-bottom: 8px; text-align: center; }
+        .play-promo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .play-chip { display: block; padding: 9px 10px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); color: #fff; text-decoration: none; font-size: 0.78rem; }
+        .play-chip strong { display: block; color: #4ade80; font-size: 0.8rem; }
+        .ad-safe-slot { margin: 42px auto; min-height: 120px; display: flex; align-items: center; justify-content: center; border: 1px dashed var(--border); border-radius: 16px; color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.8px; }
+        .guide-card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 32px 26px; margin-bottom: 40px; }
+        .guide-card h1 { font-size: 1.9rem; margin-bottom: 14px; }
+        .guide-card h2 { font-size: 1.35rem; margin: 24px 0 10px; color: var(--primary); }
+        .guide-card p, .guide-card li { color: var(--muted); margin-bottom: 12px; }
+        .guide-card ul { padding-left: 20px; }
+        footer { border-top: 1px solid var(--border); background: var(--card); padding: 36px 16px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+        footer a { color: var(--muted); }
+        @media (max-width: 600px) {
+            .hud-bar { grid-template-columns: repeat(2, 1fr); }
+            .play-promo-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <nav class="topbar">
+        <a href="../games.html" class="back-btn">&larr; Back to Arcade</a>
+        <div class="game-brand">&#x26A1; Tap Challenge</div>
+        <div class="top-controls">
+            <button type="button" class="icon-btn" id="resetBtn">&#x1F504; Reset</button>
+            <button type="button" class="icon-btn" id="muteBtn">&#x1F50A; Sound On</button>
+            <button type="button" class="icon-btn" id="themeBtn">&#x2600;&#xFE0F;</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="mode-row" id="modeRow">
+            <button type="button" class="mode-btn" data-secs="5">5s Sprint</button>
+            <button type="button" class="mode-btn active" data-secs="10">10s Classic</button>
+            <button type="button" class="mode-btn" data-secs="30">30s Endurance</button>
+        </div>
+
+        <div class="hud-bar">
+            <div class="hud-box"><div class="hud-label">Taps</div><div class="hud-val" id="tapsVal">0</div></div>
+            <div class="hud-box"><div class="hud-label">Best</div><div class="hud-val" id="bestVal">0</div></div>
+            <div class="hud-box"><div class="hud-label">CPS</div><div class="hud-val" id="cpsVal">0.0</div></div>
+            <div class="hud-box"><div class="hud-label">Time</div><div class="hud-val" id="timeVal">10.0s</div></div>
+        </div>
+
+        <div class="stage-wrap">
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="tap-pad" id="tapPad" role="button" tabindex="0" aria-label="Tap rapidly here">
+                <div class="tap-title" id="padTitle">&#x26A1; TAP OR CLICK TO START!</div>
+                <div class="tap-sub" id="padSub">Timer starts automatically on your very first tap or Spacebar press.</div>
+            </div>
+
+            <div class="overlay-modal hidden" id="resultModal">
+                <div class="modal-card">
+                    <h2 id="rankHeading">Lightning Fast!</h2>
+                    <div class="modal-stats">
+                        <div><strong id="finalTaps">0</strong><span>Total Taps</span></div>
+                        <div><strong id="finalCps">0.0</strong><span>Avg CPS</span></div>
+                        <div><strong id="finalBest">0</strong><span>Best Taps</span></div>
+                    </div>
+                    <button type="button" class="primary-btn" id="playAgainBtn">&#x1F504; Try Again</button>
+                    <a href="../games.html" class="secondary-link">All Arcade Games</a>
+                    <div class="play-promo-box">
+                        <div class="play-promo-title">Try Our Mobile Games on Google Play</div>
+                        <div class="play-promo-grid">
+                            <a class="play-chip" href="https://play.google.com/store/apps/details?id=com.sbapps.arrowunravel" target="_blank" rel="noopener noreferrer">
+                                <strong>Arrow Unravel</strong>Logic Puzzle Game
+                            </a>
+                            <a class="play-chip" href="https://play.google.com/store/apps/details?id=com.sbapps.skydefense" target="_blank" rel="noopener noreferrer">
+                                <strong>Sky Defense</strong>Action Arcade Shooter
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ad-safe-slot">Advertisement</div>
+
+        <article class="guide-card">
+            <h1>How to Play Tap Challenge (CPS Speed Test)</h1>
+            <p>Tap Challenge measures how fast your fingers or mouse button can register consecutive taps inside a timed sprint. Whether you play on a touchscreen smartphone or test gaming mice with jitter clicking and butterfly clicking on desktop, you get accurate real-time Clicks Per Second (CPS) feedback down to the tenth of a second.</p>
+
+            <h2>Controls &amp; Sprint Modes</h2>
+            <ul>
+                <li><strong>Mobile &amp; Tablet:</strong> Tap rapidly anywhere inside the glowing pink pad using one finger or alternating two thumbs for blazing CPS records.</li>
+                <li><strong>Desktop &amp; Keyboard:</strong> Click fast inside the pad with your mouse, or tap the <strong>Spacebar</strong> rapidly. Held key auto-repeats are filtered out automatically so scores stay fair!</li>
+                <li><strong>Three Sprint Lengths:</strong> Test pure burst speed in the <strong>5s Sprint</strong>, standard arcade pacing in <strong>10s Classic</strong>, or stamina in <strong>30s Endurance</strong>.</li>
+            </ul>
+
+            <h2>CPS Ranks Explained</h2>
+            <p>Most casual players average between <strong>4 and 6 CPS</strong>. Reached 7–9 CPS? You earn Falcon Speed status. Pushing past 10–13+ CPS qualifies for Cheetah and Lightning Tier speeds! Your overall highest tap record is saved locally via <code>localStorage</code>.</p>
+
+            <h2>Tips to Increase Your CPS</h2>
+            <ul>
+                <li><strong>Alternate Fingers on Mobile:</strong> Rapidly alternating your index and middle fingers (or drumming both thumbs in rhythm) doubles tap throughput without tiring out a single muscle.</li>
+                <li><strong>Keep Wrists &amp; Forearms Relaxed:</strong> Tensing your wrist slows down finger rebound dramatically. Light, bouncy taps barely lifting above the screen or mouse switch register far quicker than heavy presses.</li>
+                <li><strong>Try Different Grip Styles on Desktop:</strong> Competitive clickers use Butterfly Clicking (alternating two fingers on the left mouse button) or Jitter Clicking to sustain high 10-second burst rates.</li>
+                <li><strong>Pace Yourself in 30s Endurance:</strong> Sprinting at 100% intensity for 30 seconds causes fatigue after second 12; find a crisp, repeatable rhythm you can maintain cleanly to the finish line.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <p><strong>How accurate is the CPS meter?</strong> Tap Challenge uses high-resolution <code>performance.now()</code> millisecond timestamps and ignores held Spacebar repeats, ensuring fair, accurate speed measurements across all devices.</p>
+        </article>
+    </main>
+
+    <footer>
+        &copy; 2026 MultiTools Hub &bull; <a href="../index.html">Home</a> &bull; <a href="../games.html">Arcade</a> &bull; <a href="../privacy-policy.html">Privacy Policy</a> &bull; <a href="../terms.html">Terms</a> &bull; <a href="../contact.html">Contact</a>
+    </footer>
+
+    <script>
+        (function () {
+            const BEST_STORAGE_ID = 'mth_hs_tap_challenge';
+            const MUTE_STORAGE_ID = 'mth_arcade_muted';
+            const THEME_KEY = 'theme';
+
+            const tapPad = document.getElementById('tapPad');
+            const padTitle = document.getElementById('padTitle');
+            const padSub = document.getElementById('padSub');
+            const tapsEl = document.getElementById('tapsVal');
+            const bestEl = document.getElementById('bestVal');
+            const cpsEl = document.getElementById('cpsVal');
+            const timeEl = document.getElementById('timeVal');
+            const progressFill = document.getElementById('progressFill');
+            const resultModal = document.getElementById('resultModal');
+            const rankHeading = document.getElementById('rankHeading');
+            const finalTapsEl = document.getElementById('finalTaps');
+            const finalCpsEl = document.getElementById('finalCps');
+            const finalBestEl = document.getElementById('finalBest');
+            const muteBtn = document.getElementById('muteBtn');
+            const themeBtn = document.getElementById('themeBtn');
+
+            let muted = localStorage.getItem(MUTE_STORAGE_ID) === '1';
+            let audioCtx = null;
+            function playClick(f) {
+                if (muted) return;
+                if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
+                if (!audioCtx) return;
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+                osc.type = 'triangle'; osc.frequency.setValueAtTime(f, now); osc.frequency.exponentialRampToValueAtTime(f * 1.35, now + 0.045);
+                g.gain.setValueAtTime(0.09, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+                osc.connect(g); g.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.045);
+            }
+            function updateMuteUI() { muteBtn.textContent = muted ? '\uD83D\uDD07 Muted' : '\uD83D\uDD0A Sound On'; }
+            updateMuteUI();
+            muteBtn.addEventListener('click', () => { muted = !muted; localStorage.setItem(MUTE_STORAGE_ID, muted ? '1' : '0'); updateMuteUI(); });
+            function applyTheme(t) { document.body.setAttribute('data-theme', t); themeBtn.textContent = t === 'dark' ? '\u2600\uFE0F' : '\uD83C\uDF19'; }
+            applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+            themeBtn.addEventListener('click', () => {
+                const n = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                localStorage.setItem(THEME_KEY, n); applyTheme(n);
+            });
+
+            let duration = 10, taps = 0, startTime = 0, state = 'idle', rafId = null;
+            let bestTaps = parseInt(localStorage.getItem(BEST_STORAGE_ID) || '0', 10) || 0;
+            bestEl.textContent = bestTaps;
+
+            function resetRun() {
+                cancelAnimationFrame(rafId);
+                state = 'idle';
+                taps = 0;
+                tapsEl.textContent = '0';
+                cpsEl.textContent = '0.0';
+                timeEl.textContent = duration.toFixed(1) + 's';
+                progressFill.style.transform = 'scaleX(1)';
+                padTitle.textContent = '\u26A1 TAP OR CLICK TO START!';
+                padSub.textContent = `${duration}-second sprint begins on your first tap.`;
+                resultModal.classList.add('hidden');
+            }
+
+            function spawnRipple(clientX, clientY) {
+                const rect = tapPad.getBoundingClientRect();
+                const x = clientX ? clientX - rect.left : rect.width / 2;
+                const y = clientY ? clientY - rect.top : rect.height / 2;
+                const rp = document.createElement('span');
+                rp.className = 'ripple';
+                rp.style.left = x + 'px';
+                rp.style.top = y + 'px';
+                tapPad.appendChild(rp);
+                setTimeout(() => rp.remove(), 460);
+            }
+
+            function registerTap(clientX, clientY) {
+                if (state === 'done') return;
+                if (state === 'idle') {
+                    state = 'running';
+                    startTime = performance.now();
+                    padSub.textContent = 'Keep going! Tap as fast as possible!';
+                    rafId = requestAnimationFrame(tick);
+                }
+                taps += 1;
+                tapsEl.textContent = taps;
+                padTitle.textContent = taps + ' TAPS';
+                const elapsed = Math.max(0.1, (performance.now() - startTime) / 1000);
+                cpsEl.textContent = (taps / elapsed).toFixed(1);
+                playClick(420 + Math.min(480, taps * 4));
+                spawnRipple(clientX, clientY);
+            }
+
+            function tick(now) {
+                if (state !== 'running') return;
+                const elapsed = (now - startTime) / 1000;
+                const left = Math.max(0, duration - elapsed);
+                timeEl.textContent = left.toFixed(1) + 's';
+                progressFill.style.transform = 'scaleX(' + (left / duration) + ')';
+                cpsEl.textContent = (taps / Math.max(0.1, elapsed)).toFixed(1);
+
+                if (left <= 0) {
+                    state = 'done';
+                    const avgCps = taps / duration;
+                    if (taps > bestTaps) { bestTaps = taps; localStorage.setItem(BEST_STORAGE_ID, String(bestTaps)); }
+                    bestEl.textContent = bestTaps;
+                    let rank = 'Steady Tapper!';
+                    if (avgCps >= 12) rank = '\u26A1 Cyber Lightning!';
+                    else if (avgCps >= 9) rank = '\uD83D\uDC06 Cheetah Speed!';
+                    else if (avgCps >= 6.5) rank = '\uD83E\uDD85 Falcon Reflexes!';
+                    rankHeading.textContent = rank;
+                    finalTapsEl.textContent = taps;
+                    finalCpsEl.textContent = avgCps.toFixed(1);
+                    finalBestEl.textContent = bestTaps;
+                    resultModal.classList.remove('hidden');
+                    return;
+                }
+                rafId = requestAnimationFrame(tick);
+            }
+
+            tapPad.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                registerTap(e.clientX, e.clientY);
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.code === 'Space' && !e.repeat && state !== 'done') {
+                    e.preventDefault();
+                    registerTap(0, 0);
+                }
+            });
+
+            document.querySelectorAll('#modeRow .mode-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#modeRow .mode-btn').forEach((x) => x.classList.remove('active'));
+                    btn.classList.add('active');
+                    duration = parseInt(btn.dataset.secs, 10);
+                    resetRun();
+                });
+            });
+
+            document.getElementById('resetBtn').addEventListener('click', resetRun);
+            document.getElementById('playAgainBtn').addEventListener('click', resetRun);
+            resetRun();
+        })();
+    </script>
+</body>
+</html>

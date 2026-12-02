@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.multitoolshub.co.in/index.html</loc><priority>1.0</priority></url>
+  <url><loc>https://www.multitoolshub.co.in/games.html</loc><priority>0.9</priority></url>
   <url><loc>https://www.multitoolshub.co.in/about.html</loc><priority>0.8</priority></url>
   <url><loc>https://www.multitoolshub.co.in/privacy.html</loc><priority>0.8</priority></url>
   <url><loc>https://www.multitoolshub.co.in/contact.html</loc><priority>0.8</priority></url>
@@ -37,9 +38,9 @@
   <url><loc>https://www.multitoolshub.co.in/tools/image/jpg-to-png.html</loc><priority>0.6</priority></url>
   <url><loc>https://www.multitoolshub.co.in/tools/image/meme-generator.html</loc><priority>0.6</priority></url>
   <url><loc>https://www.multitoolshub.co.in/tools/image/png-to-jpg.html</loc><priority>0.6</priority></url>
+  <url><loc>https://www.multitoolshub.co.in/tools/image/remove-background.html</loc><priority>0.6</priority></url>
   <url><loc>https://www.multitoolshub.co.in/tools/image/thumbnail-preview.html</loc><priority>0.6</priority></url>
   <url><loc>https://www.multitoolshub.co.in/tools/image/webp-to-jpg.html</loc><priority>0.6</priority></url>
-  <url><loc>https://www.multitoolshub.co.in/tools/image/remove-background.html</loc><priority>0.8</priority></url>
   <url><loc>https://www.multitoolshub.co.in/tools/math/age-calc.html</loc><priority>0.6</priority></url>
   <url><loc>https://www.multitoolshub.co.in/tools/math/binary-converter.html</loc><priority>0.6</priority></url>
   <url><loc>https://www.multitoolshub.co.in/tools/math/bmi-calc.html</loc><priority>0.6</priority></url>
@@ -159,10 +160,14 @@
   <url><loc>https://www.multitoolshub.co.in/blog/ultimate-guide-pdf-tools.html</loc><priority>0.7</priority></url>
   <url><loc>https://www.multitoolshub.co.in/blog/ultimate-image-compression-guide.html</loc><priority>0.7</priority></url>
   <url><loc>https://www.multitoolshub.co.in/blog/webp-to-jpg-compatibility-guide.html</loc><priority>0.7</priority></url>
-  <url>
-    <loc>https://www.multitoolshub.co.in/privacy-policy.html</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
+  <url><loc>https://www.multitoolshub.co.in/games/block-puzzle.html</loc><priority>0.8</priority></url>
+  <url><loc>https://www.multitoolshub.co.in/games/brick-breaker.html</loc><priority>0.8</priority></url>
+  <url><loc>https://www.multitoolshub.co.in/games/bubble-pop.html</loc><priority>0.8</priority></url>
+  <url><loc>https://www.multitoolshub.co.in/games/color-rush.html</loc><priority>0.8</priority></url>
+  <url><loc>https://www.multitoolshub.co.in/games/fruit-slice.html</loc><priority>0.8</priority></url>
+  <url><loc>https://www.multitoolshub.co.in/games/memory-match.html</loc><priority>0.8</priority></url>
+  <url><loc>https://www.multitoolshub.co.in/games/number-puzzle.html</loc><priority>0.8</priority></url>
+  <url><loc>https://www.multitoolshub.co.in/games/quick-reflex.html</loc><priority>0.8</priority></url>
+  <url><loc>https://www.multitoolshub.co.in/games/space-dodge.html</loc><priority>0.8</priority></url>
+  <url><loc>https://www.multitoolshub.co.in/games/tap-challenge.html</loc><priority>0.8</priority></url>
 </urlset>

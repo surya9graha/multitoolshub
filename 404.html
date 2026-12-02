@@ -160,14 +160,18 @@
             <a href="index.html" class="logo">MultiTools Hub</a>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
+                <li><a href="games.html" class="nav-arcade-link">Arcade <span class="nav-new-badge">NEW</span></a></li>
                 <li><a href="blog/index.html">Blog</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="contact.html">Contact</a></li>
                 <li><a href="sitemap.html">Sitemap</a></li>
             </ul>
-            <button class="theme-btn" id="themeSwitch" title="Toggle Dark/Light Mode">
+            <div class="nav-actions">
+                <button class="theme-btn" id="themeSwitch" title="Toggle Dark/Light Mode">
                 <i class="fas fa-sun"></i>
             </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" title="Toggle Navigation Menu" aria-label="Toggle Navigation Menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+            </div>
         </div>
     </header>
 
@@ -254,5 +258,33 @@
             });
         }
     </script>
+
+    <script>
+        (function() {
+            var btn = document.getElementById('mobileMenuBtn');
+            var nav = document.querySelector('.nav-links');
+            if (!btn || !nav || btn.dataset.menuBound === '1') return;
+            btn.dataset.menuBound = '1';
+            function setOpen(open) {
+                nav.classList.toggle('open', open);
+                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                var icon = btn.querySelector('i');
+                if (icon) icon.className = open ? 'fas fa-times' : 'fas fa-bars';
+            }
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                setOpen(!nav.classList.contains('open'));
+            });
+            nav.querySelectorAll('a').forEach(function(a) {
+                a.addEventListener('click', function() { setOpen(false); });
+            });
+            document.addEventListener('click', function(e) {
+                if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) {
+                    setOpen(false);
+                }
+            });
+        })();
+    </script>
+
 </body>
 </html>

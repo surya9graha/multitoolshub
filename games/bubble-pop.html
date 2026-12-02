@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FSZPL7TBSE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-FSZPL7TBSE');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubble Pop - Free Arcade Reflex Game | MultiTools Hub</title>
+    <meta name="description" content="Play Bubble Pop online for free. Pop colorful rising bubbles before the 60-second timer ends, trigger golden bonus bubbles, and chase new high scores.">
+    <link rel="canonical" href="https://www.multitoolshub.co.in/games/bubble-pop.html">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1356057643477835" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --bg: #080a16; --card: rgba(18, 22, 46, 0.92); --surface: #111632;
+            --text: #ffffff; --muted: #cbd5e1; --border: rgba(148, 163, 184, 0.25); --primary: #38bdf8;
+        }
+        [data-theme="light"] {
+            --bg: #f8fafc; --card: #ffffff; --surface: #f1f5f9;
+            --text: #0f172a; --muted: #475569; --border: #cbd5e1; --primary: #0284c7;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+        .topbar { max-width: 1100px; margin: 14px auto 0; padding: 12px 18px; background: var(--card); border: 1px solid var(--border); border-radius: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        .back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: linear-gradient(135deg, #06b6d4, #3b82f6); color: #ffffff; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+        .game-brand { font-weight: 800; font-size: 1.15rem; }
+        .top-controls { display: flex; gap: 8px; }
+        .icon-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+        .container { max-width: 1100px; margin: 22px auto; padding: 0 16px; }
+        .hud-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+        .hud-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 10px 12px; text-align: center; }
+        .hud-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); font-weight: 700; }
+        .hud-val { font-size: 1.35rem; font-weight: 800; }
+        .stage-wrap { position: relative; background: #071326; border: 2px solid var(--border); border-radius: 24px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
+        canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; touch-action: none; cursor: pointer; }
+        .overlay-modal { position: absolute; inset: 0; background: rgba(7, 14, 30, 0.86); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
+        .overlay-modal.hidden { display: none; }
+        .modal-card { background: #0f1b38; border: 1px solid rgba(255,255,255,0.16); border-radius: 24px; padding: 26px 24px; max-width: 440px; width: 100%; text-align: center; color: #fff; }
+        .modal-card h2 { font-size: 1.85rem; margin-bottom: 8px; }
+        .modal-stats { display: flex; justify-content: center; gap: 24px; margin: 16px 0; padding: 12px; background: rgba(255,255,255,0.06); border-radius: 14px; }
+        .modal-stats div strong { display: block; font-size: 1.5rem; color: #38bdf8; }
+        .modal-stats div span { font-size: 0.78rem; color: #cbd5e1; }
+        .primary-btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 13px 22px; border: none; border-radius: 14px; background: linear-gradient(135deg, #06b6d4, #3b82f6); color: #fff; font-size: 1rem; font-weight: 800; cursor: pointer; margin-bottom: 10px; }
+        .secondary-link { display: inline-block; color: #cbd5e1; font-size: 0.88rem; text-decoration: underline; margin-bottom: 16px; }
+        .play-promo-box { border-top: 1px solid rgba(255,255,255,0.12); padding-top: 14px; margin-top: 6px; text-align: left; }
+        .play-promo-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.8px; color: #94a3b8; font-weight: 700; margin-bottom: 8px; text-align: center; }
+        .play-promo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .play-chip { display: block; padding: 9px 10px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); color: #fff; text-decoration: none; font-size: 0.78rem; }
+        .play-chip strong { display: block; color: #4ade80; font-size: 0.8rem; }
+        .ad-safe-slot { margin: 42px auto; min-height: 120px; display: flex; align-items: center; justify-content: center; border: 1px dashed var(--border); border-radius: 16px; color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.8px; }
+        .guide-card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 32px 26px; margin-bottom: 40px; }
+        .guide-card h1 { font-size: 1.9rem; margin-bottom: 14px; }
+        .guide-card h2 { font-size: 1.35rem; margin: 24px 0 10px; color: var(--primary); }
+        .guide-card p, .guide-card li { color: var(--muted); margin-bottom: 12px; }
+        .guide-card ul { padding-left: 20px; }
+        footer { border-top: 1px solid var(--border); background: var(--card); padding: 36px 16px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+        footer a { color: var(--muted); }
+        @media (max-width: 600px) {
+            .hud-bar { grid-template-columns: repeat(2, 1fr); }
+            .play-promo-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <nav class="topbar">
+        <a href="../games.html" class="back-btn">&larr; Back to Arcade</a>
+        <div class="game-brand">&#x1FAE7; Bubble Pop</div>
+        <div class="top-controls">
+            <button type="button" class="icon-btn" id="muteBtn">&#x1F50A; Sound On</button>
+            <button type="button" class="icon-btn" id="themeBtn">&#x2600;&#xFE0F;</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="hud-bar">
+            <div class="hud-box"><div class="hud-label">Score</div><div class="hud-val" id="scoreVal">0</div></div>
+            <div class="hud-box"><div class="hud-label">Best</div><div class="hud-val" id="bestVal">0</div></div>
+            <div class="hud-box"><div class="hud-label">Combo</div><div class="hud-val" id="comboVal">x1</div></div>
+            <div class="hud-box"><div class="hud-label">Time</div><div class="hud-val" id="timeVal">60s</div></div>
+        </div>
+
+        <div class="stage-wrap">
+            <canvas id="gameCanvas" width="800" height="500"></canvas>
+
+            <div class="overlay-modal" id="startModal">
+                <div class="modal-card">
+                    <h2>&#x1FAE7; Bubble Pop</h2>
+                    <p style="color:#cbd5e1; margin-bottom:18px;">Pop rising glossy bubbles fast for combo multipliers! Catch Gold Stars (+50) and Ice Clocks (+5 seconds).</p>
+                    <button type="button" class="primary-btn" id="startBtn">&#9654; Start 60s Run</button>
+                    <a href="../games.html" class="secondary-link">Explore Other Games</a>
+                </div>
+            </div>
+
+            <div class="overlay-modal hidden" id="gameOverModal">
+                <div class="modal-card">
+                    <h2>Time's Up!</h2>
+                    <div class="modal-stats">
+                        <div><strong id="finalScore">0</strong><span>Final Score</span></div>
+                        <div><strong id="finalBest">0</strong><span>Best Record</span></div>
+                    </div>
+                    <button type="button" class="primary-btn" id="restartBtn">&#x1F504; Play Again</button>
+                    <a href="../games.html" class="secondary-link">All Arcade Games</a>
+                    <div class="play-promo-box">
+                        <div class="play-promo-title">Try Our Mobile Games on Google Play</div>
+                        <div class="play-promo-grid">
+                            <a class="play-chip" href="https://play.google.com/store/apps/details?id=com.sbapps.arrowunravel" target="_blank" rel="noopener noreferrer">
+                                <strong>Arrow Unravel</strong>Logic Puzzle Game
+                            </a>
+                            <a class="play-chip" href="https://play.google.com/store/apps/details?id=com.sbapps.skydefense" target="_blank" rel="noopener noreferrer">
+                                <strong>Sky Defense</strong>Action Arcade Shooter
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ad-safe-slot">Advertisement</div>
+
+        <article class="guide-card">
+            <h1>How to Play Bubble Pop Online</h1>
+            <p>Bubble Pop is a crisp, colorful 60-second arcade popping challenge designed to sharpen hand-eye coordination and click accuracy. Translucent neon bubbles drift upward from the ocean floor at varying speeds and sizes, inviting you to burst as many as possible before the countdown hits zero.</p>
+
+            <h2>Controls (Mobile &amp; Desktop)</h2>
+            <ul>
+                <li><strong>Mobile &amp; Tablet:</strong> Tap directly on any rising bubble using your finger to pop it instantly with expanding ripple rings.</li>
+                <li><strong>Desktop:</strong> Aim with your mouse pointer and click bubbles cleanly without missing into empty water.</li>
+            </ul>
+
+            <h2>Special Bubbles &amp; Combo Multipliers</h2>
+            <ul>
+                <li><strong>Standard Neon Bubbles:</strong> Smaller bubbles travel faster and reward more base points (up to 30 pts) than large slow bubbles (10–15 pts).</li>
+                <li><strong>Golden Star Bubble (&#x2B50;):</strong> Awards a hefty <strong>+50 base points</strong> multiplied by your active combo streak!</li>
+                <li><strong>Ice Clock Bubble (&#x2744;&#xFE0F;):</strong> Instantly adds <strong>+5 bonus seconds</strong> onto your remaining match timer so you can extend your run.</li>
+                <li><strong>Accuracy Streaks:</strong> Consecutive accurate taps increase your Combo Multiplier (x1, x2, x3, up to x4). Missing a tap on empty space resets your multiplier back to x1.</li>
+            </ul>
+
+            <h2>Tips for Setting New Records</h2>
+            <ul>
+                <li><strong>Prioritize Ice Clock Bubbles:</strong> Whenever a frosty blue clock bubble drifts upward, pop it immediately to add five precious seconds to your countdown. Extending a single run from 60 seconds to 80 or 90 seconds can easily double your total score.</li>
+                <li><strong>Protect Your x4 Multiplier:</strong> Missing a tap into open water drops your multiplier straight back to x1. Take controlled, deliberate taps rather than blind rapid clicking so you stay at x4 as long as possible.</li>
+                <li><strong>Target Smaller Bubbles First:</strong> Smaller, faster bubbles carry higher base point values than wide slow ones, rewarding precision aiming with bigger multiplied payouts.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <p><strong>Does Bubble Pop work offline or on mobile touchscreens?</strong> Once loaded in your browser tab, the entire HTML5 Canvas engine and Web Audio synthesizer run locally inside your device with zero external network lag. Touch gestures map directly to screen coordinates, giving mobile and tablet players crisp, responsive feedback.</p>
+            <p><strong>Where are high scores stored?</strong> Your personal best score is stored securely in your browser's local storage so it stays ready whenever you return without requiring logins or accounts.</p>
+        </article>
+    </main>
+
+    <footer>
+        &copy; 2026 MultiTools Hub &bull; <a href="../index.html">Home</a> &bull; <a href="../games.html">Arcade</a> &bull; <a href="../privacy-policy.html">Privacy Policy</a> &bull; <a href="../terms.html">Terms</a> &bull; <a href="../contact.html">Contact</a>
+    </footer>
+
+    <script>
+        (function () {
+            const BEST_STORAGE_ID = 'mth_hs_bubble_pop';
+            const MUTE_STORAGE_ID = 'mth_arcade_muted';
+            const THEME_KEY = 'theme';
+            const canvas = document.getElementById('gameCanvas');
+            const ctx = canvas.getContext('2d');
+            const W = 800, H = 500;
+
+            const scoreEl = document.getElementById('scoreVal');
+            const bestEl = document.getElementById('bestVal');
+            const comboEl = document.getElementById('comboVal');
+            const timeEl = document.getElementById('timeVal');
+            const startModal = document.getElementById('startModal');
+            const gameOverModal = document.getElementById('gameOverModal');
+            const finalScoreEl = document.getElementById('finalScore');
+            const finalBestEl = document.getElementById('finalBest');
+            const muteBtn = document.getElementById('muteBtn');
+            const themeBtn = document.getElementById('themeBtn');
+
+            let muted = localStorage.getItem(MUTE_STORAGE_ID) === '1';
+            let audioCtx = null;
+            function ensureAudio() {
+                if (!audioCtx && !muted) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (AC) audioCtx = new AC();
+                }
+                if (audioCtx && audioCtx.state === 'suspended' && !muted) audioCtx.resume();
+            }
+            function playPop(freq, endFreq, dur) {
+                if (muted) return;
+                ensureAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+                osc.frequency.exponentialRampToValueAtTime(endFreq, now + dur);
+                gain.gain.setValueAtTime(0.16, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + dur);
+            }
+            function updateMuteUI() { muteBtn.textContent = muted ? '\uD83D\uDD07 Muted' : '\uD83D\uDD0A Sound On'; }
+            updateMuteUI();
+            muteBtn.addEventListener('click', () => { muted = !muted; localStorage.setItem(MUTE_STORAGE_ID, muted ? '1' : '0'); updateMuteUI(); });
+            function applyTheme(t) { document.body.setAttribute('data-theme', t); themeBtn.textContent = t === 'dark' ? '\u2600\uFE0F' : '\uD83C\uDF19'; }
+            applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+            themeBtn.addEventListener('click', () => {
+                const n = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                localStorage.setItem(THEME_KEY, n); applyTheme(n);
+            });
+
+            const COLORS = ['#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#fb923c', '#22d3ee'];
+            let bestScore = parseInt(localStorage.getItem(BEST_STORAGE_ID) || '0', 10) || 0;
+            bestEl.textContent = bestScore;
+
+            let running = false, score = 0, timeLeft = 60, streak = 0, mult = 1;
+            let bubbles = [], ripples = [], floatTexts = [], spawnAcc = 0, lastTime = 0;
+
+            function syncHUD() {
+                scoreEl.textContent = score;
+                bestEl.textContent = bestScore;
+                comboEl.textContent = 'x' + mult;
+                timeEl.textContent = Math.max(0, Math.ceil(timeLeft)) + 's';
+            }
+
+            function spawnBubble() {
+                const roll = Math.random();
+                let kind = 'normal';
+                if (roll < 0.08) kind = 'gold';
+                else if (roll < 0.14) kind = 'ice';
+
+                const r = kind === 'normal' ? 19 + Math.random() * 24 : 24;
+                const color = kind === 'gold' ? '#facc15' : (kind === 'ice' ? '#7dd3fc' : COLORS[Math.floor(Math.random() * COLORS.length)]);
+                const speed = kind === 'normal' ? (75 + (44 - r) * 3.1) : 135;
+                bubbles.push({
+                    x: 40 + Math.random() * (W - 80),
+                    y: H + r + 10,
+                    r, color, kind,
+                    vy: -speed,
+                    wobble: Math.random() * Math.PI * 2,
+                    basePts: kind === 'gold' ? 50 : Math.round(10 + (45 - r) * 0.75)
+                });
+            }
+
+            function startGame() {
+                score = 0; timeLeft = 60; streak = 0; mult = 1;
+                bubbles = []; ripples = []; floatTexts = []; spawnAcc = 0;
+                for (let i = 0; i < 6; i++) spawnBubble();
+                running = true;
+                syncHUD();
+                startModal.classList.add('hidden');
+                gameOverModal.classList.add('hidden');
+                lastTime = performance.now();
+                requestAnimationFrame(loop);
+            }
+
+            function finishGame() {
+                running = false;
+                if (score > bestScore) { bestScore = score; localStorage.setItem(BEST_STORAGE_ID, String(bestScore)); }
+                syncHUD();
+                finalScoreEl.textContent = score;
+                finalBestEl.textContent = bestScore;
+                gameOverModal.classList.remove('hidden');
+                playPop(520, 240, 0.3);
+            }
+
+            canvas.addEventListener('pointerdown', (e) => {
+                if (!running) return;
+                ensureAudio();
+                const rect = canvas.getBoundingClientRect();
+                const px = (e.clientX - rect.left) * (W / rect.width);
+                const py = (e.clientY - rect.top) * (H / rect.height);
+                let hit = false;
+                for (let i = bubbles.length - 1; i >= 0; i--) {
+                    const b = bubbles[i];
+                    if (Math.hypot(px - b.x, py - b.y) <= b.r + 7) {
+                        hit = true;
+                        streak += 1;
+                        mult = Math.min(4, 1 + Math.floor(streak / 5));
+                        const pts = b.basePts * mult;
+                        score += pts;
+                        if (b.kind === 'ice') {
+                            timeLeft = Math.min(99, timeLeft + 5);
+                            floatTexts.push({ x: b.x, y: b.y, text: '+5s & +' + pts, color: '#7dd3fc', life: 0.9 });
+                            playPop(620, 1180, 0.14);
+                        } else if (b.kind === 'gold') {
+                            floatTexts.push({ x: b.x, y: b.y, text: 'GOLD +' + pts, color: '#fde047', life: 0.95 });
+                            playPop(700, 1320, 0.16);
+                        } else {
+                            floatTexts.push({ x: b.x, y: b.y, text: '+' + pts, color: '#ffffff', life: 0.65 });
+                            playPop(340 + (45 - b.r) * 8, 900, 0.09);
+                        }
+                        ripples.push({ x: b.x, y: b.y, r: b.r * 0.6, maxR: b.r * 2.1, color: b.color, life: 0.35 });
+                        bubbles.splice(i, 1);
+                        if (score > bestScore) { bestScore = score; localStorage.setItem(BEST_STORAGE_ID, String(bestScore)); }
+                        syncHUD();
+                        break;
+                    }
+                }
+                if (!hit) {
+                    streak = 0; mult = 1;
+                    ripples.push({ x: px, y: py, r: 4, maxR: 22, color: '#94a3b8', life: 0.25 });
+                    playPop(180, 120, 0.08);
+                    syncHUD();
+                }
+            });
+
+            function loop(now) {
+                const dt = Math.min(0.05, (now - lastTime) / 1000);
+                lastTime = now;
+
+                if (running) {
+                    timeLeft -= dt;
+                    if (timeLeft <= 0) {
+                        timeLeft = 0;
+                        finishGame();
+                    }
+                    spawnAcc += dt;
+                    if (spawnAcc >= 0.42) {
+                        spawnAcc = 0;
+                        if (bubbles.length < 20) spawnBubble();
+                    }
+                    for (let i = bubbles.length - 1; i >= 0; i--) {
+                        const b = bubbles[i];
+                        b.wobble += dt * 3;
+                        b.y += b.vy * dt;
+                        b.x += Math.sin(b.wobble) * 28 * dt;
+                        if (b.y < -b.r - 15) bubbles.splice(i, 1);
+                    }
+                    syncHUD();
+                }
+
+                for (let i = ripples.length - 1; i >= 0; i--) {
+                    const rp = ripples[i];
+                    rp.life -= dt;
+                    rp.r += (rp.maxR - rp.r) * Math.min(1, dt * 10);
+                    if (rp.life <= 0) ripples.splice(i, 1);
+                }
+                for (let i = floatTexts.length - 1; i >= 0; i--) {
+                    const ft = floatTexts[i];
+                    ft.y -= 42 * dt;
+                    ft.life -= dt;
+                    if (ft.life <= 0) floatTexts.splice(i, 1);
+                }
+
+                // Draw background gradient
+                const grad = ctx.createLinearGradient(0, 0, 0, H);
+                grad.addColorStop(0, '#07142b');
+                grad.addColorStop(1, '#0b2247');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, W, H);
+
+                // Draw bubbles
+                for (const b of bubbles) {
+                    const g = ctx.createRadialGradient(b.x - b.r * 0.3, b.y - b.r * 0.3, b.r * 0.1, b.x, b.y, b.r);
+                    g.addColorStop(0, 'rgba(255,255,255,0.65)');
+                    g.addColorStop(0.55, b.color + '88');
+                    g.addColorStop(1, b.color + 'dd');
+                    ctx.beginPath();
+                    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                    ctx.fillStyle = g;
+                    ctx.fill();
+                    ctx.lineWidth = 2;
+                    ctx.strokeStyle = '#ffffff88';
+                    ctx.stroke();
+
+                    if (b.kind === 'gold' || b.kind === 'ice') {
+                        ctx.font = '20px sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillStyle = '#fff';
+                        ctx.fillText(b.kind === 'gold' ? '\u2B50' : '\u2744\uFE0F', b.x, b.y + 1);
+                    }
+                }
+
+                for (const rp of ripples) {
+                    ctx.globalAlpha = Math.max(0, rp.life * 2.5);
+                    ctx.strokeStyle = rp.color;
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+                ctx.globalAlpha = 1;
+
+                ctx.textAlign = 'center';
+                for (const ft of floatTexts) {
+                    ctx.globalAlpha = Math.max(0, ft.life * 1.4);
+                    ctx.fillStyle = ft.color;
+                    ctx.font = 'bold 20px Inter, sans-serif';
+                    ctx.fillText(ft.text, ft.x, ft.y);
+                }
+                ctx.globalAlpha = 1;
+
+                if (running || ripples.length || floatTexts.length) requestAnimationFrame(loop);
+            }
+
+            document.getElementById('startBtn').addEventListener('click', startGame);
+            document.getElementById('restartBtn').addEventListener('click', startGame);
+        })();
+    </script>
+</body>
+</html>

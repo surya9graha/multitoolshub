@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FSZPL7TBSE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-FSZPL7TBSE');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit Slice - Free HTML5 Arcade Game | MultiTools Hub</title>
+    <meta name="description" content="Play Fruit Slice online for free. Swipe across your screen to slice flying fruits into combos while dodging bombs. 60fps HTML5 game for mobile and desktop.">
+    <link rel="canonical" href="https://www.multitoolshub.co.in/games/fruit-slice.html">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1356057643477835" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --bg: #080a16;
+            --card: rgba(18, 22, 46, 0.92);
+            --surface: #111632;
+            --text: #ffffff;
+            --muted: #cbd5e1;
+            --border: rgba(148, 163, 184, 0.25);
+            --accent: #f43f5e;
+            --accent2: #fb923c;
+            --primary: #818cf8;
+        }
+        [data-theme="light"] {
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --surface: #f1f5f9;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #cbd5e1;
+            --primary: #4338ca;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+        .topbar {
+            max-width: 1100px;
+            margin: 14px auto 0;
+            padding: 12px 18px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .game-brand {
+            font-weight: 800;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .top-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .icon-btn {
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 22px auto;
+            padding: 0 16px;
+        }
+        .hud-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .hud-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 10px 14px;
+            text-align: center;
+        }
+        .hud-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--muted);
+            font-weight: 700;
+        }
+        .hud-val {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+        .stage-wrap {
+            position: relative;
+            background: radial-gradient(circle at 50% 25%, #1e1b4b 0%, #090d1f 100%);
+            border: 2px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 10;
+            touch-action: none;
+            cursor: crosshair;
+        }
+        .overlay-modal {
+            position: absolute;
+            inset: 0;
+            background: rgba(8, 10, 24, 0.86);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 10;
+        }
+        .overlay-modal.hidden { display: none; }
+        .modal-card {
+            background: #121735;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 24px;
+            padding: 26px 24px;
+            max-width: 440px;
+            width: 100%;
+            text-align: center;
+            color: #ffffff;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+        }
+        .modal-card h2 {
+            font-size: 1.85rem;
+            margin-bottom: 8px;
+        }
+        .modal-stats {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin: 16px 0;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+        }
+        .modal-stats div strong {
+            display: block;
+            font-size: 1.5rem;
+            color: #fb923c;
+        }
+        .modal-stats div span {
+            font-size: 0.78rem;
+            color: #cbd5e1;
+        }
+        .primary-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 13px 22px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #f43f5e, #fb923c);
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+        .secondary-link {
+            display: inline-block;
+            color: #cbd5e1;
+            font-size: 0.88rem;
+            text-decoration: underline;
+            margin-bottom: 16px;
+        }
+        .play-promo-box {
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            padding-top: 14px;
+            margin-top: 6px;
+            text-align: left;
+        }
+        .play-promo-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #94a3b8;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        .play-promo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .play-chip {
+            display: block;
+            padding: 9px 10px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.78rem;
+            line-height: 1.3;
+        }
+        .play-chip strong { display: block; color: #4ade80; font-size: 0.8rem; }
+        .ad-safe-slot {
+            margin: 42px auto;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed var(--border);
+            border-radius: 16px;
+            color: var(--muted);
+            font-size: 0.78rem;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+        .guide-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 32px 26px;
+            margin-bottom: 40px;
+        }
+        .guide-card h1 { font-size: 1.9rem; margin-bottom: 14px; }
+        .guide-card h2 { font-size: 1.35rem; margin: 24px 0 10px; color: var(--primary); }
+        .guide-card p, .guide-card li { color: var(--muted); margin-bottom: 12px; }
+        .guide-card ul { padding-left: 20px; }
+        footer {
+            border-top: 1px solid var(--border);
+            background: var(--card);
+            padding: 36px 16px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        footer a { color: var(--muted); }
+        @media (max-width: 600px) {
+            .play-promo-grid { grid-template-columns: 1fr; }
+            .hud-val { font-size: 1.15rem; }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <nav class="topbar" aria-label="Game Navigation">
+        <a href="../games.html" class="back-btn">&larr; Back to Arcade</a>
+        <div class="game-brand"><span>&#x1F349;</span> Fruit Slice</div>
+        <div class="top-controls">
+            <button type="button" class="icon-btn" id="muteBtn" aria-label="Toggle Sound">&#x1F50A; Sound On</button>
+            <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle Dark or Light Mode">&#x2600;&#xFE0F;</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="hud-bar">
+            <div class="hud-box">
+                <div class="hud-label">Score</div>
+                <div class="hud-val" id="scoreVal">0</div>
+            </div>
+            <div class="hud-box">
+                <div class="hud-label">Best</div>
+                <div class="hud-val" id="bestVal">0</div>
+            </div>
+            <div class="hud-box">
+                <div class="hud-label">Lives</div>
+                <div class="hud-val" id="livesVal">&#x2764;&#xFE0F;&#x2764;&#xFE0F;&#x2764;&#xFE0F;</div>
+            </div>
+        </div>
+
+        <div class="stage-wrap">
+            <canvas id="gameCanvas" width="800" height="500"></canvas>
+
+            <div class="overlay-modal" id="startModal">
+                <div class="modal-card">
+                    <h2>&#x1F349; Fruit Slice</h2>
+                    <p style="color:#cbd5e1; margin-bottom:18px;">Drag or swipe fast across flying fruits to rack up combos. Avoid hitting bombs and don't drop unsliced fruit!</p>
+                    <button type="button" class="primary-btn" id="startBtn">&#9654; Start Slicing</button>
+                    <a href="../games.html" class="secondary-link">Explore Other Games</a>
+                </div>
+            </div>
+
+            <div class="overlay-modal hidden" id="gameOverModal">
+                <div class="modal-card">
+                    <h2 id="overTitle">Game Over!</h2>
+                    <p id="overReason" style="color:#fda4af; font-size:0.92rem;"></p>
+                    <div class="modal-stats">
+                        <div><strong id="finalScore">0</strong><span>Your Score</span></div>
+                        <div><strong id="finalBest">0</strong><span>Best Record</span></div>
+                    </div>
+                    <button type="button" class="primary-btn" id="restartBtn">&#x1F504; Play Again</button>
+                    <a href="../games.html" class="secondary-link">All Arcade Games</a>
+                    <div class="play-promo-box">
+                        <div class="play-promo-title">Try Our Mobile Games on Google Play</div>
+                        <div class="play-promo-grid">
+                            <a class="play-chip" href="https://play.google.com/store/apps/details?id=com.sbapps.arrowunravel" target="_blank" rel="noopener noreferrer">
+                                <strong>Arrow Unravel</strong>
+                                Logic Puzzle Game
+                            </a>
+                            <a class="play-chip" href="https://play.google.com/store/apps/details?id=com.sbapps.skydefense" target="_blank" rel="noopener noreferrer">
+                                <strong>Sky Defense</strong>
+                                Action Arcade Shooter
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ad-safe-slot" aria-label="Advertisement Space">Advertisement</div>
+
+        <article class="guide-card">
+            <h1>How to Play Fruit Slice Online</h1>
+            <p>Fruit Slice is a fast-paced 60fps HTML5 arcade game built directly into MultiTools Hub. Fresh fruits are launched upward into the air in realistic parabolic arcs, and your goal is to slice cleanly through every single fruit before it falls off the bottom of the screen while strictly avoiding dark explosive bombs.</p>
+
+            <h2>Controls (Desktop &amp; Mobile)</h2>
+            <ul>
+                <li><strong>Mobile &amp; Tablet:</strong> Touch the arena and swipe rapidly across flying fruits using your finger. Multi-fruit sweeps trigger instant blade combo bonuses.</li>
+                <li><strong>Desktop &amp; Laptop:</strong> Hold down your left mouse button or trackpad and drag swiftly across fruits to unleash a glowing cyan blade trail.</li>
+            </ul>
+
+            <h2>Scoring, Combos &amp; Lives</h2>
+            <p>Each fruit sliced cleanly awards <strong>+10 points</strong> and bursts into colorful juice particles and halved sprites. Slicing three or more fruits inside a single rapid stroke activates a <strong>Combo Bonus</strong>, adding extra points directly to your score. You start every session with three lives (represented by hearts in the top bar). Dropping an unsliced fruit below the bottom edge deducts one life, while slicing an active bomb detonates immediately and ends your round.</p>
+
+            <h2>Pro Tips for High Scores</h2>
+            <ul>
+                <li><strong>Wait for the Apex:</strong> Fruits pause momentarily at the highest point of their arc, giving you a reliable window to line up a multi-fruit combo swipe.</li>
+                <li><strong>Short Controlled Strokes:</strong> Rather than waving wildly across the whole canvas, make crisp short slashes away from nearby bombs.</li>
+                <li><strong>Watch the Launch Edges:</strong> As your score rises, waves spawn faster from multiple angles. Keep your cursor near the center-upper half so you never get caught off guard.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <p><strong>Are high scores saved?</strong> Yes, your top score is stored privately inside your browser's local storage with zero account signup required. You can also toggle synthesized Web Audio sound effects on or off anytime from the top bar.</p>
+        </article>
+    </main>
+
+    <footer>
+        &copy; 2026 MultiTools Hub &bull;
+        <a href="../index.html">Home</a> &bull;
+        <a href="../games.html">Arcade</a> &bull;
+        <a href="../privacy-policy.html">Privacy Policy</a> &bull;
+        <a href="../terms.html">Terms</a> &bull;
+        <a href="../contact.html">Contact</a>
+    </footer>
+
+    <script>
+        (function () {
+            const BEST_STORAGE_ID = 'mth_hs_fruit_slice';
+            const MUTE_STORAGE_ID = 'mth_arcade_muted';
+            const THEME_KEY = 'theme';
+
+            const canvas = document.getElementById('gameCanvas');
+            const ctx = canvas.getContext('2d');
+            const W = 800, H = 500;
+
+            const scoreEl = document.getElementById('scoreVal');
+            const bestEl = document.getElementById('bestVal');
+            const livesEl = document.getElementById('livesVal');
+            const startModal = document.getElementById('startModal');
+            const gameOverModal = document.getElementById('gameOverModal');
+            const finalScoreEl = document.getElementById('finalScore');
+            const finalBestEl = document.getElementById('finalBest');
+            const overReasonEl = document.getElementById('overReason');
+            const muteBtn = document.getElementById('muteBtn');
+            const themeBtn = document.getElementById('themeBtn');
+
+            let muted = localStorage.getItem(MUTE_STORAGE_ID) === '1';
+            let audioCtx = null;
+
+            function ensureAudio() {
+                if (!audioCtx && !muted) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (AC) audioCtx = new AC();
+                }
+                if (audioCtx && audioCtx.state === 'suspended' && !muted) audioCtx.resume();
+            }
+
+            function playTone(type, f1, f2, dur, vol) {
+                if (muted) return;
+                ensureAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(f1, now);
+                osc.frequency.exponentialRampToValueAtTime(Math.max(40, f2), now + dur);
+                gain.gain.setValueAtTime(vol, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + dur);
+            }
+
+            function updateMuteUI() {
+                muteBtn.textContent = muted ? '\uD83D\uDD07 Muted' : '\uD83D\uDD0A Sound On';
+            }
+            updateMuteUI();
+            muteBtn.addEventListener('click', () => {
+                muted = !muted;
+                localStorage.setItem(MUTE_STORAGE_ID, muted ? '1' : '0');
+                updateMuteUI();
+            });
+
+            function applyTheme(t) {
+                document.body.setAttribute('data-theme', t);
+                themeBtn.textContent = t === 'dark' ? '\u2600\uFE0F' : '\uD83C\uDF19';
+            }
+            applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+            themeBtn.addEventListener('click', () => {
+                const next = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                localStorage.setItem(THEME_KEY, next);
+                applyTheme(next);
+            });
+
+            const FRUITS = [
+                { emoji: '\uD83C\uDF49', color: '#fb7185' },
+                { emoji: '\uD83C\uDF4A', color: '#fb923c' },
+                { emoji: '\uD83C\uDF4B', color: '#facc15' },
+                { emoji: '\uD83C\uDF53', color: '#ef4444' },
+                { emoji: '\uD83C\uDF4D', color: '#eab308' },
+                { emoji: '\uD83E\uDD5D', color: '#4ade80' },
+                { emoji: '\uD83C\uDF47', color: '#a855f7' }
+            ];
+
+            let bestScore = parseInt(localStorage.getItem(BEST_STORAGE_ID) || '0', 10) || 0;
+            bestEl.textContent = bestScore;
+
+            let running = false;
+            let score = 0;
+            let lives = 3;
+            let objects = [];
+            let particles = [];
+            let popups = [];
+            let trail = [];
+            let isDown = false;
+            let spawnTimer = 0;
+            let flashAlpha = 0;
+            let comboCount = 0;
+            let comboTimer = 0;
+            let lastTime = 0;
+
+            function syncHUD() {
+                scoreEl.textContent = score;
+                bestEl.textContent = bestScore;
+                livesEl.textContent = lives > 0 ? '\u2764\uFE0F'.repeat(lives) : '\uD83D\uDC94';
+            }
+
+            function resetGame() {
+                score = 0;
+                lives = 3;
+                objects = [];
+                particles = [];
+                popups = [];
+                trail = [];
+                spawnTimer = 0.25;
+                flashAlpha = 0;
+                comboCount = 0;
+                comboTimer = 0;
+                running = true;
+                syncHUD();
+                startModal.classList.add('hidden');
+                gameOverModal.classList.add('hidden');
+                lastTime = performance.now();
+                requestAnimationFrame(loop);
+            }
+
+            function endGame(reason) {
+                running = false;
+                if (score > bestScore) {
+                    bestScore = score;
+                    localStorage.setItem(BEST_STORAGE_ID, String(bestScore));
+                }
+                syncHUD();
+                finalScoreEl.textContent = score;
+                finalBestEl.textContent = bestScore;
+                overReasonEl.textContent = reason;
+                gameOverModal.classList.remove('hidden');
+            }
+
+            function spawnWave() {
+                const count = Math.min(4, 1 + Math.floor(Math.random() * (2 + Math.min(2, score / 120))));
+                for (let i = 0; i < count; i++) {
+                    const isBomb = Math.random() < Math.min(0.26, 0.12 + score / 1800);
+                    const x = 110 + Math.random() * (W - 220);
+                    const vx = (W / 2 - x) * (0.28 + Math.random() * 0.45) + (Math.random() - 0.5) * 90;
+                    const vy = -(540 + Math.random() * 145);
+                    const spec = isBomb ? { emoji: '\uD83D\uDCA3', color: '#f97316', bomb: true } : FRUITS[Math.floor(Math.random() * FRUITS.length)];
+                    objects.push({
+                        x, y: H + 35,
+                        vx, vy,
+                        r: 32,
+                        rot: Math.random() * Math.PI * 2,
+                        vrot: (Math.random() - 0.5) * 5,
+                        emoji: spec.emoji,
+                        color: spec.color,
+                        bomb: !!spec.bomb,
+                        sliced: false
+                    });
+                }
+            }
+
+            function spawnJuice(x, y, color, count) {
+                for (let i = 0; i < count; i++) {
+                    const ang = Math.random() * Math.PI * 2;
+                    const spd = 80 + Math.random() * 240;
+                    particles.push({
+                        x, y,
+                        vx: Math.cos(ang) * spd,
+                        vy: Math.sin(ang) * spd,
+                        r: 3 + Math.random() * 5,
+                        color,
+                        life: 0.55 + Math.random() * 0.3
+                    });
+                }
+            }
+
+            function canvasPos(clientX, clientY) {
+                const rect = canvas.getBoundingClientRect();
+                return {
+                    x: (clientX - rect.left) * (W / rect.width),
+                    y: (clientY - rect.top) * (H / rect.height)
+                };
+            }
+
+            function checkSliceSegment(x1, y1, x2, y2) {
+                const dx = x2 - x1, dy = y2 - y1;
+                const lenSq = dx * dx + dy * dy;
+                if (lenSq < 4) return;
+
+                for (let i = objects.length - 1; i >= 0; i--) {
+                    const o = objects[i];
+                    if (o.sliced) continue;
+                    let t = ((o.x - x1) * dx + (o.y - y1) * dy) / lenSq;
+                    t = Math.max(0, Math.min(1, t));
+                    const cx = x1 + t * dx, cy = y1 + t * dy;
+                    const dist = Math.hypot(o.x - cx, o.y - cy);
+                    if (dist <= o.r + 8) {
+                        o.sliced = true;
+                        if (o.bomb) {
+                            flashAlpha = 0.85;
+                            spawnJuice(o.x, o.y, '#ef4444', 30);
+                            playTone('sawtooth', 160, 42, 0.45, 0.25);
+                            endGame('Boom! You sliced an active bomb.');
+                            return;
+                        }
+                        score += 10;
+                        comboCount += 1;
+                        comboTimer = 0.22;
+                        if (comboCount >= 3) {
+                            const bonus = comboCount * 5;
+                            score += bonus;
+                            popups.push({ x: o.x, y: o.y - 24, text: 'COMBO x' + comboCount + ' +' + bonus, color: '#facc15', life: 0.9 });
+                            playTone('triangle', 520, 920, 0.16, 0.16);
+                        } else {
+                            popups.push({ x: o.x, y: o.y - 14, text: '+10', color: '#4ade80', life: 0.7 });
+                            playTone('sine', 420, 740, 0.11, 0.14);
+                        }
+                        if (score > bestScore) {
+                            bestScore = score;
+                            localStorage.setItem(BEST_STORAGE_ID, String(bestScore));
+                        }
+                        spawnJuice(o.x, o.y, o.color, 16);
+                        // Spawn two falling halves
+                        particles.push({ x: o.x - 8, y: o.y, vx: o.vx - 90, vy: o.vy - 40, r: 10, color: o.color, life: 0.65, half: true });
+                        particles.push({ x: o.x + 8, y: o.y, vx: o.vx + 90, vy: o.vy - 40, r: 10, color: o.color, life: 0.65, half: true });
+                        objects.splice(i, 1);
+                        syncHUD();
+                    }
+                }
+            }
+
+            canvas.addEventListener('pointerdown', (e) => {
+                if (!running) return;
+                ensureAudio();
+                isDown = true;
+                const p = canvasPos(e.clientX, e.clientY);
+                trail = [{ x: p.x, y: p.y, life: 0.18 }];
+            });
+            canvas.addEventListener('pointermove', (e) => {
+                if (!running || !isDown) return;
+                const p = canvasPos(e.clientX, e.clientY);
+                const prev = trail[trail.length - 1];
+                if (prev) checkSliceSegment(prev.x, prev.y, p.x, p.y);
+                trail.push({ x: p.x, y: p.y, life: 0.18 });
+                if (trail.length > 16) trail.shift();
+            });
+            window.addEventListener('pointerup', () => { isDown = false; });
+            window.addEventListener('pointercancel', () => { isDown = false; });
+
+            function loop(now) {
+                const dt = Math.min(0.05, (now - lastTime) / 1000);
+                lastTime = now;
+
+                if (running) {
+                    spawnTimer -= dt;
+                    if (spawnTimer <= 0) {
+                        spawnWave();
+                        spawnTimer = Math.max(0.7, 1.55 - score / 700);
+                    }
+
+                    if (comboTimer > 0) {
+                        comboTimer -= dt;
+                        if (comboTimer <= 0) comboCount = 0;
+                    }
+
+                    const gravity = 470;
+                    for (let i = objects.length - 1; i >= 0; i--) {
+                        const o = objects[i];
+                        o.x += o.vx * dt;
+                        o.y += o.vy * dt;
+                        o.vy += gravity * dt;
+                        o.rot += o.vrot * dt;
+
+                        if (o.y > H + 55 && o.vy > 0) {
+                            const missedFruit = !o.bomb && !o.sliced;
+                            objects.splice(i, 1);
+                            if (missedFruit) {
+                                lives -= 1;
+                                playTone('sawtooth', 220, 110, 0.18, 0.12);
+                                syncHUD();
+                                if (lives <= 0) {
+                                    endGame('You dropped 3 fruits!');
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx * dt;
+                    p.y += p.vy * dt;
+                    p.vy += 320 * dt;
+                    p.life -= dt;
+                    if (p.life <= 0) particles.splice(i, 1);
+                }
+
+                for (let i = popups.length - 1; i >= 0; i--) {
+                    const pop = popups[i];
+                    pop.y -= 45 * dt;
+                    pop.life -= dt;
+                    if (pop.life <= 0) popups.splice(i, 1);
+                }
+
+                for (let i = trail.length - 1; i >= 0; i--) {
+                    trail[i].life -= dt;
+                    if (trail[i].life <= 0) trail.splice(i, 1);
+                }
+                if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 1.8);
+
+                // Draw scene
+                ctx.clearRect(0, 0, W, H);
+                ctx.fillStyle = '#0c1026';
+                ctx.fillRect(0, 0, W, H);
+
+                // Subtle wooden arcade grid lines
+                ctx.strokeStyle = 'rgba(255,255,255,0.03)';
+                ctx.lineWidth = 1;
+                for (let gx = 0; gx < W; gx += 80) {
+                    ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+                }
+
+                // Draw flying fruits & bombs
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                for (const o of objects) {
+                    ctx.save();
+                    ctx.translate(o.x, o.y);
+                    ctx.rotate(o.rot);
+                    if (o.bomb) {
+                        ctx.beginPath();
+                        ctx.arc(0, 0, 28, 0, Math.PI * 2);
+                        ctx.fillStyle = 'rgba(239, 68, 68, 0.25)';
+                        ctx.fill();
+                    }
+                    ctx.font = '52px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+                    ctx.fillText(o.emoji, 0, 2);
+                    ctx.restore();
+                }
+
+                // Juice particles
+                for (const p of particles) {
+                    ctx.globalAlpha = Math.max(0, p.life * 1.4);
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+
+                // Glowing blade trail
+                if (trail.length > 1) {
+                    for (let i = 1; i < trail.length; i++) {
+                        ctx.strokeStyle = 'rgba(34, 211, 238, ' + Math.min(1, trail[i].life * 5) + ')';
+                        ctx.lineWidth = Math.max(2, (i / trail.length) * 11);
+                        ctx.lineCap = 'round';
+                        ctx.beginPath();
+                        ctx.moveTo(trail[i - 1].x, trail[i - 1].y);
+                        ctx.lineTo(trail[i].x, trail[i].y);
+                        ctx.stroke();
+                    }
+                }
+
+                // Score popups
+                for (const pop of popups) {
+                    ctx.globalAlpha = Math.max(0, pop.life * 1.3);
+                    ctx.fillStyle = pop.color;
+                    ctx.font = 'bold 22px Inter, sans-serif';
+                    ctx.fillText(pop.text, pop.x, pop.y);
+                }
+                ctx.globalAlpha = 1;
+
+                if (flashAlpha > 0) {
+                    ctx.fillStyle = 'rgba(239, 68, 68, ' + flashAlpha + ')';
+                    ctx.fillRect(0, 0, W, H);
+                }
+
+                if (running || particles.length || flashAlpha > 0) {
+                    requestAnimationFrame(loop);
+                }
+            }
+
+            document.getElementById('startBtn').addEventListener('click', resetGame);
+            document.getElementById('restartBtn').addEventListener('click', resetGame);
+        })();
+    </script>
+</body>
+</html>

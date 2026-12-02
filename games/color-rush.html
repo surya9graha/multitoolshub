@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FSZPL7TBSE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-FSZPL7TBSE');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Rush - Free Stroop Reflex Game | MultiTools Hub</title>
+    <meta name="description" content="Play Color Rush online for free. Beat the Stroop illusion by matching ink colors or word meanings before the countdown bar drains.">
+    <link rel="canonical" href="https://www.multitoolshub.co.in/games/color-rush.html">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1356057643477835" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --bg: #080a16; --card: rgba(18, 22, 46, 0.92); --surface: #111632;
+            --text: #ffffff; --muted: #cbd5e1; --border: rgba(148, 163, 184, 0.25); --primary: #f59e0b;
+        }
+        [data-theme="light"] {
+            --bg: #f8fafc; --card: #ffffff; --surface: #f1f5f9;
+            --text: #0f172a; --muted: #475569; --border: #cbd5e1; --primary: #d97706;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+        .topbar { max-width: 960px; margin: 14px auto 0; padding: 12px 18px; background: var(--card); border: 1px solid var(--border); border-radius: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        .back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+        .game-brand { font-weight: 800; font-size: 1.15rem; }
+        .top-controls { display: flex; gap: 8px; }
+        .icon-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+        .container { max-width: 960px; margin: 22px auto; padding: 0 16px; }
+        .hud-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+        .hud-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 10px 12px; text-align: center; }
+        .hud-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); font-weight: 700; }
+        .hud-val { font-size: 1.35rem; font-weight: 800; }
+        .stage-wrap { position: relative; background: var(--card); border: 2px solid var(--border); border-radius: 26px; padding: 34px 24px; min-height: 410px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .timer-track { width: 100%; max-width: 520px; height: 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; margin-bottom: 24px; }
+        .timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #ef4444, #f59e0b, #22c55e); transform-origin: left; }
+        .rule-pill { display: inline-block; padding: 6px 16px; border-radius: 999px; background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.5); color: #fbbf24; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 16px; }
+        [data-theme="light"] .rule-pill { color: #b45309; background: #fef3c7; }
+        .color-word { font-size: clamp(2.8rem, 8vw, 4.4rem); font-weight: 900; letter-spacing: 3px; margin-bottom: 28px; padding: 14px 28px; border-radius: 20px; background: #0f172a; border: 1px solid rgba(255,255,255,0.12); min-width: 260px; user-select: none; }
+        .choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; width: 100%; max-width: 520px; }
+        .color-btn { padding: 18px 16px; border-radius: 16px; border: 2px solid rgba(255,255,255,0.22); color: #ffffff; font-size: 1.05rem; font-weight: 800; letter-spacing: 0.6px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.25); transition: transform 0.1s ease; }
+        .color-btn:active { transform: scale(0.96); }
+        .key-hint { font-size: 0.72rem; opacity: 0.8; background: rgba(0,0,0,0.28); padding: 2px 7px; border-radius: 6px; }
+        .overlay-modal { position: absolute; inset: 0; background: rgba(8,10,24,0.88); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 20px; border-radius: 24px; z-index: 10; }
+        .overlay-modal.hidden { display: none; }
+        .modal-card { background: #131836; border: 1px solid rgba(255,255,255,0.16); border-radius: 24px; padding: 26px 24px; max-width: 440px; width: 100%; text-align: center; color: #fff; }
+        .modal-card h2 { font-size: 1.85rem; margin-bottom: 8px; }
+        .modal-stats { display: flex; justify-content: center; gap: 24px; margin: 16px 0; padding: 12px; background: rgba(255,255,255,0.06); border-radius: 14px; }
+        .modal-stats div strong { display: block; font-size: 1.5rem; color: #fbbf24; }
+        .modal-stats div span { font-size: 0.78rem; color: #cbd5e1; }
+        .primary-btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 13px 22px; border: none; border-radius: 14px; background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; font-size: 1rem; font-weight: 800; cursor: pointer; margin-bottom: 10px; }
+        .secondary-link { display: inline-block; color: #cbd5e1; font-size: 0.88rem; text-decoration: underline; margin-bottom: 16px; }
+        .play-promo-box { border-top: 1px solid rgba(255,255,255,0.12); padding-top: 14px; margin-top: 6px; text-align: left; }
+        .play-promo-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.8px; color: #94a3b8; font-weight: 700; margin-bottom: 8px; text-align: center; }
+        .play-promo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .play-chip { display: block; padding: 9px 10px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); color: #fff; text-decoration: none; font-size: 0.78rem; }
+        .play-chip strong { display: block; color: #4ade80; font-size: 0.8rem; }
+        .ad-safe-slot { margin: 42px auto; min-height: 120px; display: flex; align-items: center; justify-content: center; border: 1px dashed var(--border); border-radius: 16px; color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.8px; }
+        .guide-card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 32px 26px; margin-bottom: 40px; }
+        .guide-card h1 { font-size: 1.9rem; margin-bottom: 14px; }
+        .guide-card h2 { font-size: 1.35rem; margin: 24px 0 10px; color: var(--primary); }
+        .guide-card p, .guide-card li { color: var(--muted); margin-bottom: 12px; }
+        .guide-card ul { padding-left: 20px; }
+        footer { border-top: 1px solid var(--border); background: var(--card); padding: 36px 16px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+        footer a { color: var(--muted); }
+        @media (max-width: 600px) {
+            .hud-bar { grid-template-columns: repeat(2, 1fr); }
+            .play-promo-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <nav class="topbar">
+        <a href="../games.html" class="back-btn">&larr; Back to Arcade</a>
+        <div class="game-brand">&#x1F3A8; Color Rush</div>
+        <div class="top-controls">
+            <button type="button" class="icon-btn" id="muteBtn">&#x1F50A; Sound On</button>
+            <button type="button" class="icon-btn" id="themeBtn">&#x2600;&#xFE0F;</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="hud-bar">
+            <div class="hud-box"><div class="hud-label">Score</div><div class="hud-val" id="scoreVal">0</div></div>
+            <div class="hud-box"><div class="hud-label">Best</div><div class="hud-val" id="bestVal">0</div></div>
+            <div class="hud-box"><div class="hud-label">Streak</div><div class="hud-val" id="streakVal">0</div></div>
+            <div class="hud-box"><div class="hud-label">Lives</div><div class="hud-val" id="livesVal">&#x2764;&#xFE0F;&#x2764;&#xFE0F;&#x2764;&#xFE0F;</div></div>
+        </div>
+
+        <div class="stage-wrap">
+            <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+            <div class="rule-pill" id="rulePill">Match the INK Color</div>
+            <div class="color-word" id="wordDisplay">RED</div>
+            <div class="choice-grid" id="choiceGrid"></div>
+
+            <div class="overlay-modal" id="startModal">
+                <div class="modal-card">
+                    <h2>&#x1F3A8; Color Rush</h2>
+                    <p style="color:#cbd5e1; margin-bottom:18px;">Beat the Stroop trap! Read the rule badge above the word and tap the matching color button before time drains.</p>
+                    <button type="button" class="primary-btn" id="startBtn">&#9654; Start Rush</button>
+                    <a href="../games.html" class="secondary-link">Explore Other Games</a>
+                </div>
+            </div>
+
+            <div class="overlay-modal hidden" id="gameOverModal">
+                <div class="modal-card">
+                    <h2>Rush Over!</h2>
+                    <p id="overMsg" style="color:#fda4af; font-size:0.92rem;"></p>
+                    <div class="modal-stats">
+                        <div><strong id="finalScore">0</strong><span>Final Score</span></div>
+                        <div><strong id="finalBest">0</strong><span>Best Record</span></div>
+                    </div>
+                    <button type="button" class="primary-btn" id="restartBtn">&#x1F504; Play Again</button>
+                    <a href="../games.html" class="secondary-link">All Arcade Games</a>
+                    <div class="play-promo-box">
+                        <div class="play-promo-title">Try Our Mobile Games on Google Play</div>
+                        <div class="play-promo-grid">
+                            <a class="play-chip" href="https://play.google.com/store/apps/details?id=com.sbapps.arrowunravel" target="_blank" rel="noopener noreferrer">
+                                <strong>Arrow Unravel</strong>Logic Puzzle Game
+                            </a>
+                            <a class="play-chip" href="https://play.google.com/store/apps/details?id=com.sbapps.skydefense" target="_blank" rel="noopener noreferrer">
+                                <strong>Sky Defense</strong>Action Arcade Shooter
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ad-safe-slot">Advertisement</div>
+
+        <article class="guide-card">
+            <h1>How to Play Color Rush Online</h1>
+            <p>Color Rush is a cognitive speed challenge inspired by the famous psychological Stroop effect. Because your brain automatically reads written words faster than it names ink colors, mismatched prompts create exciting split-second hesitation. Staying calm under a shrinking countdown bar is the key to beating your high score.</p>
+
+            <h2>Controls (Mobile &amp; Keyboard)</h2>
+            <ul>
+                <li><strong>Mobile &amp; Mouse:</strong> Tap or click one of the four vibrant color pads matching the active prompt rule.</li>
+                <li><strong>Keyboard Shortcuts:</strong> Press number keys <strong>1, 2, 3, or 4</strong> to answer instantaneously without moving your mouse.</li>
+            </ul>
+
+            <h2>How Rounds &amp; Rules Work</h2>
+            <p>Early rounds always ask you to <strong>Match the INK Color</strong> (ignore what the word spells and tap the actual paint color of the letters). Once your score passes 120 points, the game occasionally flips the badge to <strong>Match the WORD Meaning</strong>, testing mental flexibility. You have three hearts per game; every wrong choice or expired round bar costs one heart.</p>
+
+            <h2>Tips for Higher Streaks</h2>
+            <ul>
+                <li><strong>Squint Slightly on Ink Prompts:</strong> Softening your focus slightly lets your visual cortex perceive the paint hue directly before your reading brain subconsciously parses the conflicting word spelling.</li>
+                <li><strong>Watch the Top Badge First:</strong> Always glance at the rule pill before looking at the big word once you pass 120 points, because switching between Ink Color and Word Meaning creates the trickiest mental traps.</li>
+                <li><strong>Keep Fingers on 1–4:</strong> On desktop keyboards, resting four fingers lightly on keys <code>1 2 3 4</code> shaves hundreds of milliseconds off your reaction speed compared to moving a mouse pointer back and forth.</li>
+                <li><strong>Stay Calm as the Bar Shrinks:</strong> Round timers tighten down toward 1.35 seconds on long streaks. Smooth rhythmic breathing keeps panic misclicks away.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <p><strong>Why does Color Rush feel tricky at high speed?</strong> The Stroop effect demonstrates conflict between automatic word-reading pathways and intentional color-recognition pathways. Practicing daily helps improve selective attention and processing speed right from your browser.</p>
+        </article>
+    </main>
+
+    <footer>
+        &copy; 2026 MultiTools Hub &bull; <a href="../index.html">Home</a> &bull; <a href="../games.html">Arcade</a> &bull; <a href="../privacy-policy.html">Privacy Policy</a> &bull; <a href="../terms.html">Terms</a> &bull; <a href="../contact.html">Contact</a>
+    </footer>
+
+    <script>
+        (function () {
+            const BEST_STORAGE_ID = 'mth_hs_color_rush';
+            const MUTE_STORAGE_ID = 'mth_arcade_muted';
+            const THEME_KEY = 'theme';
+            const PALETTE = [
+                { name: 'RED', hex: '#ef4444', darkText: false },
+                { name: 'BLUE', hex: '#3b82f6', darkText: false },
+                { name: 'GREEN', hex: '#22c55e', darkText: false },
+                { name: 'YELLOW', hex: '#eab308', darkText: true },
+                { name: 'PURPLE', hex: '#a855f7', darkText: false },
+                { name: 'ORANGE', hex: '#f97316', darkText: false }
+            ];
+
+            const scoreEl = document.getElementById('scoreVal');
+            const bestEl = document.getElementById('bestVal');
+            const streakEl = document.getElementById('streakVal');
+            const livesEl = document.getElementById('livesVal');
+            const timerFill = document.getElementById('timerFill');
+            const rulePill = document.getElementById('rulePill');
+            const wordDisplay = document.getElementById('wordDisplay');
+            const choiceGrid = document.getElementById('choiceGrid');
+            const startModal = document.getElementById('startModal');
+            const gameOverModal = document.getElementById('gameOverModal');
+            const overMsg = document.getElementById('overMsg');
+            const finalScoreEl = document.getElementById('finalScore');
+            const finalBestEl = document.getElementById('finalBest');
+            const muteBtn = document.getElementById('muteBtn');
+            const themeBtn = document.getElementById('themeBtn');
+
+            let muted = localStorage.getItem(MUTE_STORAGE_ID) === '1';
+            let audioCtx = null;
+            function playTone(f1, f2, dur, type = 'sine') {
+                if (muted) return;
+                if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
+                if (!audioCtx) return;
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+                osc.type = type; osc.frequency.setValueAtTime(f1, now); osc.frequency.exponentialRampToValueAtTime(f2, now + dur);
+                g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+                osc.connect(g); g.connect(audioCtx.destination); osc.start(now); osc.stop(now + dur);
+            }
+            function updateMuteUI() { muteBtn.textContent = muted ? '\uD83D\uDD07 Muted' : '\uD83D\uDD0A Sound On'; }
+            updateMuteUI();
+            muteBtn.addEventListener('click', () => { muted = !muted; localStorage.setItem(MUTE_STORAGE_ID, muted ? '1' : '0'); updateMuteUI(); });
+            function applyTheme(t) { document.body.setAttribute('data-theme', t); themeBtn.textContent = t === 'dark' ? '\u2600\uFE0F' : '\uD83C\uDF19'; }
+            applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+            themeBtn.addEventListener('click', () => {
+                const n = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                localStorage.setItem(THEME_KEY, n); applyTheme(n);
+            });
+
+            let bestScore = parseInt(localStorage.getItem(BEST_STORAGE_ID) || '0', 10) || 0;
+            bestEl.textContent = bestScore;
+
+            let running = false, score = 0, streak = 0, lives = 3;
+            let correctName = '', roundMax = 3.2, roundLeft = 3.2, lastTime = 0, currentChoices = [];
+
+            function syncHUD() {
+                scoreEl.textContent = score;
+                bestEl.textContent = bestScore;
+                streakEl.textContent = streak;
+                livesEl.textContent = lives > 0 ? '\u2764\uFE0F'.repeat(lives) : '\uD83D\uDC94';
+            }
+
+            function shuffle(a) {
+                for (let i = a.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [a[i], a[j]] = [a[j], a[i]];
+                }
+                return a;
+            }
+
+            function nextRound() {
+                const wordObj = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+                let inkObj = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+                if (Math.random() < 0.78 && inkObj.name === wordObj.name) {
+                    inkObj = PALETTE[(PALETTE.indexOf(wordObj) + 1 + Math.floor(Math.random() * (PALETTE.length - 1))) % PALETTE.length];
+                }
+
+                const matchWord = score >= 120 && Math.random() < 0.4;
+                rulePill.textContent = matchWord ? 'Match the WORD Meaning' : 'Match the INK Color';
+                wordDisplay.textContent = wordObj.name;
+                wordDisplay.style.color = inkObj.hex;
+                correctName = matchWord ? wordObj.name : inkObj.name;
+
+                // Ensure 4 distinct choices including both wordObj and inkObj
+                const pool = [wordObj, inkObj];
+                for (const p of shuffle([...PALETTE])) {
+                    if (pool.length >= 4) break;
+                    if (!pool.some((x) => x.name === p.name)) pool.push(p);
+                }
+                currentChoices = shuffle(pool);
+                choiceGrid.innerHTML = '';
+                currentChoices.forEach((c, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'color-btn';
+                    btn.style.background = c.hex;
+                    if (c.darkText) btn.style.color = '#0f172a';
+                    btn.innerHTML = `<span class="key-hint">${idx + 1}</span><span>${c.name}</span>`;
+                    btn.addEventListener('click', () => handleAnswer(c.name));
+                    choiceGrid.appendChild(btn);
+                });
+
+                roundMax = Math.max(1.35, 3.3 - Math.min(1.85, streak * 0.08));
+                roundLeft = roundMax;
+            }
+
+            function handleAnswer(picked) {
+                if (!running) return;
+                if (picked === correctName) {
+                    streak += 1;
+                    const pts = 15 + Math.min(35, streak * 3);
+                    score += pts;
+                    if (score > bestScore) { bestScore = score; localStorage.setItem(BEST_STORAGE_ID, String(bestScore)); }
+                    playTone(540 + Math.min(300, streak * 12), 860, 0.1);
+                    syncHUD();
+                    nextRound();
+                } else {
+                    loseLife('Wrong color selected!');
+                }
+            }
+
+            function loseLife(reason) {
+                lives -= 1;
+                streak = 0;
+                playTone(210, 95, 0.18, 'sawtooth');
+                syncHUD();
+                if (lives <= 0) {
+                    running = false;
+                    overMsg.textContent = reason;
+                    finalScoreEl.textContent = score;
+                    finalBestEl.textContent = bestScore;
+                    gameOverModal.classList.remove('hidden');
+                } else {
+                    nextRound();
+                }
+            }
+
+            function startGame() {
+                score = 0; streak = 0; lives = 3;
+                running = true;
+                syncHUD();
+                startModal.classList.add('hidden');
+                gameOverModal.classList.add('hidden');
+                nextRound();
+                lastTime = performance.now();
+                requestAnimationFrame(loop);
+            }
+
+            function loop(now) {
+                const dt = Math.min(0.05, (now - lastTime) / 1000);
+                lastTime = now;
+                if (running) {
+                    roundLeft -= dt;
+                    const ratio = Math.max(0, roundLeft / roundMax);
+                    timerFill.style.transform = 'scaleX(' + ratio + ')';
+                    if (roundLeft <= 0) loseLife('Time ran out on the prompt!');
+                }
+                if (running) requestAnimationFrame(loop);
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (!running) return;
+                const idx = ['1', '2', '3', '4'].indexOf(e.key);
+                if (idx !== -1 && currentChoices[idx]) handleAnswer(currentChoices[idx].name);
+            });
+
+            document.getElementById('startBtn').addEventListener('click', startGame);
+            document.getElementById('restartBtn').addEventListener('click', startGame);
+        })();
+    </script>
+</body>
+</html>

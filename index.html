@@ -59,18 +59,21 @@ i.fas,i.fab,i.far{display:inline-block;width:1em;height:1em;line-height:1;font-s
 .container{max-width:1400px;margin:0 auto;padding:0 5%;}
 
 /* Header & Nav */
-header{min-height:95px;contain:layout;}
+header{min-height:95px;position:relative;z-index:100;}
 .nav-inner{
   height:80px;display:flex;align-items:center;justify-content:space-between;background:var(--bg-card);
-  backdrop-filter:var(--glass-blur);border:1px solid var(--border);border-radius:20px;padding:0 30px;margin-top:15px;
+  backdrop-filter:var(--glass-blur);border:1px solid var(--border);border-radius:20px;padding:0 30px;margin-top:15px;position:relative;
 }
 .logo{
   font-family:'Outfit','Outfit-Fallback',sans-serif;font-size:1.8rem;font-weight:800;text-decoration:none;
   background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
 }
-.nav-links{display:flex;gap:25px;list-style:none;}
-.nav-links a{color:var(--text-main);text-decoration:none;font-weight:600;font-size:0.95rem;opacity:0.95;}
-.theme-btn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--border);background:var(--bg-card);color:var(--text-main);cursor:pointer;}
+.nav-links{display:flex;gap:24px;list-style:none;align-items:center;}
+.nav-links a{color:var(--text-main);text-decoration:none;font-weight:600;font-size:0.95rem;opacity:0.95;display:inline-flex;align-items:center;gap:6px;}
+.nav-new-badge{display:inline-block;padding:2px 7px;border-radius:999px;background:linear-gradient(135deg,#f43f5e,#ec4899);color:#ffffff!important;-webkit-text-fill-color:#ffffff;font-size:0.65rem;font-weight:800;letter-spacing:0.5px;line-height:1.25;text-transform:uppercase;}
+.nav-actions{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.theme-btn,.mobile-menu-btn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--border);background:var(--bg-card);color:var(--text-main);cursor:pointer;}
+.mobile-menu-btn{display:none;font-size:1.1rem;}
 
 /* Strict Container Locks for 0 CLS */
 .app-promo-banner{
@@ -110,7 +113,9 @@ header{min-height:95px;contain:layout;}
   .app-promo-slides,.app-promo-slide{min-height:320px;}
   .app-promo-inner{flex-direction:column;}
   .app-promo-mockup{display:none;}
-  .nav-links{display:none;}
+  .mobile-menu-btn{display:inline-flex;}
+  .nav-links{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;align-items:stretch;gap:6px;background:var(--bg-card);backdrop-filter:blur(25px);border:1px solid var(--border);border-radius:20px;padding:16px;box-shadow:var(--shadow);z-index:1000;}
+  .nav-links.open{display:flex;}
 }
 @media (max-width:576px){
   .app-promo-banner{min-height:520px;}
@@ -122,7 +127,7 @@ header{min-height:95px;contain:layout;}
 
 /* Ad slots and rails layout reservations */
 .adsense-slot,.ads-container,#ad-hero,.ads-middle{min-height:280px;contain:layout;display:block;overflow:hidden;}
-.swipe-rail{min-height:290px;contain:layout;}
+.swipe-rail,.arcade-swipe-rail{min-height:295px;contain:layout;}
 #latestBlogsRail,#trendingGuidesRail{min-height:350px;}
 .tool-grid{min-height:600px;contain:layout;}
     </style>
@@ -141,16 +146,22 @@ header{min-height:95px;contain:layout;}
     <header>
         <div class="container nav-inner">
             <a href="index.html" class="logo">MultiTools Hub</a>
-            <ul class="nav-links">
+            <ul class="nav-links" id="navLinks">
                 <li><a href="index.html">Home</a></li>
+                <li><a href="games.html" class="nav-arcade-link">Arcade <span class="nav-new-badge">NEW</span></a></li>
                 <li><a href="blog/index.html">Blog</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="contact.html">Contact</a></li>
                 <li><a href="sitemap.html">Sitemap</a></li>
             </ul>
-            <button class="theme-btn" id="themeSwitch" title="Toggle Dark/Light Mode">
-                <i class="fas fa-sun"></i>
-            </button>
+            <div class="nav-actions">
+                <button class="theme-btn" id="themeSwitch" title="Toggle Dark/Light Mode" aria-label="Toggle Dark/Light Mode">
+                    <i class="fas fa-sun"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" title="Toggle Navigation Menu" aria-label="Toggle Navigation Menu" aria-expanded="false">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -408,6 +419,113 @@ header{min-height:95px;contain:layout;}
         <div class="adsense-slot" id="ad-hero">
             <div style="color: #94a3b8; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Advertisement</div>
         </div>
+
+        <!-- Mini Games Arcade Carousel Section -->
+        <section class="arcade-rail-section" id="mini-games">
+            <div class="arcade-rail-header">
+                <div class="arcade-heading-group">
+                    <h2>Play Mini Games</h2>
+                    <span class="arcade-pill-tag"><i class="fas fa-gamepad"></i> Free Arcade</span>
+                </div>
+                <a href="games.html" class="arcade-view-all" aria-label="View all 10 free mini games">View All Games &rarr;</a>
+            </div>
+            <div class="rail-wrapper">
+                <button class="rail-arrow prev" onclick="scrollRail('arcadeGamesRail', 'left')" aria-label="Scroll Mini Games Left"><i class="fas fa-chevron-left"></i></button>
+                <div class="arcade-swipe-rail" id="arcadeGamesRail">
+                    <a href="games/fruit-slice.html" class="arcade-card" style="--card-accent: #f43f5e; --card-grad: linear-gradient(135deg, #f43f5e, #fb923c);" aria-label="Play Fruit Slice mini game">
+                        <div class="arcade-card-visual">
+                            <span class="arcade-card-emoji" aria-hidden="true">&#x1F349;</span>
+                            <span class="arcade-card-genre">Action</span>
+                        </div>
+                        <h3>Fruit Slice</h3>
+                        <p>Swipe fast, slice flying fruits &amp; dodge explosive bombs.</p>
+                        <div class="arcade-play-btn">&#9654; PLAY</div>
+                    </a>
+                    <a href="games/bubble-pop.html" class="arcade-card" style="--card-accent: #06b6d4; --card-grad: linear-gradient(135deg, #06b6d4, #3b82f6);" aria-label="Play Bubble Pop mini game">
+                        <div class="arcade-card-visual">
+                            <span class="arcade-card-emoji" aria-hidden="true">&#x1FAE7;</span>
+                            <span class="arcade-card-genre">Arcade</span>
+                        </div>
+                        <h3>Bubble Pop</h3>
+                        <p>Pop rising colorful bubbles and build massive combo streaks.</p>
+                        <div class="arcade-play-btn">&#9654; PLAY</div>
+                    </a>
+                    <a href="games/memory-match.html" class="arcade-card" style="--card-accent: #8b5cf6; --card-grad: linear-gradient(135deg, #8b5cf6, #ec4899);" aria-label="Play Memory Match mini game">
+                        <div class="arcade-card-visual">
+                            <span class="arcade-card-emoji" aria-hidden="true">&#x1F0CF;</span>
+                            <span class="arcade-card-genre">Brain</span>
+                        </div>
+                        <h3>Memory Match</h3>
+                        <p>Flip cards and match identical pairs in record moves.</p>
+                        <div class="arcade-play-btn">&#9654; PLAY</div>
+                    </a>
+                    <a href="games/color-rush.html" class="arcade-card" style="--card-accent: #eab308; --card-grad: linear-gradient(135deg, #f59e0b, #ef4444);" aria-label="Play Color Rush mini game">
+                        <div class="arcade-card-visual">
+                            <span class="arcade-card-emoji" aria-hidden="true">&#x1F3A8;</span>
+                            <span class="arcade-card-genre">Reflex</span>
+                        </div>
+                        <h3>Color Rush</h3>
+                        <p>Beat the Stroop trap and tap the matching color fast.</p>
+                        <div class="arcade-play-btn">&#9654; PLAY</div>
+                    </a>
+                    <a href="games/brick-breaker.html" class="arcade-card" style="--card-accent: #10b981; --card-grad: linear-gradient(135deg, #10b981, #0ea5e9);" aria-label="Play Brick Breaker mini game">
+                        <div class="arcade-card-visual">
+                            <span class="arcade-card-emoji" aria-hidden="true">&#x1F9F1;</span>
+                            <span class="arcade-card-genre">Classic</span>
+                        </div>
+                        <h3>Brick Breaker</h3>
+                        <p>Bounce the neon ball, grab power-ups, and smash rows.</p>
+                        <div class="arcade-play-btn">&#9654; PLAY</div>
+                    </a>
+                    <a href="games/number-puzzle.html" class="arcade-card" style="--card-accent: #3b82f6; --card-grad: linear-gradient(135deg, #3b82f6, #6366f1);" aria-label="Play Number Puzzle mini game">
+                        <div class="arcade-card-visual">
+                            <span class="arcade-card-emoji" aria-hidden="true">&#x1F522;</span>
+                            <span class="arcade-card-genre">Puzzle</span>
+                        </div>
+                        <h3>Number Puzzle</h3>
+                        <p>Slide numbered tiles smoothly into sequence 1 to 15.</p>
+                        <div class="arcade-play-btn">&#9654; PLAY</div>
+                    </a>
+                    <a href="games/space-dodge.html" class="arcade-card" style="--card-accent: #6366f1; --card-grad: linear-gradient(135deg, #4f46e5, #06b6d4);" aria-label="Play Space Dodge mini game">
+                        <div class="arcade-card-visual">
+                            <span class="arcade-card-emoji" aria-hidden="true">&#x1F680;</span>
+                            <span class="arcade-card-genre">Action</span>
+                        </div>
+                        <h3>Space Dodge</h3>
+                        <p>Pilot your starfighter through fast asteroid storms.</p>
+                        <div class="arcade-play-btn">&#9654; PLAY</div>
+                    </a>
+                    <a href="games/tap-challenge.html" class="arcade-card" style="--card-accent: #ec4899; --card-grad: linear-gradient(135deg, #ec4899, #f43f5e);" aria-label="Play Tap Challenge mini game">
+                        <div class="arcade-card-visual">
+                            <span class="arcade-card-emoji" aria-hidden="true">&#x26A1;</span>
+                            <span class="arcade-card-genre">Speed</span>
+                        </div>
+                        <h3>Tap Challenge</h3>
+                        <p>Measure your peak clicks per second in a sprint battle.</p>
+                        <div class="arcade-play-btn">&#9654; PLAY</div>
+                    </a>
+                    <a href="games/block-puzzle.html" class="arcade-card" style="--card-accent: #14b8a6; --card-grad: linear-gradient(135deg, #14b8a6, #22c55e);" aria-label="Play Block Puzzle mini game">
+                        <div class="arcade-card-visual">
+                            <span class="arcade-card-emoji" aria-hidden="true">&#x1F9E9;</span>
+                            <span class="arcade-card-genre">Logic</span>
+                        </div>
+                        <h3>Block Puzzle</h3>
+                        <p>Place glowing blocks on the 10x10 grid and clear lines.</p>
+                        <div class="arcade-play-btn">&#9654; PLAY</div>
+                    </a>
+                    <a href="games/quick-reflex.html" class="arcade-card" style="--card-accent: #22c55e; --card-grad: linear-gradient(135deg, #22c55e, #84cc16);" aria-label="Play Quick Reflex mini game">
+                        <div class="arcade-card-visual">
+                            <span class="arcade-card-emoji" aria-hidden="true">&#x23F1;&#xFE0F;</span>
+                            <span class="arcade-card-genre">Reflex</span>
+                        </div>
+                        <h3>Quick Reflex</h3>
+                        <p>Test your millisecond reaction speed against green signals.</p>
+                        <div class="arcade-play-btn">&#9654; PLAY</div>
+                    </a>
+                </div>
+                <button class="rail-arrow next" onclick="scrollRail('arcadeGamesRail', 'right')" aria-label="Scroll Mini Games Right"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
 
         <!-- Section 2: Popular Tools Swipe Rail -->
         <section class="content-rail-container" id="popular-tools">

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FSZPL7TBSE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-FSZPL7TBSE');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Reflex - Reaction Time & Target Test | MultiTools Hub</title>
+    <meta name="description" content="Measure your millisecond reaction speed in Quick Reflex! Test green-light signal timing and rapid neon target reflexes free in your browser.">
+    <link rel="canonical" href="https://www.multitoolshub.co.in/games/quick-reflex.html">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1356057643477835" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --bg: #080a16; --card: rgba(18, 22, 46, 0.92); --surface: #111632;
+            --text: #ffffff; --muted: #cbd5e1; --border: rgba(148, 163, 184, 0.25); --primary: #22c55e;
+        }
+        [data-theme="light"] {
+            --bg: #f8fafc; --card: #ffffff; --surface: #f1f5f9;
+            --text: #0f172a; --muted: #475569; --border: #cbd5e1; --primary: #16a34a;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+        .topbar { max-width: 960px; margin: 14px auto 0; padding: 12px 18px; background: var(--card); border: 1px solid var(--border); border-radius: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        .back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: linear-gradient(135deg, #22c55e, #84cc16); color: #052e16; text-decoration: none; font-weight: 800; font-size: 0.9rem; }
+        .game-brand { font-weight: 800; font-size: 1.15rem; }
+        .top-controls { display: flex; gap: 8px; }
+        .icon-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+        .container { max-width: 960px; margin: 22px auto; padding: 0 16px; }
+        .mode-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+        .mode-btn { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+        .mode-btn.active { background: linear-gradient(135deg, #22c55e, #84cc16); color: #052e16; border-color: transparent; }
+        .hud-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+        .hud-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 10px 12px; text-align: center; }
+        .hud-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); font-weight: 700; }
+        .hud-val { font-size: 1.35rem; font-weight: 800; }
+        .stage-wrap { position: relative; background: var(--card); border: 2px solid var(--border); border-radius: 26px; padding: 20px; }
+        .signal-pad { width: 100%; min-height: 310px; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; cursor: pointer; user-select: none; touch-action: manipulation; transition: background 0.08s ease; background: #1e293b; color: #fff; }
+        .signal-pad.wait { background: linear-gradient(135deg, #b91c1c, #dc2626); }
+        .signal-pad.go { background: linear-gradient(135deg, #16a34a, #22c55e); }
+        .signal-pad.warn { background: linear-gradient(135deg, #d97706, #ea580c); }
+        .signal-title { font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 900; margin-bottom: 8px; }
+        .signal-sub { font-size: 1rem; opacity: 0.92; }
+        .target-grid { display: none; grid-template-columns: repeat(4, 1fr); gap: 12px; min-height: 310px; }
+        .target-cell { border-radius: 16px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; font-size: 1.8rem; display: flex; align-items: center; justify-content: center; transition: transform 0.08s ease; touch-action: manipulation; }
+        .target-cell.lit { background: linear-gradient(135deg, #22c55e, #84cc16); color: #052e16; font-weight: 900; box-shadow: 0 0 24px rgba(34, 197, 94, 0.55); border-color: #86efac; }
+        .overlay-modal { position: absolute; inset: 0; background: rgba(8,10,24,0.9); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 20px; border-radius: 24px; z-index: 10; }
+        .overlay-modal.hidden { display: none; }
+        .modal-card { background: #131836; border: 1px solid rgba(255,255,255,0.16); border-radius: 24px; padding: 26px 24px; max-width: 440px; width: 100%; text-align: center; color: #fff; }
+        .modal-card h2 { font-size: 1.85rem; margin-bottom: 8px; }
+        .modal-stats { display: flex; justify-content: center; gap: 20px; margin: 16px 0; padding: 12px; background: rgba(255,255,255,0.06); border-radius: 14px; }
+        .modal-stats div strong { display: block; font-size: 1.4rem; color: #4ade80; }
+        .modal-stats div span { font-size: 0.78rem; color: #cbd5e1; }
+        .primary-btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 13px 22px; border: none; border-radius: 14px; background: linear-gradient(135deg, #22c55e, #84cc16); color: #052e16; font-size: 1rem; font-weight: 800; cursor: pointer; margin-bottom: 10px; }
+        .secondary-link { display: inline-block; color: #cbd5e1; font-size: 0.88rem; text-decoration: underline; margin-bottom: 16px; }
+        .play-promo-box { border-top: 1px solid rgba(255,255,255,0.12); padding-top: 14px; margin-top: 6px; text-align: left; }
+        .play-promo-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.8px; color: #94a3b8; font-weight: 700; margin-bottom: 8px; text-align: center; }
+        .play-promo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .play-chip { display: block; padding: 9px 10px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); color: #fff; text-decoration: none; font-size: 0.78rem; }
+        .play-chip strong { display: block; color: #4ade80; font-size: 0.8rem; }
+        .ad-safe-slot { margin: 42px auto; min-height: 120px; display: flex; align-items: center; justify-content: center; border: 1px dashed var(--border); border-radius: 16px; color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.8px; }
+        .guide-card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 32px 26px; margin-bottom: 40px; }
+        .guide-card h1 { font-size: 1.9rem; margin-bottom: 14px; }
+        .guide-card h2 { font-size: 1.35rem; margin: 24px 0 10px; color: var(--primary); }
+        .guide-card p, .guide-card li { color: var(--muted); margin-bottom: 12px; }
+        .guide-card ul { padding-left: 20px; }
+        footer { border-top: 1px solid var(--border); background: var(--card); padding: 36px 16px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+        footer a { color: var(--muted); }
+        @media (max-width: 600px) {
+            .target-grid { grid-template-columns: repeat(3, 1fr); }
+            .play-promo-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <nav class="topbar">
+        <a href="../games.html" class="back-btn">&larr; Back to Arcade</a>
+        <div class="game-brand">&#x23F1;&#xFE0F; Quick Reflex</div>
+        <div class="top-controls">
+            <button type="button" class="icon-btn" id="resetBtn">&#x1F504; Restart</button>
+            <button type="button" class="icon-btn" id="muteBtn">&#x1F50A; Sound On</button>
+            <button type="button" class="icon-btn" id="themeBtn">&#x2600;&#xFE0F;</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="mode-row" id="modeRow">
+            <button type="button" class="mode-btn active" data-mode="signal">Signal Reflex (5 Rounds)</button>
+            <button type="button" class="mode-btn" data-mode="targets">Target Whack (30s)</button>
+        </div>
+
+        <div class="hud-bar">
+            <div class="hud-box"><div class="hud-label" id="stat1Label">Round</div><div class="hud-val" id="stat1Val">0 / 5</div></div>
+            <div class="hud-box"><div class="hud-label" id="stat2Label">Last / Avg</div><div class="hud-val" id="stat2Val">-- ms</div></div>
+            <div class="hud-box"><div class="hud-label">Fastest Best</div><div class="hud-val" id="bestVal">-- ms</div></div>
+        </div>
+
+        <div class="stage-wrap">
+            <div class="signal-pad" id="signalPad" role="button" tabindex="0">
+                <div class="signal-title" id="signalTitle">&#x23F1;&#xFE0F; Tap to Begin Reflex Test</div>
+                <div class="signal-sub" id="signalSub">Wait for Red to flip Green, then react instantly!</div>
+            </div>
+
+            <div class="target-grid" id="targetGrid"></div>
+
+            <div class="overlay-modal hidden" id="resultModal">
+                <div class="modal-card">
+                    <h2 id="resHeading">Reflex Benchmark</h2>
+                    <p id="resSub" style="color:#cbd5e1; font-size:0.92rem;"></p>
+                    <div class="modal-stats">
+                        <div><strong id="finalMain">--</strong><span id="finalMainLbl">Average</span></div>
+                        <div><strong id="finalBest">--</strong><span>Best Record</span></div>
+                    </div>
+                    <button type="button" class="primary-btn" id="playAgainBtn">&#x1F504; Test Again</button>
+                    <a href="../games.html" class="secondary-link">All Arcade Games</a>
+                    <div class="play-promo-box">
+                        <div class="play-promo-title">Try Our Mobile Games on Google Play</div>
+                        <div class="play-promo-grid">
+                            <a class="play-chip" href="https://play.google.com/store/apps/details?id=com.sbapps.arrowunravel" target="_blank" rel="noopener noreferrer">
+                                <strong>Arrow Unravel</strong>Logic Puzzle Game
+                            </a>
+                            <a class="play-chip" href="https://play.google.com/store/apps/details?id=com.sbapps.skydefense" target="_blank" rel="noopener noreferrer">
+                                <strong>Sky Defense</strong>Action Arcade Shooter
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ad-safe-slot">Advertisement</div>
+
+        <article class="guide-card">
+            <h1>How to Play Quick Reflex Online</h1>
+            <p>Quick Reflex measures pure human neural reaction speed down to exact milliseconds using high-precision browser <code>performance.now()</code> timing. Switch between classic F1-style Light Signal sprints and a 30-second Target Whack grid to sharpen visual focus and hand-eye speed.</p>
+
+            <h2>Two Exciting Reflex Modes</h2>
+            <ul>
+                <li><strong>Signal Reflex (5 Rounds):</strong> Tap once to start. Wait patiently while the screen holds solid red—the instant it flashes bright green, tap or press Spacebar! Five clean reactions give you an accurate average reaction speed in milliseconds (ms). Tapping early triggers a "Too Soon!" warning without ruining your record.</li>
+                <li><strong>Target Whack (30s):</strong> Illuminated neon green targets appear randomly across the grid. Tap each active target as quickly as possible for 30 seconds to track both total hits and mean target acquisition latency.</li>
+            </ul>
+
+            <h2>Understanding Reaction Speed Benchmarks</h2>
+            <p>Average human visual reaction time on desktop displays generally falls around <strong>240ms to 290ms</strong> (including monitor and touch-panel input lag). Consistently averaging <strong>under 210ms</strong> demonstrates razor-sharp competitive gaming reflexes, while elite runs break under 180ms. Your lowest average millisecond score is preserved locally in your browser.</p>
+
+            <h2>Tips for Shaving Off Milliseconds</h2>
+            <ul>
+                <li><strong>Stay Focused Near the Center:</strong> Avoid looking away or blinking heavily during the red waiting phase—peripheral awareness triggers noticeably slower motor responses than sharp centered focus.</li>
+                <li><strong>Keep Your Finger Resting Lightly:</strong> Hovering milliseconds away from the mouse switch or touching lightly just above the glass minimizes physical travel time once the screen flips bright green.</li>
+                <li><strong>Use High-Refresh Displays When Available:</strong> Playing on 90Hz or 120Hz phones and monitors reduces visual frame latency by 8–12ms compared to standard 60Hz screens.</li>
+                <li><strong>Stay Calm After a False Start:</strong> Anticipating too early triggers a "Too Soon!" warning without ending your run, letting you reset your focus cleanly and lock in a legitimate 5-round average.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <p><strong>How is my Best Record saved?</strong> Both modes store your lowest average millisecond latency cleanly inside your browser's local storage, letting you track daily improvements privately with zero signups or downloads.</p>
+        </article>
+    </main>
+
+    <footer>
+        &copy; 2026 MultiTools Hub &bull; <a href="../index.html">Home</a> &bull; <a href="../games.html">Arcade</a> &bull; <a href="../privacy-policy.html">Privacy Policy</a> &bull; <a href="../terms.html">Terms</a> &bull; <a href="../contact.html">Contact</a>
+    </footer>
+
+    <script>
+        (function () {
+            const BEST_STORAGE_ID = 'mth_hs_quick_reflex';
+            const MUTE_STORAGE_ID = 'mth_arcade_muted';
+            const THEME_KEY = 'theme';
+
+            const signalPad = document.getElementById('signalPad');
+            const signalTitle = document.getElementById('signalTitle');
+            const signalSub = document.getElementById('signalSub');
+            const targetGrid = document.getElementById('targetGrid');
+            const stat1Label = document.getElementById('stat1Label');
+            const stat1Val = document.getElementById('stat1Val');
+            const stat2Label = document.getElementById('stat2Label');
+            const stat2Val = document.getElementById('stat2Val');
+            const bestVal = document.getElementById('bestVal');
+            const resultModal = document.getElementById('resultModal');
+            const resHeading = document.getElementById('resHeading');
+            const resSub = document.getElementById('resSub');
+            const finalMain = document.getElementById('finalMain');
+            const finalMainLbl = document.getElementById('finalMainLbl');
+            const finalBest = document.getElementById('finalBest');
+            const muteBtn = document.getElementById('muteBtn');
+            const themeBtn = document.getElementById('themeBtn');
+
+            let muted = localStorage.getItem(MUTE_STORAGE_ID) === '1';
+            let audioCtx = null;
+            function playTone(f1, f2, dur, type = 'sine') {
+                if (muted) return;
+                if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
+                if (!audioCtx) return;
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+                osc.type = type; osc.frequency.setValueAtTime(f1, now); osc.frequency.exponentialRampToValueAtTime(f2, now + dur);
+                g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+                osc.connect(g); g.connect(audioCtx.destination); osc.start(now); osc.stop(now + dur);
+            }
+            function updateMuteUI() { muteBtn.textContent = muted ? '\uD83D\uDD07 Muted' : '\uD83D\uDD0A Sound On'; }
+            updateMuteUI();
+            muteBtn.addEventListener('click', () => { muted = !muted; localStorage.setItem(MUTE_STORAGE_ID, muted ? '1' : '0'); updateMuteUI(); });
+            function applyTheme(t) { document.body.setAttribute('data-theme', t); themeBtn.textContent = t === 'dark' ? '\u2600\uFE0F' : '\uD83C\uDF19'; }
+            applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+            themeBtn.addEventListener('click', () => {
+                const n = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                localStorage.setItem(THEME_KEY, n); applyTheme(n);
+            });
+
+            let bestMs = localStorage.getItem(BEST_STORAGE_ID) ? parseInt(localStorage.getItem(BEST_STORAGE_ID), 10) : null;
+            bestVal.textContent = bestMs !== null ? bestMs + ' ms' : '-- ms';
+
+            let mode = 'signal';
+            let sigState = 'idle', waitTimer = null, greenAt = 0, times = [];
+            let targetTimer = null, targetLeft = 30, targetHits = 0, activeCell = -1, targetSpawnAt = 0, targetSum = 0;
+
+            function resetAll() {
+                clearTimeout(waitTimer);
+                clearInterval(targetTimer);
+                resultModal.classList.add('hidden');
+                if (mode === 'signal') {
+                    signalPad.style.display = 'flex';
+                    targetGrid.style.display = 'none';
+                    sigState = 'idle';
+                    times = [];
+                    signalPad.className = 'signal-pad';
+                    signalTitle.textContent = '\u23F1\uFE0F Tap to Begin Reflex Test';
+                    signalSub.textContent = 'Wait for Red to flip Green, then react instantly!';
+                    stat1Label.textContent = 'Round';
+                    stat1Val.textContent = '0 / 5';
+                    stat2Label.textContent = 'Last / Avg';
+                    stat2Val.textContent = '-- ms';
+                } else {
+                    signalPad.style.display = 'none';
+                    targetGrid.style.display = 'grid';
+                    startTargets();
+                }
+                bestVal.textContent = bestMs !== null ? bestMs + ' ms' : '-- ms';
+            }
+
+            function queueSignalWait() {
+                sigState = 'wait';
+                signalPad.className = 'signal-pad wait';
+                signalTitle.textContent = 'WAIT FOR GREEN...';
+                signalSub.textContent = 'Do not tap yet!';
+                const delay = 1400 + Math.random() * 2400;
+                waitTimer = setTimeout(() => {
+                    sigState = 'go';
+                    greenAt = performance.now();
+                    signalPad.className = 'signal-pad go';
+                    signalTitle.textContent = 'TAP NOW!';
+                    signalSub.textContent = 'GO GO GO!';
+                    playTone(760, 1020, 0.08);
+                }, delay);
+            }
+
+            function handleSignalTap() {
+                if (mode !== 'signal') return;
+                if (sigState === 'idle' || sigState === 'roundDone') {
+                    queueSignalWait();
+                } else if (sigState === 'wait') {
+                    clearTimeout(waitTimer);
+                    sigState = 'roundDone';
+                    signalPad.className = 'signal-pad warn';
+                    signalTitle.textContent = 'Too Soon!';
+                    signalSub.textContent = 'You tapped while Red. Tap to retry this round.';
+                    playTone(210, 120, 0.16, 'sawtooth');
+                } else if (sigState === 'go') {
+                    const ms = Math.max(50, Math.round(performance.now() - greenAt));
+                    times.push(ms);
+                    const avg = Math.round(times.reduce((a, b) => a + b, 0) / times.length);
+                    stat1Val.textContent = times.length + ' / 5';
+                    stat2Val.textContent = `${ms} / ${avg} ms`;
+                    playTone(540, 840, 0.1);
+
+                    if (times.length >= 5) {
+                        sigState = 'finished';
+                        if (bestMs === null || avg < bestMs) {
+                            bestMs = avg;
+                            localStorage.setItem(BEST_STORAGE_ID, String(bestMs));
+                        }
+                        bestVal.textContent = bestMs + ' ms';
+                        resHeading.textContent = avg < 210 ? '\u26A1 Pro Reflexes!' : (avg < 270 ? '\uD83D\uDE80 Great Speed!' : 'Good Run!');
+                        resSub.textContent = '5-round reaction times: ' + times.map((t) => t + 'ms').join(', ');
+                        finalMainLbl.textContent = '5-Round Avg';
+                        finalMain.textContent = avg + ' ms';
+                        finalBest.textContent = bestMs + ' ms';
+                        resultModal.classList.remove('hidden');
+                    } else {
+                        sigState = 'roundDone';
+                        signalPad.className = 'signal-pad';
+                        signalTitle.textContent = ms + ' ms!';
+                        signalSub.textContent = `Tap to start Round ${times.length + 1} of 5`;
+                    }
+                }
+            }
+
+            function startTargets() {
+                targetGrid.innerHTML = '';
+                targetLeft = 30; targetHits = 0; targetSum = 0; activeCell = -1;
+                stat1Label.textContent = 'Hits';
+                stat1Val.textContent = '0';
+                stat2Label.textContent = 'Time Left';
+                stat2Val.textContent = '30s';
+
+                const cells = [];
+                for (let i = 0; i < 12; i++) {
+                    const c = document.createElement('button');
+                    c.type = 'button';
+                    c.className = 'target-cell';
+                    c.addEventListener('pointerdown', (e) => {
+                        e.preventDefault();
+                        if (i === activeCell && targetLeft > 0) {
+                            const dt = Math.round(performance.now() - targetSpawnAt);
+                            targetSum += dt;
+                            targetHits += 1;
+                            stat1Val.textContent = targetHits;
+                            playTone(580, 920, 0.06);
+                            lightRandomCell(cells);
+                        }
+                    });
+                    targetGrid.appendChild(c);
+                    cells.push(c);
+                }
+                lightRandomCell(cells);
+
+                targetTimer = setInterval(() => {
+                    targetLeft -= 1;
+                    stat2Val.textContent = targetLeft + 's';
+                    if (targetLeft <= 0) {
+                        clearInterval(targetTimer);
+                        cells.forEach((x) => { x.classList.remove('lit'); x.textContent = ''; });
+                        activeCell = -1;
+                        const avgHit = targetHits > 0 ? Math.round(targetSum / targetHits) : 0;
+                        if (avgHit > 0 && (bestMs === null || avgHit < bestMs)) {
+                            bestMs = avgHit;
+                            localStorage.setItem(BEST_STORAGE_ID, String(bestMs));
+                        }
+                        bestVal.textContent = bestMs !== null ? bestMs + ' ms' : '-- ms';
+                        resHeading.textContent = targetHits + ' Targets Hit!';
+                        resSub.textContent = `Average time per neon target: ${avgHit} ms`;
+                        finalMainLbl.textContent = 'Hits in 30s';
+                        finalMain.textContent = String(targetHits);
+                        finalBest.textContent = bestMs !== null ? bestMs + ' ms' : '-- ms';
+                        resultModal.classList.remove('hidden');
+                    }
+                }, 1000);
+            }
+
+            function lightRandomCell(cells) {
+                if (activeCell !== -1) {
+                    cells[activeCell].classList.remove('lit');
+                    cells[activeCell].textContent = '';
+                }
+                let next = Math.floor(Math.random() * cells.length);
+                if (next === activeCell) next = (next + 1) % cells.length;
+                activeCell = next;
+                cells[activeCell].classList.add('lit');
+                cells[activeCell].textContent = '\u26A1';
+                targetSpawnAt = performance.now();
+            }
+
+            signalPad.addEventListener('pointerdown', (e) => { e.preventDefault(); handleSignalTap(); });
+            document.addEventListener('keydown', (e) => {
+                if (e.code === 'Space' && mode === 'signal' && !e.repeat && sigState !== 'finished') {
+                    e.preventDefault();
+                    handleSignalTap();
+                }
+            });
+
+            document.querySelectorAll('#modeRow .mode-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#modeRow .mode-btn').forEach((x) => x.classList.remove('active'));
+                    btn.classList.add('active');
+                    mode = btn.dataset.mode;
+                    resetAll();
+                });
+            });
+
+            document.getElementById('resetBtn').addEventListener('click', resetAll);
+            document.getElementById('playAgainBtn').addEventListener('click', resetAll);
+            resetAll();
+        })();
+    </script>
+</body>
+</html>

@@ -157,6 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     safeInit('Theme', initTheme);
+    safeInit('MobileMenu', initMobileMenu);
     safeInit('AppSlider', initAppSlider);
 
     // Only initialize heavy tool engines if on an actual tool workspace page
@@ -183,6 +184,44 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(deferNonCritical, 50);
     }
 });
+
+function initMobileMenu() {
+    const btn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.querySelector('.nav-links');
+    if (!btn || !navLinks) return;
+    if (btn.dataset.menuBound === '1') return;
+    btn.dataset.menuBound = '1';
+
+    const setMenuOpen = (open) => {
+        navLinks.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        const icon = btn.querySelector('i');
+        if (icon) {
+            icon.className = open ? 'fas fa-times' : 'fas fa-bars';
+        }
+    };
+
+    btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMenuOpen(!navLinks.classList.contains('open'));
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('click', (e) => {
+        if (navLinks.classList.contains('open') && !navLinks.contains(e.target) && !btn.contains(e.target)) {
+            setMenuOpen(false);
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+            setMenuOpen(false);
+        }
+    });
+}
 
 function initTheme() {
     const themeBtn = document.getElementById('themeSwitch');

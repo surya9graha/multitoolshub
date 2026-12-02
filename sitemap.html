@@ -42,11 +42,15 @@
             <a href="index.html" class="logo">MultiTools Hub</a>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
+                <li><a href="games.html" class="nav-arcade-link">Arcade <span class="nav-new-badge">NEW</span></a></li>
                 <li><a href="blog/index.html">Blog</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="contact.html">Contact</a></li>
                 <li><a href="sitemap.html" style="color: var(--primary);">Sitemap</a></li>
             </ul>
+                    <div class="nav-actions">
+                <button class="mobile-menu-btn" id="mobileMenuBtn" title="Toggle Navigation Menu" aria-label="Toggle Navigation Menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+            </div>
         </div>
     </header>
 
@@ -61,12 +65,30 @@
                 <h2><i class="fas fa-home"></i> Foundation & Legal</h2>
                 <ul class="sitemap-list">
                     <li><a href="index.html">Homepage</a></li>
+                    <li><a href="games.html">Mini Games Arcade</a></li>
                     <li><a href="about.html">About MultiTools Hub</a></li>
                     <li><a href="contact.html">Contact & Support</a></li>
                     <li><a href="sitemap.html">Complete Sitemap</a></li>
                     <li><a href="privacy.html">Privacy Policy</a></li>
                     <li><a href="terms.html">Terms of Service</a></li>
                     <li><a href="disclaimer.html">Disclaimer</a></li>
+                </ul>
+            </div>
+
+            <div class="sitemap-category">
+                <h2><i class="fas fa-gamepad"></i> Mini Games Arcade</h2>
+                <ul class="sitemap-list">
+                    <li><a href="games.html">All Mini Games Hub</a></li>
+                    <li><a href="games/fruit-slice.html">Fruit Slice</a></li>
+                    <li><a href="games/bubble-pop.html">Bubble Pop</a></li>
+                    <li><a href="games/memory-match.html">Memory Match</a></li>
+                    <li><a href="games/color-rush.html">Color Rush</a></li>
+                    <li><a href="games/brick-breaker.html">Brick Breaker</a></li>
+                    <li><a href="games/number-puzzle.html">Number Puzzle</a></li>
+                    <li><a href="games/space-dodge.html">Space Dodge</a></li>
+                    <li><a href="games/tap-challenge.html">Tap Challenge</a></li>
+                    <li><a href="games/block-puzzle.html">Block Puzzle</a></li>
+                    <li><a href="games/quick-reflex.html">Quick Reflex</a></li>
                 </ul>
             </div>
 
@@ -280,5 +302,33 @@
     </main>
 
     <footer style="margin-top: 100px; padding: 60px 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted);">&copy; 2026 MultiTools Hub</footer>
+
+    <script>
+        (function() {
+            var btn = document.getElementById('mobileMenuBtn');
+            var nav = document.querySelector('.nav-links');
+            if (!btn || !nav || btn.dataset.menuBound === '1') return;
+            btn.dataset.menuBound = '1';
+            function setOpen(open) {
+                nav.classList.toggle('open', open);
+                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                var icon = btn.querySelector('i');
+                if (icon) icon.className = open ? 'fas fa-times' : 'fas fa-bars';
+            }
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                setOpen(!nav.classList.contains('open'));
+            });
+            nav.querySelectorAll('a').forEach(function(a) {
+                a.addEventListener('click', function() { setOpen(false); });
+            });
+            document.addEventListener('click', function(e) {
+                if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) {
+                    setOpen(false);
+                }
+            });
+        })();
+    </script>
+
 </body>
 </html>

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FSZPL7TBSE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-FSZPL7TBSE');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brick Breaker - Free Classic Arcade Game | MultiTools Hub</title>
+    <meta name="description" content="Play Neon Brick Breaker online for free. Deflect the energy ball, smash multi-hit bricks, collect wide-paddle & multi-ball power-ups on mobile or desktop.">
+    <link rel="canonical" href="https://www.multitoolshub.co.in/games/brick-breaker.html">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1356057643477835" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --bg: #080a16; --card: rgba(18, 22, 46, 0.92); --surface: #111632;
+            --text: #ffffff; --muted: #cbd5e1; --border: rgba(148, 163, 184, 0.25); --primary: #10b981;
+        }
+        [data-theme="light"] {
+            --bg: #f8fafc; --card: #ffffff; --surface: #f1f5f9;
+            --text: #0f172a; --muted: #475569; --border: #cbd5e1; --primary: #059669;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+        .topbar { max-width: 1100px; margin: 14px auto 0; padding: 12px 18px; background: var(--card); border: 1px solid var(--border); border-radius: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        .back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: linear-gradient(135deg, #10b981, #0ea5e9); color: #fff; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+        .game-brand { font-weight: 800; font-size: 1.15rem; }
+        .top-controls { display: flex; gap: 8px; }
+        .icon-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+        .container { max-width: 1100px; margin: 22px auto; padding: 0 16px; }
+        .hud-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+        .hud-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 10px 12px; text-align: center; }
+        .hud-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); font-weight: 700; }
+        .hud-val { font-size: 1.35rem; font-weight: 800; }
+        .stage-wrap { position: relative; background: #090d1e; border: 2px solid var(--border); border-radius: 24px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
+        canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; touch-action: none; cursor: ew-resize; }
+        .overlay-modal { position: absolute; inset: 0; background: rgba(8,10,24,0.88); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
+        .overlay-modal.hidden { display: none; }
+        .modal-card { background: #131836; border: 1px solid rgba(255,255,255,0.16); border-radius: 24px; padding: 26px 24px; max-width: 440px; width: 100%; text-align: center; color: #fff; }
+        .modal-card h2 { font-size: 1.85rem; margin-bottom: 8px; }
+        .modal-stats { display: flex; justify-content: center; gap: 24px; margin: 16px 0; padding: 12px; background: rgba(255,255,255,0.06); border-radius: 14px; }
+        .modal-stats div strong { display: block; font-size: 1.5rem; color: #34d399; }
+        .modal-stats div span { font-size: 0.78rem; color: #cbd5e1; }
+        .primary-btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 13px 22px; border: none; border-radius: 14px; background: linear-gradient(135deg, #10b981, #0ea5e9); color: #fff; font-size: 1rem; font-weight: 800; cursor: pointer; margin-bottom: 10px; }
+        .secondary-link { display: inline-block; color: #cbd5e1; font-size: 0.88rem; text-decoration: underline; margin-bottom: 16px; }
+        .play-promo-box { border-top: 1px solid rgba(255,255,255,0.12); padding-top: 14px; margin-top: 6px; text-align: left; }
+        .play-promo-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.8px; color: #94a3b8; font-weight: 700; margin-bottom: 8px; text-align: center; }
+        .play-promo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .play-chip { display: block; padding: 9px 10px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); color: #fff; text-decoration: none; font-size: 0.78rem; }
+        .play-chip strong { display: block; color: #4ade80; font-size: 0.8rem; }
+        .ad-safe-slot { margin: 42px auto; min-height: 120px; display: flex; align-items: center; justify-content: center; border: 1px dashed var(--border); border-radius: 16px; color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.8px; }
+        .guide-card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 32px 26px; margin-bottom: 40px; }
+        .guide-card h1 { font-size: 1.9rem; margin-bottom: 14px; }
+        .guide-card h2 { font-size: 1.35rem; margin: 24px 0 10px; color: var(--primary); }
+        .guide-card p, .guide-card li { color: var(--muted); margin-bottom: 12px; }
+        .guide-card ul { padding-left: 20px; }
+        footer { border-top: 1px solid var(--border); background: var(--card); padding: 36px 16px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+        footer a { color: var(--muted); }
+        @media (max-width: 600px) {
+            .hud-bar { grid-template-columns: repeat(2, 1fr); }
+            .play-promo-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <nav class="topbar">
+        <a href="../games.html" class="back-btn">&larr; Back to Arcade</a>
+        <div class="game-brand">&#x1F9F1; Brick Breaker</div>
+        <div class="top-controls">
+            <button type="button" class="icon-btn" id="muteBtn">&#x1F50A; Sound On</button>
+            <button type="button" class="icon-btn" id="themeBtn">&#x2600;&#xFE0F;</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="hud-bar">
+            <div class="hud-box"><div class="hud-label">Score</div><div class="hud-val" id="scoreVal">0</div></div>
+            <div class="hud-box"><div class="hud-label">Best</div><div class="hud-val" id="bestVal">0</div></div>
+            <div class="hud-box"><div class="hud-label">Level</div><div class="hud-val" id="levelVal">1</div></div>
+            <div class="hud-box"><div class="hud-label">Lives</div><div class="hud-val" id="livesVal">&#x2764;&#xFE0F;&#x2764;&#xFE0F;&#x2764;&#xFE0F;</div></div>
+        </div>
+
+        <div class="stage-wrap">
+            <canvas id="gameCanvas" width="800" height="500"></canvas>
+
+            <div class="overlay-modal" id="startModal">
+                <div class="modal-card">
+                    <h2>&#x1F9F1; Brick Breaker</h2>
+                    <p style="color:#cbd5e1; margin-bottom:18px;">Slide the neon paddle to bounce the energy ball, break all bricks, and catch falling Wide Paddle &amp; Multi-Ball capsules!</p>
+                    <button type="button" class="primary-btn" id="startBtn">&#9654; Launch Ball</button>
+                    <a href="../games.html" class="secondary-link">Explore Other Games</a>
+                </div>
+            </div>
+
+            <div class="overlay-modal hidden" id="gameOverModal">
+                <div class="modal-card">
+                    <h2>Game Over!</h2>
+                    <p style="color:#cbd5e1; font-size:0.92rem;">All energy balls dropped past the shield.</p>
+                    <div class="modal-stats">
+                        <div><strong id="finalScore">0</strong><span>Final Score</span></div>
+                        <div><strong id="finalBest">0</strong><span>Best Record</span></div>
+                    </div>
+                    <button type="button" class="primary-btn" id="restartBtn">&#x1F504; Play Again</button>
+                    <a href="../games.html" class="secondary-link">All Arcade Games</a>
+                    <div class="play-promo-box">
+                        <div class="play-promo-title">Try Our Mobile Games on Google Play</div>
+                        <div class="play-promo-grid">
+                            <a class="play-chip" href="https://play.google.com/store/apps/details?id=com.sbapps.arrowunravel" target="_blank" rel="noopener noreferrer">
+                                <strong>Arrow Unravel</strong>Logic Puzzle Game
+                            </a>
+                            <a class="play-chip" href="https://play.google.com/store/apps/details?id=com.sbapps.skydefense" target="_blank" rel="noopener noreferrer">
+                                <strong>Sky Defense</strong>Action Arcade Shooter
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ad-safe-slot">Advertisement</div>
+
+        <article class="guide-card">
+            <h1>How to Play Neon Brick Breaker</h1>
+            <p>Brick Breaker brings retro arcade block-smashing action into a sleek modern HTML5 Canvas arena. Deflect the glowing energy orb cleanly off your bottom paddle to shatter neon brick formations across progressive levels, collect helpful capsules, and survive as long as possible with three starting lives.</p>
+
+            <h2>Controls (Touch, Mouse &amp; Keyboard)</h2>
+            <ul>
+                <li><strong>Mobile &amp; Tablet:</strong> Slide your finger smoothly anywhere across the game screen to position the bottom paddle underneath the ball.</li>
+                <li><strong>Mouse:</strong> Move your cursor left and right over the canvas to guide the paddle effortlessly.</li>
+                <li><strong>Keyboard:</strong> Hold <strong>Left / Right Arrow</strong> keys or <strong>A / D</strong> to steer with precision.</li>
+            </ul>
+
+            <h2>Power-Ups &amp; Multi-Hit Bricks</h2>
+            <ul>
+                <li><strong>Wide Paddle (W):</strong> Temporarily expands your paddle width by 50%, making high-speed saves dramatically easier.</li>
+                <li><strong>Multi-Ball (M):</strong> Splits an active ball into extra orbs so you can clear rows twice as fast!</li>
+                <li><strong>Bonus Gem (+100):</strong> Instant 100-point boost added directly to your current run score.</li>
+                <li><strong>Armored Bricks:</strong> Beginning at Level 2, brighter silver-rimmed bricks absorb two hits before shattering for double points.</li>
+            </ul>
+
+            <h2>Pro Tips for Level Clearing</h2>
+            <ul>
+                <li><strong>Aim for the Side Channels:</strong> Bouncing the ball off the outer edges of your paddle launches it at sharper horizontal angles, while hitting the paddle center sends it steeply upward. Use angled shots to tunnel through one edge column and slip the ball above the top brick row, where it ricochets rapidly and clears dozens of blocks automatically!</li>
+                <li><strong>Track Power-Up Capsules Carefully:</strong> Catching a Wide Paddle or Multi-Ball capsule can save a tough stage, but never sacrifice your last ball just to chase a +100 Gem capsule on the far side of the arena.</li>
+                <li><strong>Focus Two-Hit Bricks Early:</strong> On Level 2 and beyond, silver-outlined bricks take two hits to break. Prioritize weakening them while multiple balls are active on screen.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <p><strong>Do scores carry across levels?</strong> Yes! Each cleared formation immediately awards a +150 stage bonus and loads a faster, richer pattern while keeping your accumulated score, lives, and browser-saved high score intact.</p>
+        </article>
+    </main>
+
+    <footer>
+        &copy; 2026 MultiTools Hub &bull; <a href="../index.html">Home</a> &bull; <a href="../games.html">Arcade</a> &bull; <a href="../privacy-policy.html">Privacy Policy</a> &bull; <a href="../terms.html">Terms</a> &bull; <a href="../contact.html">Contact</a>
+    </footer>
+
+    <script>
+        (function () {
+            const BEST_STORAGE_ID = 'mth_hs_brick_breaker';
+            const MUTE_STORAGE_ID = 'mth_arcade_muted';
+            const THEME_KEY = 'theme';
+            const canvas = document.getElementById('gameCanvas');
+            const ctx = canvas.getContext('2d');
+            const W = 800, H = 500;
+
+            const scoreEl = document.getElementById('scoreVal');
+            const bestEl = document.getElementById('bestVal');
+            const levelEl = document.getElementById('levelVal');
+            const livesEl = document.getElementById('livesVal');
+            const startModal = document.getElementById('startModal');
+            const gameOverModal = document.getElementById('gameOverModal');
+            const finalScoreEl = document.getElementById('finalScore');
+            const finalBestEl = document.getElementById('finalBest');
+            const muteBtn = document.getElementById('muteBtn');
+            const themeBtn = document.getElementById('themeBtn');
+
+            let muted = localStorage.getItem(MUTE_STORAGE_ID) === '1';
+            let audioCtx = null;
+            function playTone(f1, f2, dur, type = 'triangle') {
+                if (muted) return;
+                if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
+                if (!audioCtx) return;
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+                osc.type = type; osc.frequency.setValueAtTime(f1, now); osc.frequency.exponentialRampToValueAtTime(f2, now + dur);
+                g.gain.setValueAtTime(0.13, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+                osc.connect(g); g.connect(audioCtx.destination); osc.start(now); osc.stop(now + dur);
+            }
+            function updateMuteUI() { muteBtn.textContent = muted ? '\uD83D\uDD07 Muted' : '\uD83D\uDD0A Sound On'; }
+            updateMuteUI();
+            muteBtn.addEventListener('click', () => { muted = !muted; localStorage.setItem(MUTE_STORAGE_ID, muted ? '1' : '0'); updateMuteUI(); });
+            function applyTheme(t) { document.body.setAttribute('data-theme', t); themeBtn.textContent = t === 'dark' ? '\u2600\uFE0F' : '\uD83C\uDF19'; }
+            applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+            themeBtn.addEventListener('click', () => {
+                const n = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                localStorage.setItem(THEME_KEY, n); applyTheme(n);
+            });
+
+            const ROW_COLORS = ['#f43f5e', '#fb923c', '#eab308', '#22c55e', '#06b6d4', '#8b5cf6'];
+            let bestScore = parseInt(localStorage.getItem(BEST_STORAGE_ID) || '0', 10) || 0;
+            bestEl.textContent = bestScore;
+
+            let running = false, score = 0, lives = 3, level = 1;
+            let paddle = { x: W / 2 - 65, y: H - 34, w: 130, h: 15, wideTimer: 0 };
+            let balls = [], bricks = [], capsules = [], sparks = [], keys = {};
+            let lastTime = 0;
+
+            function syncHUD() {
+                scoreEl.textContent = score;
+                bestEl.textContent = bestScore;
+                levelEl.textContent = level;
+                livesEl.textContent = lives > 0 ? '\u2764\uFE0F'.repeat(lives) : '\uD83D\uDC94';
+            }
+
+            function buildLevel(lvl) {
+                bricks = [];
+                const cols = 10, rows = Math.min(6, 4 + Math.floor((lvl - 1) / 2));
+                const pad = 8, marginX = 36, bw = (W - marginX * 2 - pad * (cols - 1)) / cols, bh = 24;
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        const armored = lvl >= 2 && r === 0 && (c % 2 === 0);
+                        bricks.push({
+                            x: marginX + c * (bw + pad),
+                            y: 52 + r * (bh + pad),
+                            w: bw, h: bh,
+                            hp: armored ? 2 : 1,
+                            maxHp: armored ? 2 : 1,
+                            color: ROW_COLORS[r % ROW_COLORS.length]
+                        });
+                    }
+                }
+            }
+
+            function resetBall() {
+                const spd = 330 + (level - 1) * 28;
+                const ang = (-Math.PI / 2) + (Math.random() - 0.5) * 0.7;
+                balls = [{ x: paddle.x + paddle.w / 2, y: paddle.y - 12, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, r: 9 }];
+            }
+
+            function startGame() {
+                score = 0; lives = 3; level = 1;
+                paddle = { x: W / 2 - 65, y: H - 34, w: 130, h: 15, wideTimer: 0 };
+                capsules = []; sparks = [];
+                buildLevel(1);
+                resetBall();
+                running = true;
+                syncHUD();
+                startModal.classList.add('hidden');
+                gameOverModal.classList.add('hidden');
+                lastTime = performance.now();
+                requestAnimationFrame(loop);
+            }
+
+            function addSparks(x, y, color) {
+                for (let i = 0; i < 8; i++) {
+                    const a = Math.random() * Math.PI * 2, s = 60 + Math.random() * 140;
+                    sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, color, life: 0.4 });
+                }
+            }
+
+            function movePaddleTo(clientX) {
+                const rect = canvas.getBoundingClientRect();
+                const cx = (clientX - rect.left) * (W / rect.width);
+                paddle.x = Math.max(8, Math.min(W - paddle.w - 8, cx - paddle.w / 2));
+            }
+            canvas.addEventListener('pointermove', (e) => { if (running) movePaddleTo(e.clientX); });
+            canvas.addEventListener('pointerdown', (e) => { if (running) movePaddleTo(e.clientX); });
+            window.addEventListener('keydown', (e) => { keys[e.key] = true; });
+            window.addEventListener('keyup', (e) => { keys[e.key] = false; });
+
+            function loop(now) {
+                const dt = Math.min(0.04, (now - lastTime) / 1000);
+                lastTime = now;
+
+                if (running) {
+                    if (keys['ArrowLeft'] || keys['a'] || keys['A']) paddle.x -= 540 * dt;
+                    if (keys['ArrowRight'] || keys['d'] || keys['D']) paddle.x += 540 * dt;
+                    if (paddle.wideTimer > 0) {
+                        paddle.wideTimer -= dt;
+                        paddle.w = 190;
+                    } else {
+                        paddle.w = 130;
+                    }
+                    paddle.x = Math.max(8, Math.min(W - paddle.w - 8, paddle.x));
+
+                    for (let i = balls.length - 1; i >= 0; i--) {
+                        const b = balls[i];
+                        b.x += b.vx * dt;
+                        b.y += b.vy * dt;
+
+                        if (b.x - b.r < 0) { b.x = b.r; b.vx = Math.abs(b.vx); playTone(320, 320, 0.05); }
+                        if (b.x + b.r > W) { b.x = W - b.r; b.vx = -Math.abs(b.vx); playTone(320, 320, 0.05); }
+                        if (b.y - b.r < 0) { b.y = b.r; b.vy = Math.abs(b.vy); playTone(360, 360, 0.05); }
+
+                        // Paddle collision
+                        if (b.vy > 0 && b.y + b.r >= paddle.y && b.y - b.r <= paddle.y + paddle.h && b.x >= paddle.x - 4 && b.x <= paddle.x + paddle.w + 4) {
+                            const hitRatio = ((b.x - paddle.x) / paddle.w) * 2 - 1;
+                            const spd = Math.hypot(b.vx, b.vy);
+                            const angle = hitRatio * (Math.PI / 3);
+                            b.vx = Math.sin(angle) * spd;
+                            b.vy = -Math.cos(angle) * spd;
+                            b.y = paddle.y - b.r - 1;
+                            playTone(460, 620, 0.07);
+                        }
+
+                        // Brick collisions
+                        for (let j = bricks.length - 1; j >= 0; j--) {
+                            const br = bricks[j];
+                            if (b.x + b.r > br.x && b.x - b.r < br.x + br.w && b.y + b.r > br.y && b.y - b.r < br.y + br.h) {
+                                const overlapX = Math.min(b.x + b.r - br.x, br.x + br.w - (b.x - b.r));
+                                const overlapY = Math.min(b.y + b.r - br.y, br.y + br.h - (b.y - b.r));
+                                if (overlapX < overlapY) b.vx = -b.vx;
+                                else b.vy = -b.vy;
+
+                                br.hp -= 1;
+                                addSparks(b.x, b.y, br.color);
+                                if (br.hp <= 0) {
+                                    score += br.maxHp === 2 ? 35 : 20;
+                                    if (Math.random() < 0.17) {
+                                        const types = ['W', 'M', '+'];
+                                        capsules.push({ x: br.x + br.w / 2, y: br.y + br.h / 2, vy: 155, type: types[Math.floor(Math.random() * types.length)] });
+                                    }
+                                    bricks.splice(j, 1);
+                                    playTone(540, 780, 0.08);
+                                } else {
+                                    playTone(280, 420, 0.06);
+                                }
+                                if (score > bestScore) { bestScore = score; localStorage.setItem(BEST_STORAGE_ID, String(bestScore)); }
+                                syncHUD();
+                                break;
+                            }
+                        }
+
+                        if (b.y - b.r > H + 10) balls.splice(i, 1);
+                    }
+
+                    // Lost all balls
+                    if (balls.length === 0) {
+                        lives -= 1;
+                        playTone(190, 80, 0.25, 'sawtooth');
+                        syncHUD();
+                        if (lives <= 0) {
+                            running = false;
+                            finalScoreEl.textContent = score;
+                            finalBestEl.textContent = bestScore;
+                            gameOverModal.classList.remove('hidden');
+                        } else {
+                            resetBall();
+                        }
+                    }
+
+                    // Capsules
+                    for (let i = capsules.length - 1; i >= 0; i--) {
+                        const cap = capsules[i];
+                        cap.y += cap.vy * dt;
+                        if (cap.y + 12 >= paddle.y && cap.y - 12 <= paddle.y + paddle.h && cap.x >= paddle.x && cap.x <= paddle.x + paddle.w) {
+                            if (cap.type === 'W') paddle.wideTimer = 9;
+                            else if (cap.type === 'M' && balls.length < 4 && balls[0]) {
+                                const src = balls[0];
+                                balls.push({ x: src.x, y: src.y, vx: -src.vx * 0.95, vy: src.vy, r: 9 });
+                            } else {
+                                score += 100;
+                            }
+                            if (score > bestScore) { bestScore = score; localStorage.setItem(BEST_STORAGE_ID, String(bestScore)); }
+                            playTone(640, 1080, 0.14);
+                            capsules.splice(i, 1);
+                            syncHUD();
+                        } else if (cap.y > H + 20) {
+                            capsules.splice(i, 1);
+                        }
+                    }
+
+                    // Level clear
+                    if (bricks.length === 0 && running) {
+                        level += 1;
+                        score += 150;
+                        if (score > bestScore) { bestScore = score; localStorage.setItem(BEST_STORAGE_ID, String(bestScore)); }
+                        buildLevel(level);
+                        resetBall();
+                        capsules = [];
+                        playTone(580, 1200, 0.28);
+                        syncHUD();
+                    }
+                }
+
+                for (let i = sparks.length - 1; i >= 0; i--) {
+                    const s = sparks[i];
+                    s.x += s.vx * dt; s.y += s.vy * dt; s.life -= dt;
+                    if (s.life <= 0) sparks.splice(i, 1);
+                }
+
+                // Render
+                ctx.fillStyle = '#090d1e';
+                ctx.fillRect(0, 0, W, H);
+
+                for (const br of bricks) {
+                    ctx.fillStyle = br.color;
+                    ctx.beginPath();
+                    ctx.roundRect(br.x, br.y, br.w, br.h, 6);
+                    ctx.fill();
+                    if (br.hp === 2) {
+                        ctx.strokeStyle = '#ffffff';
+                        ctx.lineWidth = 2.5;
+                        ctx.stroke();
+                    }
+                }
+
+                // Paddle
+                const pg = ctx.createLinearGradient(paddle.x, paddle.y, paddle.x + paddle.w, paddle.y);
+                pg.addColorStop(0, '#10b981'); pg.addColorStop(1, '#38bdf8');
+                ctx.fillStyle = pg;
+                ctx.beginPath();
+                ctx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 8);
+                ctx.fill();
+
+                // Balls
+                for (const b of balls) {
+                    ctx.beginPath();
+                    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.shadowColor = '#38bdf8';
+                    ctx.shadowBlur = 12;
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                }
+
+                // Capsules
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                for (const cap of capsules) {
+                    ctx.beginPath();
+                    ctx.arc(cap.x, cap.y, 13, 0, Math.PI * 2);
+                    ctx.fillStyle = cap.type === 'W' ? '#3b82f6' : (cap.type === 'M' ? '#ec4899' : '#facc15');
+                    ctx.fill();
+                    ctx.fillStyle = cap.type === '+' ? '#0f172a' : '#fff';
+                    ctx.font = 'bold 13px sans-serif';
+                    ctx.fillText(cap.type === '+' ? '+100' : cap.type, cap.x, cap.y + 1);
+                }
+
+                for (const s of sparks) {
+                    ctx.globalAlpha = Math.max(0, s.life * 2.5);
+                    ctx.fillStyle = s.color;
+                    ctx.fillRect(s.x, s.y, 4, 4);
+                }
+                ctx.globalAlpha = 1;
+
+                if (running || sparks.length) requestAnimationFrame(loop);
+            }
+
+            document.getElementById('startBtn').addEventListener('click', startGame);
+            document.getElementById('restartBtn').addEventListener('click', startGame);
+        })();
+    </script>
+</body>
+</html>
