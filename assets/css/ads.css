@@ -1,4 +1,13 @@
-/* General styling for AdSense slots with strict CLS prevention */
+/* General styling for AdSense slots - hidden until AdSense fills an active unit */
+.adsense-slot:not(:has(iframe)):not(:has(ins[data-ad-status="filled"])),
+.ad-safe-slot:not(:has(iframe)):not(:has(ins[data-ad-status="filled"])) {
+    display: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
 .adsense-slot {
     margin: 0 auto;
     text-align: center;

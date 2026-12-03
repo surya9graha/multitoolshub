@@ -13,8 +13,8 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MultiTools Hub | Free Online Tools for Image, AI, PDF & Productivity</title>
-    <meta name="description" content="Access 100+ free online tools for image editing, PDF, AI writing, SEO, and productivity. Fast, secure, and mobile-friendly.">
+    <title>MultiTools Hub | Free Online Utility Tools &amp; HTML5 Mini Games</title>
+    <meta name="description" content="MultiTools Hub — 115+ free browser-based online utility tools and HTML5 mini-games for image editing, PDF, AI writing, SEO, and instant arcade fun.">
     <link rel="canonical" href="https://www.multitoolshub.co.in/index.html">
     
     <!-- Google Fonts & CDN Preconnect -->
@@ -125,16 +125,17 @@ header{min-height:95px;position:relative;z-index:100;}
   .app-promo-btns{justify-content:center;}
 }
 
-/* Ad slots and rails layout reservations */
-.adsense-slot,.ads-container,#ad-hero,.ads-middle{min-height:280px;contain:layout;display:block;overflow:hidden;}
+/* Ad slots hidden cleanly until AdSense fills; rails layout reservations */
+.adsense-slot,.ads-container,#ad-hero,.ads-middle{display:block;overflow:hidden;}
+.adsense-slot:not(:has(iframe)):not(:has(ins[data-ad-status="filled"])){display:none!important;min-height:0!important;margin:0!important;}
 .swipe-rail,.arcade-swipe-rail{min-height:295px;contain:layout;}
 #latestBlogsRail,#trendingGuidesRail{min-height:350px;}
 .tool-grid{min-height:600px;contain:layout;}
     </style>
 
     <!-- Asynchronous Non-Critical Stylesheets -->
-    <link rel="stylesheet" href="assets/css/style.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="assets/css/style.css"></noscript>
+    <link rel="stylesheet" href="assets/css/style.css?v=20261203" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="assets/css/style.css?v=20261203"></noscript>
     <link rel="stylesheet" href="assets/css/ads.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="assets/css/ads.css"></noscript>
 
@@ -416,9 +417,7 @@ header{min-height:95px;position:relative;z-index:100;}
         </section>
 
         <!-- Ad Slot 1 -->
-        <div class="adsense-slot" id="ad-hero">
-            <div style="color: #94a3b8; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Advertisement</div>
-        </div>
+        <div class="adsense-slot" id="ad-hero"></div>
 
         <!-- Mini Games Arcade Carousel Section -->
         <section class="arcade-rail-section" id="mini-games">
@@ -427,7 +426,7 @@ header{min-height:95px;position:relative;z-index:100;}
                     <h2>Play Mini Games</h2>
                     <span class="arcade-pill-tag"><i class="fas fa-gamepad"></i> Free Arcade</span>
                 </div>
-                <a href="games.html" class="arcade-view-all" aria-label="View all 10 free mini games">View All Games &rarr;</a>
+                <a href="games.html" class="arcade-view-all" aria-label="View all 11 free mini games">View All Games &rarr;</a>
             </div>
             <div class="rail-wrapper">
                 <button class="rail-arrow prev" onclick="scrollRail('arcadeGamesRail', 'left')" aria-label="Scroll Mini Games Left"><i class="fas fa-chevron-left"></i></button>
@@ -520,6 +519,15 @@ header{min-height:95px;position:relative;z-index:100;}
                         </div>
                         <h3>Quick Reflex</h3>
                         <p>Test your millisecond reaction speed against green signals.</p>
+                        <div class="arcade-play-btn">&#9654; PLAY</div>
+                    </a>
+                    <a href="games/neon-maze.html" class="arcade-card" style="--card-accent: #eab308; --card-grad: linear-gradient(135deg, #eab308, #f97316);" aria-label="Play Neon Maze Muncher mini game">
+                        <div class="arcade-card-visual">
+                            <span class="arcade-card-emoji" aria-hidden="true">&#x1F47E;</span>
+                            <span class="arcade-card-genre">Retro</span>
+                        </div>
+                        <h3>Neon Maze Muncher</h3>
+                        <p>Gobble glowing dots, eat Power Pellets &amp; dodge AI ghosts.</p>
                         <div class="arcade-play-btn">&#9654; PLAY</div>
                     </a>
                 </div>

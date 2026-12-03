@@ -17,7 +17,7 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1356057643477835" crossorigin="anonymous"></script>
     <style>
         :root {
-            --bg: #080a16;
+            --bg: #080a16; --bg-primary: #080a16;
             --card: rgba(18, 22, 46, 0.92);
             --surface: #111632;
             --text: #ffffff;
@@ -28,7 +28,7 @@
             --primary: #818cf8;
         }
         [data-theme="light"] {
-            --bg: #f8fafc;
+            --bg: #f8fafc; --bg-primary: #f8fafc;
             --card: #ffffff;
             --surface: #f1f5f9;
             --text: #0f172a;
@@ -274,6 +274,30 @@
             .play-promo-grid { grid-template-columns: 1fr; }
             .hud-val { font-size: 1.15rem; }
         }
+
+        .game-stage-wrapper { display: flex; flex-direction: column; }
+        .game-stage-wrapper.is-fullscreen {
+            position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 9999;
+            background: var(--bg-primary); display: flex; flex-direction: column;
+            justify-content: center; gap: 8px;
+            padding: env(safe-area-inset-top) 8px env(safe-area-inset-bottom);
+            overflow: hidden;
+        }
+        .fs-exit-btn { display: none; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(244,63,94,0.6); background: rgba(244,63,94,0.22); color: #fff; font-weight: 700; font-size: 0.82rem; cursor: pointer; white-space: nowrap; }
+        [data-theme="light"] .fs-exit-btn { color: #9f1239; background: #ffe4e6; }
+        .game-stage-wrapper.is-fullscreen .hud-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; flex-wrap: nowrap; }
+        .game-stage-wrapper.is-fullscreen .hud-box { flex: 1; padding: 6px 8px; border-radius: 12px; min-width: 0; }
+        .game-stage-wrapper.is-fullscreen .hud-label { font-size: 0.62rem; }
+        .game-stage-wrapper.is-fullscreen .hud-val { font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .game-stage-wrapper.is-fullscreen .fs-exit-btn { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+        .game-stage-wrapper.is-fullscreen .stage-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 16px; overflow-y: auto; }
+        .game-stage-wrapper.is-fullscreen canvas { max-height: calc(100dvh - 82px); width: auto; max-width: 100%; }
+        .game-stage-wrapper.is-fullscreen .puzzle-board,
+        .game-stage-wrapper.is-fullscreen .card-grid { max-height: calc(100dvh - 110px); max-width: min(100%, calc(100dvh - 110px)); }
+        .game-stage-wrapper.is-fullscreen .grid-10 { max-width: min(380px, calc(100dvh - 220px)); }
+        .game-stage-wrapper.is-fullscreen .tap-pad,
+        .game-stage-wrapper.is-fullscreen .signal-pad,
+        .game-stage-wrapper.is-fullscreen .target-grid { flex: 1; min-height: 200px; width: 100%; }
     </style>
 </head>
 <body data-theme="dark">
@@ -281,12 +305,14 @@
         <a href="../games.html" class="back-btn">&larr; Back to Arcade</a>
         <div class="game-brand"><span>&#x1F349;</span> Fruit Slice</div>
         <div class="top-controls">
+            <button type="button" class="icon-btn" id="fullscreenBtn" aria-label="Toggle Full Screen">&#x26F6; Full Screen</button>
             <button type="button" class="icon-btn" id="muteBtn" aria-label="Toggle Sound">&#x1F50A; Sound On</button>
             <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle Dark or Light Mode">&#x2600;&#xFE0F;</button>
         </div>
     </nav>
 
     <main class="container">
+        <div class="game-stage-wrapper" id="gameStageWrapper">
         <div class="hud-bar">
             <div class="hud-box">
                 <div class="hud-label">Score</div>
@@ -300,6 +326,7 @@
                 <div class="hud-label">Lives</div>
                 <div class="hud-val" id="livesVal">&#x2764;&#xFE0F;&#x2764;&#xFE0F;&#x2764;&#xFE0F;</div>
             </div>
+            <button type="button" class="fs-exit-btn" id="fsExitBtn" aria-label="Exit Full Screen">&#x2715; Exit</button>
         </div>
 
         <div class="stage-wrap">
@@ -341,7 +368,7 @@
             </div>
         </div>
 
-        <div class="ad-safe-slot" aria-label="Advertisement Space">Advertisement</div>
+        </div>
 
         <article class="guide-card">
             <h1>How to Play Fruit Slice Online</h1>
@@ -759,6 +786,58 @@
 
             document.getElementById('startBtn').addEventListener('click', resetGame);
             document.getElementById('restartBtn').addEventListener('click', resetGame);
+        
+            const stageWrapper = document.getElementById('gameStageWrapper');
+            const fullscreenBtn = document.getElementById('fullscreenBtn');
+            const fsExitBtn = document.getElementById('fsExitBtn');
+            function resizeCanvas() {
+                if (typeof canvas !== 'undefined' && canvas && typeof ctx !== 'undefined' && ctx && typeof W !== 'undefined' && typeof H !== 'undefined') {
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    canvas.width = W * dpr;
+                    canvas.height = H * dpr;
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                }
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            function enterFullscreen() {
+                if (!stageWrapper) return;
+                stageWrapper.classList.add('is-fullscreen');
+                if (stageWrapper.requestFullscreen) stageWrapper.requestFullscreen().catch(() => {});
+                else if (stageWrapper.webkitRequestFullscreen) stageWrapper.webkitRequestFullscreen();
+                setTimeout(resizeCanvas, 50);
+            }
+            function exitFullscreen() {
+                if (!stageWrapper) return;
+                stageWrapper.classList.remove('is-fullscreen');
+                if (document.fullscreenElement || document.webkitFullscreenElement) {
+                    if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+                    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+                }
+                setTimeout(resizeCanvas, 50);
+            }
+            if (fullscreenBtn) fullscreenBtn.addEventListener('click', () => {
+                if (stageWrapper.classList.contains('is-fullscreen')) exitFullscreen();
+                else enterFullscreen();
+            });
+            if (fsExitBtn) fsExitBtn.addEventListener('click', exitFullscreen);
+            ['fullscreenchange', 'webkitfullscreenchange'].forEach((ev) => {
+                document.addEventListener(ev, () => {
+                    if (!document.fullscreenElement && !document.webkitFullscreenElement && stageWrapper) {
+                        stageWrapper.classList.remove('is-fullscreen');
+                    }
+                    setTimeout(resizeCanvas, 50);
+                });
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && stageWrapper && stageWrapper.classList.contains('is-fullscreen')) exitFullscreen();
+            });
+            const autoStartEl = document.getElementById('startBtn');
+            if (autoStartEl) {
+                autoStartEl.addEventListener('click', () => {
+                    if (window.innerWidth <= 768) enterFullscreen();
+                });
+            }
         })();
     </script>
 </body>

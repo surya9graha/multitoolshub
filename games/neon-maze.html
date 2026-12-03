@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FSZPL7TBSE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-FSZPL7TBSE');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Maze Muncher - Free Retro Arcade Maze Game | MultiTools Hub</title>
+    <meta name="description" content="Play Neon Maze Muncher online for free. Chomp glowing pellets through neon corridors, eat Power Pellets to turn AI ghosts blue, and beat high scores!">
+    <link rel="canonical" href="https://www.multitoolshub.co.in/games/neon-maze.html">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1356057643477835" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --bg: #080a16; --bg-primary: #080a16; --card: rgba(18, 22, 46, 0.92); --surface: #111632;
+            --text: #ffffff; --muted: #cbd5e1; --border: rgba(148, 163, 184, 0.25); --primary: #eab308;
+        }
+        [data-theme="light"] {
+            --bg: #f8fafc; --bg-primary: #f8fafc; --card: #ffffff; --surface: #f1f5f9;
+            --text: #0f172a; --muted: #475569; --border: #cbd5e1; --primary: #ca8a04;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+        .topbar { max-width: 1000px; margin: 14px auto 0; padding: 12px 18px; background: var(--card); border: 1px solid var(--border); border-radius: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        .back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: linear-gradient(135deg, #eab308, #f97316); color: #0f172a; text-decoration: none; font-weight: 800; font-size: 0.9rem; }
+        .game-brand { font-weight: 800; font-size: 1.15rem; }
+        .top-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+        .icon-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+        .container { max-width: 1000px; margin: 22px auto; padding: 0 16px; }
+        .game-stage-wrapper { display: flex; flex-direction: column; }
+        .game-stage-wrapper.is-fullscreen {
+            position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 9999;
+            background: var(--bg-primary); display: flex; flex-direction: column;
+            justify-content: center; gap: 8px;
+            padding: env(safe-area-inset-top) 8px env(safe-area-inset-bottom);
+            overflow: hidden;
+        }
+        .fs-exit-btn { display: none; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(244,63,94,0.6); background: rgba(244,63,94,0.22); color: #fff; font-weight: 700; font-size: 0.82rem; cursor: pointer; white-space: nowrap; }
+        [data-theme="light"] .fs-exit-btn { color: #9f1239; background: #ffe4e6; }
+        .game-stage-wrapper.is-fullscreen .hud-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; flex-wrap: nowrap; }
+        .game-stage-wrapper.is-fullscreen .hud-box { flex: 1; padding: 6px 8px; border-radius: 12px; min-width: 0; }
+        .game-stage-wrapper.is-fullscreen .hud-label { font-size: 0.62rem; }
+        .game-stage-wrapper.is-fullscreen .hud-val { font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .game-stage-wrapper.is-fullscreen .fs-exit-btn { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+        .hud-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+        .hud-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 10px 12px; text-align: center; }
+        .hud-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); font-weight: 700; }
+        .hud-val { font-size: 1.3rem; font-weight: 800; }
+        .stage-wrap { position: relative; background: #040714; border: 2px solid var(--border); border-radius: 24px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.45); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px; }
+        .game-stage-wrapper.is-fullscreen .stage-wrap { flex: 1; min-height: 0; border-radius: 16px; padding: 6px; }
+        canvas { display: block; width: 100%; max-width: 570px; height: auto; aspect-ratio: 19 / 21; touch-action: none; }
+        .game-stage-wrapper.is-fullscreen canvas { max-height: calc(100dvh - 175px); width: auto; max-width: 100%; }
+        .dpad { display: grid; grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(2, 42px); gap: 6px; margin-top: 10px; justify-content: center; }
+        .dpad-btn { border-radius: 12px; border: 1px solid rgba(148,163,184,0.35); background: rgba(30, 41, 59, 0.85); color: #fff; font-size: 1.1rem; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+        .dpad-btn:active { background: #4f46e5; }
+        .overlay-modal { position: absolute; inset: 0; background: rgba(5, 8, 22, 0.88); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
+        .overlay-modal.hidden { display: none; }
+        .modal-card { background: #101635; border: 1px solid rgba(255,255,255,0.16); border-radius: 24px; padding: 24px 22px; max-width: 440px; width: 100%; text-align: center; color: #fff; }
+        .modal-card h2 { font-size: 1.8rem; margin-bottom: 8px; }
+        .modal-stats { display: flex; justify-content: center; gap: 24px; margin: 16px 0; padding: 12px; background: rgba(255,255,255,0.06); border-radius: 14px; }
+        .modal-stats div strong { display: block; font-size: 1.5rem; color: #facc15; }
+        .modal-stats div span { font-size: 0.78rem; color: #cbd5e1; }
+        .primary-btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 13px 22px; border: none; border-radius: 14px; background: linear-gradient(135deg, #eab308, #f97316); color: #0f172a; font-size: 1rem; font-weight: 800; cursor: pointer; margin-bottom: 10px; }
+        .secondary-link { display: inline-block; color: #cbd5e1; font-size: 0.88rem; text-decoration: underline; margin-bottom: 16px; }
+        .play-promo-box { border-top: 1px solid rgba(255,255,255,0.12); padding-top: 14px; margin-top: 6px; text-align: left; }
+        .play-promo-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.8px; color: #94a3b8; font-weight: 700; margin-bottom: 8px; text-align: center; }
+        .play-promo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .play-chip { display: block; padding: 9px 10px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); color: #fff; text-decoration: none; font-size: 0.78rem; }
+        .play-chip strong { display: block; color: #4ade80; font-size: 0.8rem; }
+        .guide-card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 32px 26px; margin: 36px 0 40px; }
+        .guide-card h1 { font-size: 1.9rem; margin-bottom: 14px; }
+        .guide-card h2 { font-size: 1.35rem; margin: 24px 0 10px; color: var(--primary); }
+        .guide-card p, .guide-card li { color: var(--muted); margin-bottom: 12px; }
+        .guide-card ul { padding-left: 20px; }
+        footer { border-top: 1px solid var(--border); background: var(--card); padding: 36px 16px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+        footer a { color: var(--muted); }
+        @media (max-width: 600px) {
+            .hud-bar { grid-template-columns: repeat(2, 1fr); }
+            .play-promo-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <nav class="topbar">
+        <a href="../games.html" class="back-btn">&larr; Back to Arcade</a>
+        <div class="game-brand">&#x1F47E; Neon Maze Muncher</div>
+        <div class="top-controls">
+            <button type="button" class="icon-btn" id="fullscreenBtn" aria-label="Toggle Full Screen">&#x26F6; Full Screen</button>
+            <button type="button" class="icon-btn" id="muteBtn">&#x1F50A; Sound On</button>
+            <button type="button" class="icon-btn" id="themeBtn">&#x2600;&#xFE0F;</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="game-stage-wrapper" id="gameStageWrapper">
+            <div class="hud-bar">
+                <div class="hud-box"><div class="hud-label">Score</div><div class="hud-val" id="scoreVal">0</div></div>
+                <div class="hud-box"><div class="hud-label">Best</div><div class="hud-val" id="bestVal">0</div></div>
+                <div class="hud-box"><div class="hud-label">Level</div><div class="hud-val" id="levelVal">1</div></div>
+                <div class="hud-box"><div class="hud-label">Lives</div><div class="hud-val" id="livesVal">&#x2764;&#xFE0F;&#x2764;&#xFE0F;&#x2764;&#xFE0F;</div></div>
+                <button type="button" class="fs-exit-btn" id="fsExitBtn" aria-label="Exit Full Screen">&#x2715; Exit</button>
+            </div>
+
+            <div class="stage-wrap">
+                <canvas id="gameCanvas" width="570" height="630"></canvas>
+                <div class="dpad" aria-label="Directional Controls">
+                    <div></div>
+                    <button type="button" class="dpad-btn" data-dir="up" aria-label="Move Up">&#x25B2;</button>
+                    <div></div>
+                    <button type="button" class="dpad-btn" data-dir="left" aria-label="Move Left">&#x25C0;</button>
+                    <button type="button" class="dpad-btn" data-dir="down" aria-label="Move Down">&#x25BC;</button>
+                    <button type="button" class="dpad-btn" data-dir="right" aria-label="Move Right">&#x25B6;</button>
+                </div>
+
+                <div class="overlay-modal" id="startModal">
+                    <div class="modal-card">
+                        <h2>&#x1F47E; Neon Maze Muncher</h2>
+                        <p style="color:#cbd5e1; margin-bottom:18px;">Gobble every glowing energy pellet across the cyber maze! Eat corner Power Pellets to turn AI ghosts blue and munch them for huge combo points.</p>
+                        <button type="button" class="primary-btn" id="startBtn">&#9654; Enter Maze</button>
+                        <a href="../games.html" class="secondary-link">Explore Other Games</a>
+                    </div>
+                </div>
+
+                <div class="overlay-modal hidden" id="gameOverModal">
+                    <div class="modal-card">
+                        <h2>Maze Run Complete!</h2>
+                        <p id="overMsg" style="color:#fda4af; font-size:0.9rem;"></p>
+                        <div class="modal-stats">
+                            <div><strong id="finalScore">0</strong><span>Final Score</span></div>
+                            <div><strong id="finalBest">0</strong><span>Best Record</span></div>
+                        </div>
+                        <button type="button" class="primary-btn" id="restartBtn">&#x1F504; Play Again</button>
+                        <a href="../games.html" class="secondary-link">All Arcade Games</a>
+                        <div class="play-promo-box">
+                            <div class="play-promo-title">Try Our Mobile Games on Google Play</div>
+                            <div class="play-promo-grid">
+                                <a class="play-chip" href="https://play.google.com/store/apps/details?id=com.sbapps.arrowunravel" target="_blank" rel="noopener noreferrer">
+                                    <strong>Arrow Unravel</strong>Logic Puzzle Game
+                                </a>
+                                <a class="play-chip" href="https://play.google.com/store/apps/details?id=com.sbapps.skydefense" target="_blank" rel="noopener noreferrer">
+                                    <strong>Sky Defense</strong>Action Arcade Shooter
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <article class="guide-card">
+            <h1>How to Play Neon Maze Muncher Online</h1>
+            <p>Neon Maze Muncher is a crisp, retro-inspired 60fps HTML5 maze arcade game crafted for instant browser play. Navigate glowing blue cyber corridors, clear every luminous dot pellet from the grid, and outsmart four autonomous AI ghosts that patrol intersections and chase you down unless you flip the tables with a corner Power Pellet.</p>
+
+            <h2>Controls (Mobile Touch, D-Pad &amp; Keyboard)</h2>
+            <ul>
+                <li><strong>Mobile &amp; Tablet:</strong> Swipe directly over the neon maze in your chosen turn direction, or tap the responsive on-screen D-Pad arrows right beneath the board. Queued turns execute cleanly as soon as you reach the next open corridor!</li>
+                <li><strong>Desktop &amp; Laptop:</strong> Steer smoothly using the <strong>Arrow Keys</strong> or <strong>W A S D</strong>.</li>
+                <li><strong>Full Screen Mode:</strong> Tap the top <strong>Full Screen</strong> toggle (automatically activated on small mobile viewports when starting) for distraction-free edge-to-edge arcade gameplay.</li>
+            </ul>
+
+            <h2>Power Pellets, Ghost Combos &amp; Side Tunnels</h2>
+            <p>Each standard glowing pellet awards <strong>+10 points</strong>, while the four pulsing golden <strong>Power Pellets</strong> in the maze corners award <strong>+50 points</strong> and trigger a <strong>7-second Frightened Mode</strong>. During Frightened Mode, all four ghosts turn bright neon blue and flee—chasing them down scores escalating combo payouts of <strong>+200, +400, +800, and +1,600 points</strong>! Clearing all pellets advances you seamlessly to the next faster maze level.</p>
+
+            <h2>Pro Maze Navigation Tips</h2>
+            <ul>
+                <li><strong>Pre-Buffer Your Turns:</strong> Press your next turn slightly before reaching an intersection—our movement engine remembers queued turns so your muncher snaps around corners effortlessly.</li>
+                <li><strong>Lure Ghosts Before Eating Power Pellets:</strong> Hover near a corner Power Pellet until two or three ghosts cluster nearby, then grab it to sweep multiple ghost combos in one streak!</li>
+                <li><strong>Use the Side Warp Tunnel:</strong> Escape tight chases through the center-row side portals to teleport instantly from the left edge to the right edge of the maze.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <p><strong>Are high scores and sound preferences stored?</strong> Yes! Your personal best score, mute setting, and dark/light theme choice are stored privately in your browser via <code>localStorage</code> with zero login needed.</p>
+            <p><strong>How does difficulty scale on higher levels?</strong> Every time you clear all pellets from the maze, the board refills immediately and awards a +300 level completion bonus while each AI ghost increases its pursuit speed across corridors.</p>
+        </article>
+    </main>
+
+    <footer>
+        &copy; 2026 MultiTools Hub &bull; <a href="../index.html">Home</a> &bull; <a href="../games.html">Arcade</a> &bull; <a href="../privacy-policy.html">Privacy Policy</a> &bull; <a href="../terms.html">Terms</a> &bull; <a href="../contact.html">Contact</a>
+    </footer>
+
+    <script>
+        (function () {
+            const BEST_STORAGE_ID = 'mth_hs_neon_maze';
+            const MUTE_STORAGE_ID = 'mth_arcade_muted';
+            const THEME_STORAGE_ID = 'theme';
+            const canvas = document.getElementById('gameCanvas');
+            const ctx = canvas.getContext('2d');
+            const COLS = 19, ROWS = 21, CELL = 30, W = COLS * CELL, H = ROWS * CELL;
+
+            // 1 = wall, 2 = pellet, 3 = power pellet, 0 = empty/tunnel, 4 = ghost gate/home
+            const MAZE_TEMPLATE = [
+                '1111111111111111111',
+                '1222222221222222221',
+                '1311211121211121131',
+                '1211211121211121121',
+                '1222222222222222221',
+                '1211212111112121121',
+                '1222212221222122221',
+                '1111211101011121111',
+                '0001210000000121000',
+                '1111210114110121111',
+                '0000200100010020000',
+                '1111210111110121111',
+                '0001210000000121000',
+                '1111210111110121111',
+                '1222222221222222221',
+                '1211211121211121121',
+                '1321222220222221231',
+                '1121212111112121211',
+                '1222212221222122221',
+                '1211111121211111121',
+                '1111111111111111111'
+            ];
+
+            const scoreEl = document.getElementById('scoreVal');
+            const bestEl = document.getElementById('bestVal');
+            const levelEl = document.getElementById('levelVal');
+            const livesEl = document.getElementById('livesVal');
+            const startModal = document.getElementById('startModal');
+            const gameOverModal = document.getElementById('gameOverModal');
+            const overMsg = document.getElementById('overMsg');
+            const finalScoreEl = document.getElementById('finalScore');
+            const finalBestEl = document.getElementById('finalBest');
+            const muteBtn = document.getElementById('muteBtn');
+            const themeBtn = document.getElementById('themeBtn');
+            const stageWrapper = document.getElementById('gameStageWrapper');
+            const fullscreenBtn = document.getElementById('fullscreenBtn');
+            const fsExitBtn = document.getElementById('fsExitBtn');
+
+            let muted = localStorage.getItem(MUTE_STORAGE_ID) === '1';
+            let audioCtx = null;
+            function playTone(f1, f2, dur, type = 'sine', vol = 0.11) {
+                if (muted) return;
+                if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
+                if (!audioCtx) return;
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+                osc.type = type; osc.frequency.setValueAtTime(f1, now);
+                osc.frequency.exponentialRampToValueAtTime(Math.max(40, f2), now + dur);
+                g.gain.setValueAtTime(vol, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+                osc.connect(g); g.connect(audioCtx.destination);
+                osc.start(now); osc.stop(now + dur);
+            }
+            function updateMuteUI() { muteBtn.textContent = muted ? '\uD83D\uDD07 Muted' : '\uD83D\uDD0A Sound On'; }
+            updateMuteUI();
+            muteBtn.addEventListener('click', () => { muted = !muted; localStorage.setItem(MUTE_STORAGE_ID, muted ? '1' : '0'); updateMuteUI(); });
+            function applyTheme(t) { document.body.setAttribute('data-theme', t); themeBtn.textContent = t === 'dark' ? '\u2600\uFE0F' : '\uD83C\uDF19'; }
+            applyTheme(localStorage.getItem(THEME_STORAGE_ID) || 'dark');
+            themeBtn.addEventListener('click', () => {
+                const n = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                localStorage.setItem(THEME_STORAGE_ID, n); applyTheme(n);
+            });
+
+            function resizeCanvas() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = W * dpr;
+                canvas.height = H * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            function enterFullscreen() {
+                stageWrapper.classList.add('is-fullscreen');
+                if (stageWrapper.requestFullscreen) stageWrapper.requestFullscreen().catch(() => {});
+                else if (stageWrapper.webkitRequestFullscreen) stageWrapper.webkitRequestFullscreen();
+                setTimeout(resizeCanvas, 50);
+            }
+            function exitFullscreen() {
+                stageWrapper.classList.remove('is-fullscreen');
+                if (document.fullscreenElement || document.webkitFullscreenElement) {
+                    if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+                    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+                }
+                setTimeout(resizeCanvas, 50);
+            }
+            fullscreenBtn.addEventListener('click', () => {
+                if (stageWrapper.classList.contains('is-fullscreen')) exitFullscreen();
+                else enterFullscreen();
+            });
+            fsExitBtn.addEventListener('click', exitFullscreen);
+            ['fullscreenchange', 'webkitfullscreenchange'].forEach((ev) => {
+                document.addEventListener(ev, () => {
+                    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                        stageWrapper.classList.remove('is-fullscreen');
+                    }
+                    setTimeout(resizeCanvas, 50);
+                });
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && stageWrapper.classList.contains('is-fullscreen')) exitFullscreen();
+            });
+
+            let bestScore = parseInt(localStorage.getItem(BEST_STORAGE_ID) || '0', 10) || 0;
+            bestEl.textContent = bestScore;
+
+            const DIRS = {
+                up: { dr: -1, dc: 0, ang: -Math.PI / 2 },
+                down: { dr: 1, dc: 0, ang: Math.PI / 2 },
+                left: { dr: 0, dc: -1, ang: Math.PI },
+                right: { dr: 0, dc: 1, ang: 0 }
+            };
+            const GHOST_COLORS = ['#ef4444', '#f472b6', '#22d3ee', '#fb923c'];
+
+            let grid = [], pelletsLeft = 0, running = false, score = 0, lives = 3, level = 1;
+            let frightTimer = 0, ghostCombo = 0, chompClock = 0, lastTime = 0;
+            let player = {}, ghosts = [], popups = [];
+
+            function buildMaze() {
+                grid = MAZE_TEMPLATE.map((row) => row.split('').map(Number));
+                pelletsLeft = 0;
+                for (let r = 0; r < ROWS; r++) {
+                    for (let c = 0; c < COLS; c++) {
+                        if (grid[r][c] === 2 || grid[r][c] === 3) pelletsLeft++;
+                    }
+                }
+            }
+
+            function spawnEntities() {
+                player = { r: 16, c: 9, x: 9 * CELL + CELL / 2, y: 16 * CELL + CELL / 2, dir: 'left', nextDir: 'left', speed: 128 + Math.min(35, (level - 1) * 8) };
+                ghosts = [
+                    { r: 8, c: 9, x: 9 * CELL + CELL / 2, y: 8 * CELL + CELL / 2, dir: 'left', color: GHOST_COLORS[0], scared: false, speed: 102 + Math.min(48, (level - 1) * 10) },
+                    { r: 10, c: 8, x: 8 * CELL + CELL / 2, y: 10 * CELL + CELL / 2, dir: 'up', color: GHOST_COLORS[1], scared: false, speed: 98 + Math.min(48, (level - 1) * 10) },
+                    { r: 10, c: 9, x: 9 * CELL + CELL / 2, y: 10 * CELL + CELL / 2, dir: 'up', color: GHOST_COLORS[2], scared: false, speed: 94 + Math.min(48, (level - 1) * 10) },
+                    { r: 10, c: 10, x: 10 * CELL + CELL / 2, y: 10 * CELL + CELL / 2, dir: 'up', color: GHOST_COLORS[3], scared: false, speed: 90 + Math.min(48, (level - 1) * 10) }
+                ];
+            }
+
+            function syncHUD() {
+                scoreEl.textContent = score;
+                bestEl.textContent = bestScore;
+                levelEl.textContent = level;
+                livesEl.textContent = lives > 0 ? '\u2764\uFE0F'.repeat(lives) : '\uD83D\uDC94';
+            }
+
+            function isWall(r, c, allowGate) {
+                if (c < 0 || c >= COLS) return r !== 10;
+                if (r < 0 || r >= ROWS) return true;
+                const val = grid[r][c];
+                return val === 1 || (!allowGate && val === 4);
+            }
+
+            function moveEntity(ent, dt, isGhost) {
+                const spd = isGhost && ent.scared ? ent.speed * 0.65 : ent.speed;
+                let rem = spd * dt;
+                while (rem > 0) {
+                    const cx = ent.c * CELL + CELL / 2;
+                    const cy = ent.r * CELL + CELL / 2;
+                    const distToCenter = Math.hypot(cx - ent.x, cy - ent.y);
+
+                    if (distToCenter < 1.2) {
+                        ent.x = cx; ent.y = cy;
+                        if (isGhost) {
+                            const opp = { up: 'down', down: 'up', left: 'right', right: 'left' }[ent.dir];
+                            const choices = ['up', 'down', 'left', 'right'].filter((d) => {
+                                const dd = DIRS[d];
+                                return !isWall(ent.r + dd.dr, ent.c + dd.dc, true);
+                            });
+                            const nonRev = choices.filter((d) => d !== opp);
+                            const pool = nonRev.length ? nonRev : choices;
+                            if (pool.length) {
+                                // Slight chase bias toward player when not scared
+                                if (!ent.scared && Math.random() < 0.65) {
+                                    pool.sort((a, b) => {
+                                        const da = Math.hypot((ent.c + DIRS[a].dc) - player.c, (ent.r + DIRS[a].dr) - player.r);
+                                        const db = Math.hypot((ent.c + DIRS[b].dc) - player.c, (ent.r + DIRS[b].dr) - player.r);
+                                        return da - db;
+                                    });
+                                    ent.dir = pool[0];
+                                } else if (ent.scared && Math.random() < 0.6) {
+                                    pool.sort((a, b) => {
+                                        const da = Math.hypot((ent.c + DIRS[a].dc) - player.c, (ent.r + DIRS[a].dr) - player.r);
+                                        const db = Math.hypot((ent.c + DIRS[b].dc) - player.c, (ent.r + DIRS[b].dr) - player.r);
+                                        return db - da;
+                                    });
+                                    ent.dir = pool[0];
+                                } else {
+                                    ent.dir = pool[Math.floor(Math.random() * pool.length)];
+                                }
+                            }
+                        } else {
+                            const nd = DIRS[ent.nextDir];
+                            if (!isWall(ent.r + nd.dr, ent.c + nd.dc, false)) ent.dir = ent.nextDir;
+                            const cd = DIRS[ent.dir];
+                            if (isWall(ent.r + cd.dr, ent.c + cd.dc, false)) break;
+                        }
+                    }
+
+                    const d = DIRS[ent.dir];
+                    const nextC = ent.c + d.dc, nextR = ent.r + d.dr;
+                    const targetX = nextC * CELL + CELL / 2;
+                    const targetY = nextR * CELL + CELL / 2;
+                    const step = Math.min(rem, Math.max(0.5, Math.hypot(targetX - ent.x, targetY - ent.y)));
+                    ent.x += d.dc * step;
+                    ent.y += d.dr * step;
+                    rem -= step;
+
+                    if (ent.x < -CELL / 2) { ent.c = COLS - 1; ent.x = ent.c * CELL + CELL / 2; }
+                    else if (ent.x > W + CELL / 2) { ent.c = 0; ent.x = ent.c * CELL + CELL / 2; }
+                    else {
+                        ent.c = Math.max(0, Math.min(COLS - 1, Math.floor(ent.x / CELL)));
+                        ent.r = Math.max(0, Math.min(ROWS - 1, Math.floor(ent.y / CELL)));
+                    }
+                    if (step < 0.01) break;
+                }
+            }
+
+            function setDir(d) { if (running) player.nextDir = d; }
+            window.addEventListener('keydown', (e) => {
+                if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key) && running) e.preventDefault();
+                if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') setDir('up');
+                else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') setDir('down');
+                else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') setDir('left');
+                else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') setDir('right');
+            });
+            document.querySelectorAll('.dpad-btn').forEach((btn) => {
+                btn.addEventListener('pointerdown', (e) => { e.preventDefault(); setDir(btn.dataset.dir); });
+            });
+
+            let sx = 0, sy = 0;
+            canvas.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; });
+            canvas.addEventListener('pointermove', (e) => {
+                if (!sx && !sy) return;
+                const dx = e.clientX - sx, dy = e.clientY - sy;
+                if (Math.hypot(dx, dy) > 22) {
+                    if (Math.abs(dx) > Math.abs(dy)) setDir(dx > 0 ? 'right' : 'left');
+                    else setDir(dy > 0 ? 'down' : 'up');
+                    sx = e.clientX; sy = e.clientY;
+                }
+            });
+            window.addEventListener('pointerup', () => { sx = 0; sy = 0; });
+
+            function startGame() {
+                if (window.innerWidth <= 768) enterFullscreen();
+                score = 0; lives = 3; level = 1; frightTimer = 0; ghostCombo = 0; popups = [];
+                buildMaze();
+                spawnEntities();
+                running = true;
+                syncHUD();
+                startModal.classList.add('hidden');
+                gameOverModal.classList.add('hidden');
+                lastTime = performance.now();
+                requestAnimationFrame(loop);
+            }
+
+            function loop(now) {
+                const dt = Math.min(0.05, (now - lastTime) / 1000);
+                lastTime = now;
+
+                if (running) {
+                    chompClock += dt * 10;
+                    moveEntity(player, dt, false);
+
+                    // Eat pellets
+                    const cellVal = grid[player.r][player.c];
+                    if (cellVal === 2 || cellVal === 3) {
+                        grid[player.r][player.c] = 0;
+                        pelletsLeft -= 1;
+                        if (cellVal === 3) {
+                            score += 50;
+                            frightTimer = 7.0;
+                            ghostCombo = 0;
+                            ghosts.forEach((g) => { g.scared = true; });
+                            playTone(440, 880, 0.18, 'triangle', 0.14);
+                        } else {
+                            score += 10;
+                            playTone(320, 460, 0.04, 'sine', 0.05);
+                        }
+                        if (score > bestScore) { bestScore = score; localStorage.setItem(BEST_STORAGE_ID, String(bestScore)); }
+                        if (pelletsLeft <= 0) {
+                            level += 1;
+                            score += 300;
+                            if (score > bestScore) { bestScore = score; localStorage.setItem(BEST_STORAGE_ID, String(bestScore)); }
+                            frightTimer = 0;
+                            buildMaze();
+                            spawnEntities();
+                            playTone(540, 1200, 0.28);
+                        }
+                        syncHUD();
+                    }
+
+                    if (frightTimer > 0) {
+                        frightTimer -= dt;
+                        if (frightTimer <= 0) {
+                            frightTimer = 0;
+                            ghosts.forEach((g) => { g.scared = false; });
+                        }
+                    }
+
+                    for (const g of ghosts) {
+                        moveEntity(g, dt, true);
+                        if (Math.hypot(g.x - player.x, g.y - player.y) < CELL * 0.65) {
+                            if (g.scared) {
+                                ghostCombo += 1;
+                                const pts = 200 * Math.pow(2, Math.min(3, ghostCombo - 1));
+                                score += pts;
+                                if (score > bestScore) { bestScore = score; localStorage.setItem(BEST_STORAGE_ID, String(bestScore)); }
+                                popups.push({ x: g.x, y: g.y, text: '+' + pts, color: '#38bdf8', life: 0.9 });
+                                g.r = 10; g.c = 9; g.x = 9 * CELL + CELL / 2; g.y = 10 * CELL + CELL / 2;
+                                g.scared = false;
+                                playTone(560, 1120, 0.16);
+                                syncHUD();
+                            } else {
+                                lives -= 1;
+                                playTone(260, 75, 0.35, 'sawtooth', 0.16);
+                                syncHUD();
+                                if (lives <= 0) {
+                                    running = false;
+                                    overMsg.textContent = `Reached Level ${level}!`;
+                                    finalScoreEl.textContent = score;
+                                    finalBestEl.textContent = bestScore;
+                                    gameOverModal.classList.remove('hidden');
+                                    break;
+                                } else {
+                                    frightTimer = 0;
+                                    spawnEntities();
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                for (let i = popups.length - 1; i >= 0; i--) {
+                    popups[i].y -= 30 * dt;
+                    popups[i].life -= dt;
+                    if (popups[i].life <= 0) popups.splice(i, 1);
+                }
+
+                // Draw Maze
+                ctx.fillStyle = '#040714';
+                ctx.fillRect(0, 0, W, H);
+
+                for (let r = 0; r < ROWS; r++) {
+                    for (let c = 0; c < COLS; c++) {
+                        const v = grid[r][c];
+                        const cx = c * CELL + CELL / 2, cy = r * CELL + CELL / 2;
+                        if (v === 1) {
+                            ctx.fillStyle = '#1e295e';
+                            ctx.strokeStyle = '#38bdf8';
+                            ctx.lineWidth = 1.5;
+                            ctx.fillRect(c * CELL + 2, r * CELL + 2, CELL - 4, CELL - 4);
+                            ctx.strokeRect(c * CELL + 2, r * CELL + 2, CELL - 4, CELL - 4);
+                        } else if (v === 2) {
+                            ctx.fillStyle = '#fef08a';
+                            ctx.beginPath(); ctx.arc(cx, cy, 3, 0, Math.PI * 2); ctx.fill();
+                        } else if (v === 3) {
+                            const pulse = 6.5 + Math.sin(now / 130) * 1.5;
+                            ctx.fillStyle = '#facc15';
+                            ctx.shadowColor = '#facc15'; ctx.shadowBlur = 10;
+                            ctx.beginPath(); ctx.arc(cx, cy, pulse, 0, Math.PI * 2); ctx.fill();
+                            ctx.shadowBlur = 0;
+                        } else if (v === 4) {
+                            ctx.fillStyle = '#f472b6';
+                            ctx.fillRect(c * CELL, cy - 2, CELL, 4);
+                        }
+                    }
+                }
+
+                // Draw Muncher
+                if (running || lives > 0) {
+                    const mouth = 0.28 + Math.abs(Math.sin(chompClock)) * 0.45;
+                    const rot = DIRS[player.dir].ang;
+                    ctx.save();
+                    ctx.translate(player.x, player.y);
+                    ctx.rotate(rot);
+                    ctx.fillStyle = '#facc15';
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.arc(0, 0, CELL * 0.42, mouth, Math.PI * 2 - mouth);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // Draw Ghosts
+                for (const g of ghosts) {
+                    const blink = g.scared && frightTimer < 2.2 && Math.floor(now / 140) % 2 === 0;
+                    ctx.save();
+                    ctx.translate(g.x, g.y);
+                    ctx.fillStyle = g.scared ? (blink ? '#ffffff' : '#2563eb') : g.color;
+                    ctx.beginPath();
+                    ctx.arc(0, -2, CELL * 0.38, Math.PI, 0);
+                    ctx.lineTo(CELL * 0.38, CELL * 0.36);
+                    ctx.lineTo(CELL * 0.12, CELL * 0.22);
+                    ctx.lineTo(-CELL * 0.12, CELL * 0.36);
+                    ctx.lineTo(-CELL * 0.38, CELL * 0.22);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath(); ctx.arc(-4, -3, 3.2, 0, Math.PI * 2); ctx.arc(4, -3, 3.2, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = '#0f172a';
+                    ctx.beginPath(); ctx.arc(-4, -3, 1.6, 0, Math.PI * 2); ctx.arc(4, -3, 1.6, 0, Math.PI * 2); ctx.fill();
+                    ctx.restore();
+                }
+
+                ctx.textAlign = 'center';
+                for (const p of popups) {
+                    ctx.globalAlpha = Math.max(0, p.life);
+                    ctx.fillStyle = p.color;
+                    ctx.font = 'bold 16px Inter, sans-serif';
+                    ctx.fillText(p.text, p.x, p.y);
+                }
+                ctx.globalAlpha = 1;
+
+                if (running || popups.length) requestAnimationFrame(loop);
+            }
+
+            document.getElementById('startBtn').addEventListener('click', startGame);
+            document.getElementById('restartBtn').addEventListener('click', startGame);
+        })();
+    </script>
+</body>
+</html>
