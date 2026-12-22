@@ -1910,7 +1910,7 @@ INPUT_ROBOTS_GENERATOR = """
     
     <div>
         <label for="robotsSitemap">Sitemap XML URL (Optional)</label>
-        <input type="url" id="robotsSitemap" class="form-control" placeholder="e.g. https://multitoolshub.co.in/sitemap.xml" style="padding: 15px;">
+        <input type="url" id="robotsSitemap" class="form-control" placeholder="e.g. https://www.multitoolshub.co.in/sitemap.xml" style="padding: 15px;">
     </div>
     
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
@@ -2007,7 +2007,7 @@ INPUT_URL_SHORTENER = """
 <div class="input-group" style="display: grid; gap: 20px;">
     <div>
         <label for="toolInput">Input Long URL link to Shorten</label>
-        <input type="url" id="toolInput" class="form-control" placeholder="e.g. https://multitoolshub.co.in/tools/text/word-counter.html" style="padding: 15px;">
+        <input type="url" id="toolInput" class="form-control" placeholder="e.g. https://www.multitoolshub.co.in/tools/text/word-counter.html" style="padding: 15px;">
     </div>
 </div>
 """
@@ -2016,7 +2016,7 @@ INPUT_SITEMAP_GENERATOR = """
 <div class="input-group" style="display: grid; gap: 20px;">
     <div>
         <label for="toolInput" style="font-weight: 600;">Website URLs (One per line)</label>
-        <textarea id="toolInput" class="form-control" placeholder="https://multitoolshub.co.in/&#10;https://multitoolshub.co.in/tools/text/word-counter.html" style="height: 180px; font-family: monospace; font-size: 0.9rem; line-height: 1.5;"></textarea>
+        <textarea id="toolInput" class="form-control" placeholder="https://www.multitoolshub.co.in/&#10;https://www.multitoolshub.co.in/tools/text/word-counter.html" style="height: 180px; font-family: monospace; font-size: 0.9rem; line-height: 1.5;"></textarea>
     </div>
     
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex-wrap: wrap;">
@@ -2324,7 +2324,7 @@ INPUT_WEBSITE_STATUS = """
 <div class="input-group" style="display: grid; gap: 20px;">
     <div>
         <label for="toolInput">Input Domain or Web Link URL to Check</label>
-        <input type="url" id="toolInput" class="form-control" placeholder="e.g. https://multitoolshub.co.in" style="padding: 15px;">
+        <input type="url" id="toolInput" class="form-control" placeholder="e.g. https://www.multitoolshub.co.in" style="padding: 15px;">
     </div>
     
     <div id="websiteStatusReport" style="display: none; padding: 20px; border-radius: 12px; font-size: 0.95rem; line-height: 1.6; font-weight: 500;"></div>
@@ -2549,11 +2549,11 @@ INPUT_OG_GENERATOR = """
         </div>
         <div>
             <label for="ogUrl">OG URL (Canonical Page Link)</label>
-            <input type="url" id="ogUrl" class="form-control" placeholder="e.g. https://multitoolshub.co.in" style="padding: 15px;">
+            <input type="url" id="ogUrl" class="form-control" placeholder="e.g. https://www.multitoolshub.co.in" style="padding: 15px;">
         </div>
         <div>
             <label for="ogImage">OG Image URL (Social Image Thumbnail)</label>
-            <input type="url" id="ogImage" class="form-control" placeholder="e.g. https://multitoolshub.co.in/assets/img/og-thumbnail.jpg" style="padding: 15px;">
+            <input type="url" id="ogImage" class="form-control" placeholder="e.g. https://www.multitoolshub.co.in/assets/img/og-thumbnail.jpg" style="padding: 15px;">
         </div>
         <div>
             <label for="ogType">OG Content Type</label>

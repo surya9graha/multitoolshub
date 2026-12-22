@@ -227,17 +227,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Math Tools",
-            "item": "https://multitoolshub.co.in/tools/math/"
+            "item": "https://www.multitoolshub.co.in/tools/math/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Fraction Calculator",
-            "item": "https://multitoolshub.co.in/tools/math/fraction-calc.html"
+            "item": "https://www.multitoolshub.co.in/tools/math/fraction-calc.html"
           }]
         }
         </script>
@@ -247,7 +247,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Fraction Calculator",
-          "url": "https://multitoolshub.co.in/tools/math/fraction-calc.html",
+          "url": "https://www.multitoolshub.co.in/tools/math/fraction-calc.html",
           "applicationCategory": "MathApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -259,7 +259,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -336,17 +336,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Developer Tools",
-            "item": "https://multitoolshub.co.in/tools/dev/"
+            "item": "https://www.multitoolshub.co.in/tools/dev/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "JS Minifier",
-            "item": "https://multitoolshub.co.in/tools/dev/js-minifier.html"
+            "item": "https://www.multitoolshub.co.in/tools/dev/js-minifier.html"
           }]
         }
         </script>
@@ -356,7 +356,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "JS Minifier",
-          "url": "https://multitoolshub.co.in/tools/dev/js-minifier.html",
+          "url": "https://www.multitoolshub.co.in/tools/dev/js-minifier.html",
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -368,7 +368,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -447,17 +447,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "SEO Tools",
-            "item": "https://multitoolshub.co.in/tools/seo/"
+            "item": "https://www.multitoolshub.co.in/tools/seo/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Open Graph Generator",
-            "item": "https://multitoolshub.co.in/tools/seo/og-generator.html"
+            "item": "https://www.multitoolshub.co.in/tools/seo/og-generator.html"
           }]
         }
         </script>
@@ -467,7 +467,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Open Graph Generator",
-          "url": "https://multitoolshub.co.in/tools/seo/og-generator.html",
+          "url": "https://www.multitoolshub.co.in/tools/seo/og-generator.html",
           "applicationCategory": "SEOApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -479,7 +479,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -556,17 +556,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Developer Tools",
-            "item": "https://multitoolshub.co.in/tools/dev/"
+            "item": "https://www.multitoolshub.co.in/tools/dev/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "HTML to Text Converter",
-            "item": "https://multitoolshub.co.in/tools/dev/html-to-text.html"
+            "item": "https://www.multitoolshub.co.in/tools/dev/html-to-text.html"
           }]
         }
         </script>
@@ -576,7 +576,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "HTML to Text Converter",
-          "url": "https://multitoolshub.co.in/tools/dev/html-to-text.html",
+          "url": "https://www.multitoolshub.co.in/tools/dev/html-to-text.html",
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -588,7 +588,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -666,17 +666,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Text Tools",
-            "item": "https://multitoolshub.co.in/tools/text/"
+            "item": "https://www.multitoolshub.co.in/tools/text/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Title Case Converter",
-            "item": "https://multitoolshub.co.in/tools/text/title-case.html"
+            "item": "https://www.multitoolshub.co.in/tools/text/title-case.html"
           }]
         }
         </script>
@@ -686,7 +686,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Title Case Converter",
-          "url": "https://multitoolshub.co.in/tools/text/title-case.html",
+          "url": "https://www.multitoolshub.co.in/tools/text/title-case.html",
           "applicationCategory": "TextApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -698,7 +698,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -776,17 +776,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Time Tools",
-            "item": "https://multitoolshub.co.in/tools/time/"
+            "item": "https://www.multitoolshub.co.in/tools/time/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Stopwatch",
-            "item": "https://multitoolshub.co.in/tools/time/stopwatch.html"
+            "item": "https://www.multitoolshub.co.in/tools/time/stopwatch.html"
           }]
         }
         </script>
@@ -796,7 +796,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Online Stopwatch",
-          "url": "https://multitoolshub.co.in/tools/time/stopwatch.html",
+          "url": "https://www.multitoolshub.co.in/tools/time/stopwatch.html",
           "applicationCategory": "TimeApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -808,7 +808,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -884,17 +884,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Math Tools",
-            "item": "https://multitoolshub.co.in/tools/math/"
+            "item": "https://www.multitoolshub.co.in/tools/math/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Octal Converter",
-            "item": "https://multitoolshub.co.in/tools/math/octal-converter.html"
+            "item": "https://www.multitoolshub.co.in/tools/math/octal-converter.html"
           }]
         }
         </script>
@@ -904,7 +904,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Octal Converter",
-          "url": "https://multitoolshub.co.in/tools/math/octal-converter.html",
+          "url": "https://www.multitoolshub.co.in/tools/math/octal-converter.html",
           "applicationCategory": "MathApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -916,7 +916,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -994,17 +994,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Text Tools",
-            "item": "https://multitoolshub.co.in/tools/text/"
+            "item": "https://www.multitoolshub.co.in/tools/text/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Slug Generator",
-            "item": "https://multitoolshub.co.in/tools/text/slug-generator.html"
+            "item": "https://www.multitoolshub.co.in/tools/text/slug-generator.html"
           }]
         }
         </script>
@@ -1014,7 +1014,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Slug Generator",
-          "url": "https://multitoolshub.co.in/tools/text/slug-generator.html",
+          "url": "https://www.multitoolshub.co.in/tools/text/slug-generator.html",
           "applicationCategory": "TextApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -1026,7 +1026,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -1103,17 +1103,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Developer Tools",
-            "item": "https://multitoolshub.co.in/tools/dev/"
+            "item": "https://www.multitoolshub.co.in/tools/dev/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "CSS Minifier",
-            "item": "https://multitoolshub.co.in/tools/dev/css-minifier.html"
+            "item": "https://www.multitoolshub.co.in/tools/dev/css-minifier.html"
           }]
         }
         </script>
@@ -1123,7 +1123,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "CSS Minifier",
-          "url": "https://multitoolshub.co.in/tools/dev/css-minifier.html",
+          "url": "https://www.multitoolshub.co.in/tools/dev/css-minifier.html",
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -1135,7 +1135,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -1213,17 +1213,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "CSS Tools",
-            "item": "https://multitoolshub.co.in/tools/css/"
+            "item": "https://www.multitoolshub.co.in/tools/css/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "CSS Gradient",
-            "item": "https://multitoolshub.co.in/tools/css/css-gradient.html"
+            "item": "https://www.multitoolshub.co.in/tools/css/css-gradient.html"
           }]
         }
         </script>
@@ -1233,7 +1233,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "CSS Gradient Generator",
-          "url": "https://multitoolshub.co.in/tools/css/css-gradient.html",
+          "url": "https://www.multitoolshub.co.in/tools/css/css-gradient.html",
           "applicationCategory": "CSSApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -1245,7 +1245,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -1325,17 +1325,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Web Tools",
-            "item": "https://multitoolshub.co.in/tools/web/"
+            "item": "https://www.multitoolshub.co.in/tools/web/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Website Status",
-            "item": "https://multitoolshub.co.in/tools/web/website-status.html"
+            "item": "https://www.multitoolshub.co.in/tools/web/website-status.html"
           }]
         }
         </script>
@@ -1345,7 +1345,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Website Status Checker",
-          "url": "https://multitoolshub.co.in/tools/web/website-status.html",
+          "url": "https://www.multitoolshub.co.in/tools/web/website-status.html",
           "applicationCategory": "WebApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -1357,7 +1357,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -1438,17 +1438,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Time Tools",
-            "item": "https://multitoolshub.co.in/tools/time/"
+            "item": "https://www.multitoolshub.co.in/tools/time/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "World Clock",
-            "item": "https://multitoolshub.co.in/tools/time/world-clock.html"
+            "item": "https://www.multitoolshub.co.in/tools/time/world-clock.html"
           }]
         }
         </script>
@@ -1458,7 +1458,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "World Clock",
-          "url": "https://multitoolshub.co.in/tools/time/world-clock.html",
+          "url": "https://www.multitoolshub.co.in/tools/time/world-clock.html",
           "applicationCategory": "TimeApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -1470,7 +1470,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -1548,17 +1548,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Text Tools",
-            "item": "https://multitoolshub.co.in/tools/text/"
+            "item": "https://www.multitoolshub.co.in/tools/text/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Text Diff",
-            "item": "https://multitoolshub.co.in/tools/text/text-diff.html"
+            "item": "https://www.multitoolshub.co.in/tools/text/text-diff.html"
           }]
         }
         </script>
@@ -1568,7 +1568,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Text Diff",
-          "url": "https://multitoolshub.co.in/tools/text/text-diff.html",
+          "url": "https://www.multitoolshub.co.in/tools/text/text-diff.html",
           "applicationCategory": "TextApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -1580,7 +1580,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -1660,17 +1660,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Developer Tools",
-            "item": "https://multitoolshub.co.in/tools/dev/"
+            "item": "https://www.multitoolshub.co.in/tools/dev/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Regex Tester",
-            "item": "https://multitoolshub.co.in/tools/dev/regex-tester.html"
+            "item": "https://www.multitoolshub.co.in/tools/dev/regex-tester.html"
           }]
         }
         </script>
@@ -1680,7 +1680,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Regex Tester",
-          "url": "https://multitoolshub.co.in/tools/dev/regex-tester.html",
+          "url": "https://www.multitoolshub.co.in/tools/dev/regex-tester.html",
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -1692,7 +1692,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -1770,17 +1770,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Time Tools",
-            "item": "https://multitoolshub.co.in/tools/time/"
+            "item": "https://www.multitoolshub.co.in/tools/time/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Countdown Timer",
-            "item": "https://multitoolshub.co.in/tools/time/countdown-timer.html"
+            "item": "https://www.multitoolshub.co.in/tools/time/countdown-timer.html"
           }]
         }
         </script>
@@ -1790,7 +1790,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Countdown Timer",
-          "url": "https://multitoolshub.co.in/tools/time/countdown-timer.html",
+          "url": "https://www.multitoolshub.co.in/tools/time/countdown-timer.html",
           "applicationCategory": "TimeApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -1802,7 +1802,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -1880,17 +1880,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Developer Tools",
-            "item": "https://multitoolshub.co.in/tools/dev/"
+            "item": "https://www.multitoolshub.co.in/tools/dev/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "HTML Minifier",
-            "item": "https://multitoolshub.co.in/tools/dev/html-minifier.html"
+            "item": "https://www.multitoolshub.co.in/tools/dev/html-minifier.html"
           }]
         }
         </script>
@@ -1900,7 +1900,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "HTML Minifier",
-          "url": "https://multitoolshub.co.in/tools/dev/html-minifier.html",
+          "url": "https://www.multitoolshub.co.in/tools/dev/html-minifier.html",
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -1912,7 +1912,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -1990,17 +1990,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Math Tools",
-            "item": "https://multitoolshub.co.in/tools/math/"
+            "item": "https://www.multitoolshub.co.in/tools/math/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Hex Converter",
-            "item": "https://multitoolshub.co.in/tools/math/hex-converter.html"
+            "item": "https://www.multitoolshub.co.in/tools/math/hex-converter.html"
           }]
         }
         </script>
@@ -2010,7 +2010,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Hex Converter",
-          "url": "https://multitoolshub.co.in/tools/math/hex-converter.html",
+          "url": "https://www.multitoolshub.co.in/tools/math/hex-converter.html",
           "applicationCategory": "MathApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -2022,7 +2022,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -2102,17 +2102,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "SEO Tools",
-            "item": "https://multitoolshub.co.in/tools/seo/"
+            "item": "https://www.multitoolshub.co.in/tools/seo/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Sitemap Generator",
-            "item": "https://multitoolshub.co.in/tools/seo/sitemap-generator.html"
+            "item": "https://www.multitoolshub.co.in/tools/seo/sitemap-generator.html"
           }]
         }
         </script>
@@ -2122,7 +2122,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Sitemap Generator",
-          "url": "https://multitoolshub.co.in/tools/seo/sitemap-generator.html",
+          "url": "https://www.multitoolshub.co.in/tools/seo/sitemap-generator.html",
           "applicationCategory": "SEOApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -2134,7 +2134,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -2211,17 +2211,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Web Tools",
-            "item": "https://multitoolshub.co.in/tools/web/"
+            "item": "https://www.multitoolshub.co.in/tools/web/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "URL Shortener",
-            "item": "https://multitoolshub.co.in/tools/web/url-shortener.html"
+            "item": "https://www.multitoolshub.co.in/tools/web/url-shortener.html"
           }]
         }
         </script>
@@ -2231,7 +2231,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "URL Shortener",
-          "url": "https://multitoolshub.co.in/tools/web/url-shortener.html",
+          "url": "https://www.multitoolshub.co.in/tools/web/url-shortener.html",
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -2243,7 +2243,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -2321,17 +2321,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Time Tools",
-            "item": "https://multitoolshub.co.in/tools/time/"
+            "item": "https://www.multitoolshub.co.in/tools/time/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Timezone Converter",
-            "item": "https://multitoolshub.co.in/tools/time/timezone-converter.html"
+            "item": "https://www.multitoolshub.co.in/tools/time/timezone-converter.html"
           }]
         }
         </script>
@@ -2341,7 +2341,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Timezone Converter",
-          "url": "https://multitoolshub.co.in/tools/time/timezone-converter.html",
+          "url": "https://www.multitoolshub.co.in/tools/time/timezone-converter.html",
           "applicationCategory": "TimeApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -2353,7 +2353,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -2431,17 +2431,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Math Tools",
-            "item": "https://multitoolshub.co.in/tools/math/"
+            "item": "https://www.multitoolshub.co.in/tools/math/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Roman Numeral Converter",
-            "item": "https://multitoolshub.co.in/tools/math/roman-numeral.html"
+            "item": "https://www.multitoolshub.co.in/tools/math/roman-numeral.html"
           }]
         }
         </script>
@@ -2451,7 +2451,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Roman Numeral Converter",
-          "url": "https://multitoolshub.co.in/tools/math/roman-numeral.html",
+          "url": "https://www.multitoolshub.co.in/tools/math/roman-numeral.html",
           "applicationCategory": "MathApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -2463,7 +2463,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -2544,17 +2544,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "SEO Tools",
-            "item": "https://multitoolshub.co.in/tools/seo/"
+            "item": "https://www.multitoolshub.co.in/tools/seo/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Robots.txt Generator",
-            "item": "https://multitoolshub.co.in/tools/seo/robots-generator.html"
+            "item": "https://www.multitoolshub.co.in/tools/seo/robots-generator.html"
           }]
         }
         </script>
@@ -2564,7 +2564,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Robots.txt Generator",
-          "url": "https://multitoolshub.co.in/tools/seo/robots-generator.html",
+          "url": "https://www.multitoolshub.co.in/tools/seo/robots-generator.html",
           "applicationCategory": "SEOApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -2576,7 +2576,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -2655,17 +2655,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Developer Tools",
-            "item": "https://multitoolshub.co.in/tools/dev/"
+            "item": "https://www.multitoolshub.co.in/tools/dev/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "JSON Validator",
-            "item": "https://multitoolshub.co.in/tools/dev/json-validator.html"
+            "item": "https://www.multitoolshub.co.in/tools/dev/json-validator.html"
           }]
         }
         </script>
@@ -2675,7 +2675,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "JSON Validator",
-          "url": "https://multitoolshub.co.in/tools/dev/json-validator.html",
+          "url": "https://www.multitoolshub.co.in/tools/dev/json-validator.html",
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -2687,7 +2687,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -2766,17 +2766,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Time",
-            "item": "https://multitoolshub.co.in/tools/time/"
+            "item": "https://www.multitoolshub.co.in/tools/time/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Leap Year Checker",
-            "item": "https://multitoolshub.co.in/tools/time/leap-year.html"
+            "item": "https://www.multitoolshub.co.in/tools/time/leap-year.html"
           }]
         }
         </script>
@@ -2786,7 +2786,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Leap Year Checker",
-          "url": "https://multitoolshub.co.in/tools/time/leap-year.html",
+          "url": "https://www.multitoolshub.co.in/tools/time/leap-year.html",
           "applicationCategory": "TimeApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -2798,7 +2798,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -2875,17 +2875,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Time",
-            "item": "https://multitoolshub.co.in/tools/time/"
+            "item": "https://www.multitoolshub.co.in/tools/time/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Days Between Dates",
-            "item": "https://multitoolshub.co.in/tools/time/days-between.html"
+            "item": "https://www.multitoolshub.co.in/tools/time/days-between.html"
           }]
         }
         </script>
@@ -2895,7 +2895,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Days Between Dates",
-          "url": "https://multitoolshub.co.in/tools/time/days-between.html",
+          "url": "https://www.multitoolshub.co.in/tools/time/days-between.html",
           "applicationCategory": "TimeApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -2907,7 +2907,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -2987,17 +2987,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Web",
-            "item": "https://multitoolshub.co.in/tools/web/"
+            "item": "https://www.multitoolshub.co.in/tools/web/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Markdown Converter",
-            "item": "https://multitoolshub.co.in/tools/web/markdown-converter.html"
+            "item": "https://www.multitoolshub.co.in/tools/web/markdown-converter.html"
           }]
         }
         </script>
@@ -3007,7 +3007,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Markdown Converter",
-          "url": "https://multitoolshub.co.in/tools/web/markdown-converter.html",
+          "url": "https://www.multitoolshub.co.in/tools/web/markdown-converter.html",
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -3019,7 +3019,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -3092,17 +3092,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Web",
-            "item": "https://multitoolshub.co.in/tools/web/"
+            "item": "https://www.multitoolshub.co.in/tools/web/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "HTML Previewer",
-            "item": "https://multitoolshub.co.in/tools/web/html-preview.html"
+            "item": "https://www.multitoolshub.co.in/tools/web/html-preview.html"
           }]
         }
         </script>
@@ -3112,7 +3112,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "HTML Previewer",
-          "url": "https://multitoolshub.co.in/tools/web/html-preview.html",
+          "url": "https://www.multitoolshub.co.in/tools/web/html-preview.html",
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -3124,7 +3124,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -3201,17 +3201,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Security",
-            "item": "https://multitoolshub.co.in/tools/security/"
+            "item": "https://www.multitoolshub.co.in/tools/security/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "SHA256 Hash Generator",
-            "item": "https://multitoolshub.co.in/tools/security/sha256-generator.html"
+            "item": "https://www.multitoolshub.co.in/tools/security/sha256-generator.html"
           }]
         }
         </script>
@@ -3221,7 +3221,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "SHA256 Hash Generator",
-          "url": "https://multitoolshub.co.in/tools/security/sha256-generator.html",
+          "url": "https://www.multitoolshub.co.in/tools/security/sha256-generator.html",
           "applicationCategory": "SecurityApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -3233,7 +3233,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -3309,17 +3309,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Security",
-            "item": "https://multitoolshub.co.in/tools/security/"
+            "item": "https://www.multitoolshub.co.in/tools/security/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "MD5 Hash Generator",
-            "item": "https://multitoolshub.co.in/tools/security/md5-generator.html"
+            "item": "https://www.multitoolshub.co.in/tools/security/md5-generator.html"
           }]
         }
         </script>
@@ -3329,7 +3329,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "MD5 Hash Generator",
-          "url": "https://multitoolshub.co.in/tools/security/md5-generator.html",
+          "url": "https://www.multitoolshub.co.in/tools/security/md5-generator.html",
           "applicationCategory": "SecurityApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -3341,7 +3341,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -3418,17 +3418,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Time",
-            "item": "https://multitoolshub.co.in/tools/time/"
+            "item": "https://www.multitoolshub.co.in/tools/time/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Timestamp Converter",
-            "item": "https://multitoolshub.co.in/tools/time/timestamp-converter.html"
+            "item": "https://www.multitoolshub.co.in/tools/time/timestamp-converter.html"
           }]
         }
         </script>
@@ -3438,7 +3438,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Timestamp Converter",
-          "url": "https://multitoolshub.co.in/tools/time/timestamp-converter.html",
+          "url": "https://www.multitoolshub.co.in/tools/time/timestamp-converter.html",
           "applicationCategory": "TimeApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -3450,7 +3450,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -3526,17 +3526,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Text",
-            "item": "https://multitoolshub.co.in/tools/text/"
+            "item": "https://www.multitoolshub.co.in/tools/text/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Lorem Ipsum Generator",
-            "item": "https://multitoolshub.co.in/tools/text/lorem-ipsum.html"
+            "item": "https://www.multitoolshub.co.in/tools/text/lorem-ipsum.html"
           }]
         }
         </script>
@@ -3546,7 +3546,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Lorem Ipsum Generator",
-          "url": "https://multitoolshub.co.in/tools/text/lorem-ipsum.html",
+          "url": "https://www.multitoolshub.co.in/tools/text/lorem-ipsum.html",
           "applicationCategory": "TextApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -3558,7 +3558,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -3634,17 +3634,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Text",
-            "item": "https://multitoolshub.co.in/tools/text/"
+            "item": "https://www.multitoolshub.co.in/tools/text/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Case Converter",
-            "item": "https://multitoolshub.co.in/tools/text/case-converter.html"
+            "item": "https://www.multitoolshub.co.in/tools/text/case-converter.html"
           }]
         }
         </script>
@@ -3654,7 +3654,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Case Converter",
-          "url": "https://multitoolshub.co.in/tools/text/case-converter.html",
+          "url": "https://www.multitoolshub.co.in/tools/text/case-converter.html",
           "applicationCategory": "TextApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -3666,7 +3666,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -3743,17 +3743,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Web",
-            "item": "https://multitoolshub.co.in/tools/web/"
+            "item": "https://www.multitoolshub.co.in/tools/web/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Favicon Generator",
-            "item": "https://multitoolshub.co.in/tools/web/favicon-generator.html"
+            "item": "https://www.multitoolshub.co.in/tools/web/favicon-generator.html"
           }]
         }
         </script>
@@ -3763,7 +3763,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Favicon Generator",
-          "url": "https://multitoolshub.co.in/tools/web/favicon-generator.html",
+          "url": "https://www.multitoolshub.co.in/tools/web/favicon-generator.html",
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -3775,7 +3775,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -3855,17 +3855,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Math",
-            "item": "https://multitoolshub.co.in/tools/math/"
+            "item": "https://www.multitoolshub.co.in/tools/math/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Binary Converter",
-            "item": "https://multitoolshub.co.in/tools/math/binary-converter.html"
+            "item": "https://www.multitoolshub.co.in/tools/math/binary-converter.html"
           }]
         }
         </script>
@@ -3875,7 +3875,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Binary Converter",
-          "url": "https://multitoolshub.co.in/tools/math/binary-converter.html",
+          "url": "https://www.multitoolshub.co.in/tools/math/binary-converter.html",
           "applicationCategory": "MathApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -3887,7 +3887,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -3966,17 +3966,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Math",
-            "item": "https://multitoolshub.co.in/tools/math/"
+            "item": "https://www.multitoolshub.co.in/tools/math/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Temperature Converter",
-            "item": "https://multitoolshub.co.in/tools/math/temp-converter.html"
+            "item": "https://www.multitoolshub.co.in/tools/math/temp-converter.html"
           }]
         }
         </script>
@@ -3986,7 +3986,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Temperature Converter",
-          "url": "https://multitoolshub.co.in/tools/math/temp-converter.html",
+          "url": "https://www.multitoolshub.co.in/tools/math/temp-converter.html",
           "applicationCategory": "MathApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -3998,7 +3998,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -4079,17 +4079,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Math",
-            "item": "https://multitoolshub.co.in/tools/math/"
+            "item": "https://www.multitoolshub.co.in/tools/math/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Weight Converter",
-            "item": "https://multitoolshub.co.in/tools/math/weight-converter.html"
+            "item": "https://www.multitoolshub.co.in/tools/math/weight-converter.html"
           }]
         }
         </script>
@@ -4099,7 +4099,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Weight Converter",
-          "url": "https://multitoolshub.co.in/tools/math/weight-converter.html",
+          "url": "https://www.multitoolshub.co.in/tools/math/weight-converter.html",
           "applicationCategory": "MathApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -4111,7 +4111,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -4193,17 +4193,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Math",
-            "item": "https://multitoolshub.co.in/tools/math/"
+            "item": "https://www.multitoolshub.co.in/tools/math/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Length Converter",
-            "item": "https://multitoolshub.co.in/tools/math/length-converter.html"
+            "item": "https://www.multitoolshub.co.in/tools/math/length-converter.html"
           }]
         }
         </script>
@@ -4213,7 +4213,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Length Converter",
-          "url": "https://multitoolshub.co.in/tools/math/length-converter.html",
+          "url": "https://www.multitoolshub.co.in/tools/math/length-converter.html",
           "applicationCategory": "MathApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -4225,7 +4225,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -4304,17 +4304,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Dev",
-            "item": "https://multitoolshub.co.in/tools/dev/"
+            "item": "https://www.multitoolshub.co.in/tools/dev/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "URL Decoder",
-            "item": "https://multitoolshub.co.in/tools/dev/url-decoder.html"
+            "item": "https://www.multitoolshub.co.in/tools/dev/url-decoder.html"
           }]
         }
         </script>
@@ -4324,7 +4324,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "URL Decoder",
-          "url": "https://multitoolshub.co.in/tools/dev/url-decoder.html",
+          "url": "https://www.multitoolshub.co.in/tools/dev/url-decoder.html",
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -4336,7 +4336,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -4346,8 +4346,8 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "Organization",
           "name": "MultiTools Hub",
-          "url": "https://multitoolshub.co.in",
-          "logo": "https://multitoolshub.co.in/icon.png",
+          "url": "https://www.multitoolshub.co.in",
+          "logo": "https://www.multitoolshub.co.in/icon.png",
           "sameAs": []
         }
         </script>
@@ -4471,17 +4471,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Dev",
-            "item": "https://multitoolshub.co.in/tools/dev/"
+            "item": "https://www.multitoolshub.co.in/tools/dev/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "URL Encoder",
-            "item": "https://multitoolshub.co.in/tools/dev/url-encoder.html"
+            "item": "https://www.multitoolshub.co.in/tools/dev/url-encoder.html"
           }]
         }
         </script>
@@ -4491,7 +4491,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "URL Encoder",
-          "url": "https://multitoolshub.co.in/tools/dev/url-encoder.html",
+          "url": "https://www.multitoolshub.co.in/tools/dev/url-encoder.html",
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -4503,7 +4503,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -4513,8 +4513,8 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "Organization",
           "name": "MultiTools Hub",
-          "url": "https://multitoolshub.co.in",
-          "logo": "https://multitoolshub.co.in/icon.png",
+          "url": "https://www.multitoolshub.co.in",
+          "logo": "https://www.multitoolshub.co.in/icon.png",
           "sameAs": []
         }
         </script>
@@ -4646,17 +4646,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Dev",
-            "item": "https://multitoolshub.co.in/tools/dev/"
+            "item": "https://www.multitoolshub.co.in/tools/dev/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Base64 Decoder",
-            "item": "https://multitoolshub.co.in/tools/dev/base64-decoder.html"
+            "item": "https://www.multitoolshub.co.in/tools/dev/base64-decoder.html"
           }]
         }
         </script>
@@ -4666,7 +4666,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Base64 Decoder",
-          "url": "https://multitoolshub.co.in/tools/dev/base64-decoder.html",
+          "url": "https://www.multitoolshub.co.in/tools/dev/base64-decoder.html",
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -4678,7 +4678,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -4688,8 +4688,8 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "Organization",
           "name": "MultiTools Hub",
-          "url": "https://multitoolshub.co.in",
-          "logo": "https://multitoolshub.co.in/icon.png",
+          "url": "https://www.multitoolshub.co.in",
+          "logo": "https://www.multitoolshub.co.in/icon.png",
           "sameAs": []
         }
         </script>
@@ -4826,17 +4826,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Dev",
-            "item": "https://multitoolshub.co.in/tools/dev/"
+            "item": "https://www.multitoolshub.co.in/tools/dev/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Base64 Encoder",
-            "item": "https://multitoolshub.co.in/tools/dev/base64-encoder.html"
+            "item": "https://www.multitoolshub.co.in/tools/dev/base64-encoder.html"
           }]
         }
         </script>
@@ -4846,7 +4846,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Base64 Encoder",
-          "url": "https://multitoolshub.co.in/tools/dev/base64-encoder.html",
+          "url": "https://www.multitoolshub.co.in/tools/dev/base64-encoder.html",
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -4858,7 +4858,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -4868,8 +4868,8 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "Organization",
           "name": "MultiTools Hub",
-          "url": "https://multitoolshub.co.in",
-          "logo": "https://multitoolshub.co.in/icon.png",
+          "url": "https://www.multitoolshub.co.in",
+          "logo": "https://www.multitoolshub.co.in/icon.png",
           "sameAs": []
         }
         </script>
@@ -5021,17 +5021,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Security",
-            "item": "https://multitoolshub.co.in/tools/security/"
+            "item": "https://www.multitoolshub.co.in/tools/security/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Password Strength Analyzer",
-            "item": "https://multitoolshub.co.in/tools/security/password-strength.html"
+            "item": "https://www.multitoolshub.co.in/tools/security/password-strength.html"
           }]
         }
         </script>
@@ -5041,7 +5041,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Password Strength Analyzer",
-          "url": "https://multitoolshub.co.in/tools/security/password-strength.html",
+          "url": "https://www.multitoolshub.co.in/tools/security/password-strength.html",
           "applicationCategory": "SecurityApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -5053,7 +5053,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -5063,8 +5063,8 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "Organization",
           "name": "MultiTools Hub",
-          "url": "https://multitoolshub.co.in",
-          "logo": "https://multitoolshub.co.in/icon.png",
+          "url": "https://www.multitoolshub.co.in",
+          "logo": "https://www.multitoolshub.co.in/icon.png",
           "sameAs": []
         }
         </script>
@@ -5231,17 +5231,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Security",
-            "item": "https://multitoolshub.co.in/tools/security/"
+            "item": "https://www.multitoolshub.co.in/tools/security/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Credit Card Validator",
-            "item": "https://multitoolshub.co.in/tools/security/credit-card-validator.html"
+            "item": "https://www.multitoolshub.co.in/tools/security/credit-card-validator.html"
           }]
         }
         </script>
@@ -5251,7 +5251,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Credit Card Validator",
-          "url": "https://multitoolshub.co.in/tools/security/credit-card-validator.html",
+          "url": "https://www.multitoolshub.co.in/tools/security/credit-card-validator.html",
           "applicationCategory": "UtilitiesApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -5263,7 +5263,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -5273,8 +5273,8 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "Organization",
           "name": "MultiTools Hub",
-          "url": "https://multitoolshub.co.in",
-          "logo": "https://multitoolshub.co.in/icon.png",
+          "url": "https://www.multitoolshub.co.in",
+          "logo": "https://www.multitoolshub.co.in/icon.png",
           "sameAs": []
         }
         </script>
@@ -5453,17 +5453,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Security",
-            "item": "https://multitoolshub.co.in/tools/security/"
+            "item": "https://www.multitoolshub.co.in/tools/security/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "QR Code Generator",
-            "item": "https://multitoolshub.co.in/tools/security/qr-generator.html"
+            "item": "https://www.multitoolshub.co.in/tools/security/qr-generator.html"
           }]
         }
         </script>
@@ -5473,7 +5473,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "QR Code Generator",
-          "url": "https://multitoolshub.co.in/tools/security/qr-generator.html",
+          "url": "https://www.multitoolshub.co.in/tools/security/qr-generator.html",
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -5485,7 +5485,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -5495,8 +5495,8 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "Organization",
           "name": "MultiTools Hub",
-          "url": "https://multitoolshub.co.in",
-          "logo": "https://multitoolshub.co.in/icon.png",
+          "url": "https://www.multitoolshub.co.in",
+          "logo": "https://www.multitoolshub.co.in/icon.png",
           "sameAs": []
         }
         </script>
@@ -5672,17 +5672,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Security",
-            "item": "https://multitoolshub.co.in/tools/security/"
+            "item": "https://www.multitoolshub.co.in/tools/security/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "UUID Generator",
-            "item": "https://multitoolshub.co.in/tools/security/uuid-generator.html"
+            "item": "https://www.multitoolshub.co.in/tools/security/uuid-generator.html"
           }]
         }
         </script>
@@ -5692,7 +5692,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "UUID Generator",
-          "url": "https://multitoolshub.co.in/tools/security/uuid-generator.html",
+          "url": "https://www.multitoolshub.co.in/tools/security/uuid-generator.html",
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -5704,7 +5704,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -5714,8 +5714,8 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "Organization",
           "name": "MultiTools Hub",
-          "url": "https://multitoolshub.co.in",
-          "logo": "https://multitoolshub.co.in/icon.png",
+          "url": "https://www.multitoolshub.co.in",
+          "logo": "https://www.multitoolshub.co.in/icon.png",
           "sameAs": []
         }
         </script>
@@ -5907,17 +5907,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Math",
-            "item": "https://multitoolshub.co.in/tools/math/"
+            "item": "https://www.multitoolshub.co.in/tools/math/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Discount Calculator",
-            "item": "https://multitoolshub.co.in/tools/math/discount-calc.html"
+            "item": "https://www.multitoolshub.co.in/tools/math/discount-calc.html"
           }]
         }
         </script>
@@ -5927,7 +5927,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Discount Calculator",
-          "url": "https://multitoolshub.co.in/tools/math/discount-calc.html",
+          "url": "https://www.multitoolshub.co.in/tools/math/discount-calc.html",
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -5939,7 +5939,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -5949,8 +5949,8 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "Organization",
           "name": "MultiTools Hub",
-          "url": "https://multitoolshub.co.in",
-          "logo": "https://multitoolshub.co.in/icon.png",
+          "url": "https://www.multitoolshub.co.in",
+          "logo": "https://www.multitoolshub.co.in/icon.png",
           "sameAs": []
         }
         </script>
@@ -6137,17 +6137,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Math",
-            "item": "https://multitoolshub.co.in/tools/math/"
+            "item": "https://www.multitoolshub.co.in/tools/math/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "GST Calculator",
-            "item": "https://multitoolshub.co.in/tools/math/gst-calc.html"
+            "item": "https://www.multitoolshub.co.in/tools/math/gst-calc.html"
           }]
         }
         </script>
@@ -6157,7 +6157,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "GST Calculator",
-          "url": "https://multitoolshub.co.in/tools/math/gst-calc.html",
+          "url": "https://www.multitoolshub.co.in/tools/math/gst-calc.html",
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -6169,7 +6169,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -6179,8 +6179,8 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "Organization",
           "name": "MultiTools Hub",
-          "url": "https://multitoolshub.co.in",
-          "logo": "https://multitoolshub.co.in/icon.png",
+          "url": "https://www.multitoolshub.co.in",
+          "logo": "https://www.multitoolshub.co.in/icon.png",
           "sameAs": []
         }
         </script>
@@ -6389,17 +6389,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Math",
-            "item": "https://multitoolshub.co.in/tools/math/"
+            "item": "https://www.multitoolshub.co.in/tools/math/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "BMI Calculator",
-            "item": "https://multitoolshub.co.in/tools/math/bmi-calc.html"
+            "item": "https://www.multitoolshub.co.in/tools/math/bmi-calc.html"
           }]
         }
         </script>
@@ -6409,7 +6409,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "BMI Calculator",
-          "url": "https://multitoolshub.co.in/tools/math/bmi-calc.html",
+          "url": "https://www.multitoolshub.co.in/tools/math/bmi-calc.html",
           "applicationCategory": "HealthApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -6421,7 +6421,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -6431,8 +6431,8 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "Organization",
           "name": "MultiTools Hub",
-          "url": "https://multitoolshub.co.in",
-          "logo": "https://multitoolshub.co.in/icon.png",
+          "url": "https://www.multitoolshub.co.in",
+          "logo": "https://www.multitoolshub.co.in/icon.png",
           "sameAs": []
         }
         </script>
@@ -6612,17 +6612,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Math",
-            "item": "https://multitoolshub.co.in/tools/math/"
+            "item": "https://www.multitoolshub.co.in/tools/math/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Age Calculator",
-            "item": "https://multitoolshub.co.in/tools/math/age-calc.html"
+            "item": "https://www.multitoolshub.co.in/tools/math/age-calc.html"
           }]
         }
         </script>
@@ -6632,7 +6632,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Age Calculator",
-          "url": "https://multitoolshub.co.in/tools/math/age-calc.html",
+          "url": "https://www.multitoolshub.co.in/tools/math/age-calc.html",
           "applicationCategory": "UtilitiesApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -6644,7 +6644,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -6654,8 +6654,8 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "Organization",
           "name": "MultiTools Hub",
-          "url": "https://multitoolshub.co.in",
-          "logo": "https://multitoolshub.co.in/icon.png",
+          "url": "https://www.multitoolshub.co.in",
+          "logo": "https://www.multitoolshub.co.in/icon.png",
           "sameAs": []
         }
         </script>
@@ -6858,17 +6858,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Math",
-            "item": "https://multitoolshub.co.in/tools/math/"
+            "item": "https://www.multitoolshub.co.in/tools/math/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Percentage Calculator",
-            "item": "https://multitoolshub.co.in/tools/math/percentage-calc.html"
+            "item": "https://www.multitoolshub.co.in/tools/math/percentage-calc.html"
           }]
         }
         </script>
@@ -6878,7 +6878,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Percentage Calculator",
-          "url": "https://multitoolshub.co.in/tools/math/percentage-calc.html",
+          "url": "https://www.multitoolshub.co.in/tools/math/percentage-calc.html",
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -6890,7 +6890,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -6900,8 +6900,8 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "Organization",
           "name": "MultiTools Hub",
-          "url": "https://multitoolshub.co.in",
-          "logo": "https://multitoolshub.co.in/icon.png",
+          "url": "https://www.multitoolshub.co.in",
+          "logo": "https://www.multitoolshub.co.in/icon.png",
           "sameAs": []
         }
         </script>
@@ -7081,17 +7081,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Dev",
-            "item": "https://multitoolshub.co.in/tools/dev/"
+            "item": "https://www.multitoolshub.co.in/tools/dev/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "JSON Formatter",
-            "item": "https://multitoolshub.co.in/tools/dev/json-formatter.html"
+            "item": "https://www.multitoolshub.co.in/tools/dev/json-formatter.html"
           }]
         }
         </script>
@@ -7101,7 +7101,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "JSON Formatter",
-          "url": "https://multitoolshub.co.in/tools/dev/json-formatter.html",
+          "url": "https://www.multitoolshub.co.in/tools/dev/json-formatter.html",
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -7113,7 +7113,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -7123,8 +7123,8 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "Organization",
           "name": "MultiTools Hub",
-          "url": "https://multitoolshub.co.in",
-          "logo": "https://multitoolshub.co.in/icon.png",
+          "url": "https://www.multitoolshub.co.in",
+          "logo": "https://www.multitoolshub.co.in/icon.png",
           "sameAs": []
         }
         </script>
@@ -7276,17 +7276,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Text",
-            "item": "https://multitoolshub.co.in/tools/text/"
+            "item": "https://www.multitoolshub.co.in/tools/text/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Word Counter",
-            "item": "https://multitoolshub.co.in/tools/text/word-counter.html"
+            "item": "https://www.multitoolshub.co.in/tools/text/word-counter.html"
           }]
         }
         </script>
@@ -7296,7 +7296,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Word Counter",
-          "url": "https://multitoolshub.co.in/tools/text/word-counter.html",
+          "url": "https://www.multitoolshub.co.in/tools/text/word-counter.html",
           "applicationCategory": "TextApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -7308,7 +7308,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -7411,17 +7411,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "Security",
-            "item": "https://multitoolshub.co.in/tools/security/"
+            "item": "https://www.multitoolshub.co.in/tools/security/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Password Generator",
-            "item": "https://multitoolshub.co.in/tools/security/password-generator.html"
+            "item": "https://www.multitoolshub.co.in/tools/security/password-generator.html"
           }]
         }
         </script>
@@ -7431,7 +7431,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Password Generator",
-          "url": "https://multitoolshub.co.in/tools/security/password-generator.html",
+          "url": "https://www.multitoolshub.co.in/tools/security/password-generator.html",
           "applicationCategory": "SecurityApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -7443,7 +7443,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -7453,8 +7453,8 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "Organization",
           "name": "MultiTools Hub",
-          "url": "https://multitoolshub.co.in",
-          "logo": "https://multitoolshub.co.in/icon.png",
+          "url": "https://www.multitoolshub.co.in",
+          "logo": "https://www.multitoolshub.co.in/icon.png",
           "sameAs": []
         }
         </script>
@@ -7600,17 +7600,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "SEO Tools",
-            "item": "https://multitoolshub.co.in/tools/seo/"
+            "item": "https://www.multitoolshub.co.in/tools/seo/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Keyword Density",
-            "item": "https://multitoolshub.co.in/tools/seo/keyword-density.html"
+            "item": "https://www.multitoolshub.co.in/tools/seo/keyword-density.html"
           }]
         }
         </script>
@@ -7620,7 +7620,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Keyword Density Checker",
-          "url": "https://multitoolshub.co.in/tools/seo/keyword-density.html",
+          "url": "https://www.multitoolshub.co.in/tools/seo/keyword-density.html",
           "applicationCategory": "SEOApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -7632,7 +7632,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
@@ -7713,17 +7713,17 @@ TOOL_SPECIFIC_SEO = {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://multitoolshub.co.in/"
+            "item": "https://www.multitoolshub.co.in/"
           },{
             "@type": "ListItem",
             "position": 2,
             "name": "SEO Tools",
-            "item": "https://multitoolshub.co.in/tools/seo/"
+            "item": "https://www.multitoolshub.co.in/tools/seo/"
           },{
             "@type": "ListItem",
             "position": 3,
             "name": "Meta Tag Generator",
-            "item": "https://multitoolshub.co.in/tools/seo/meta-tag-generator.html"
+            "item": "https://www.multitoolshub.co.in/tools/seo/meta-tag-generator.html"
           }]
         }
         </script>
@@ -7733,7 +7733,7 @@ TOOL_SPECIFIC_SEO = {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Meta Tag Generator",
-          "url": "https://multitoolshub.co.in/tools/seo/meta-tag-generator.html",
+          "url": "https://www.multitoolshub.co.in/tools/seo/meta-tag-generator.html",
           "applicationCategory": "SEOApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5, CSS3, and JavaScript",
@@ -7745,7 +7745,7 @@ TOOL_SPECIFIC_SEO = {
           "creator": {
             "@type": "Organization",
             "name": "MultiTools Hub",
-            "url": "https://multitoolshub.co.in"
+            "url": "https://www.multitoolshub.co.in"
           }
         }
         </script>
