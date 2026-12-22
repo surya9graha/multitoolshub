@@ -6121,7 +6121,7 @@ function initSampleInputButtons(h1, pBtn) {
     sampleBtn.type = 'button';
     sampleBtn.id = 'sampleBtn';
     sampleBtn.className = 'category-label';
-    sampleBtn.style.cssText = 'border: 1px solid rgba(99, 102, 241, 0.35); padding: 16px 28px; background: rgba(99, 102, 241, 0.12); color: var(--primary); font-weight: 700; cursor: pointer;';
+    sampleBtn.style.cssText = 'padding: 16px 28px; font-weight: 700;';
     sampleBtn.innerHTML = '<i class="fas fa-flask" style="margin-right: 6px;"></i> Load Sample';
     sampleBtn.addEventListener('click', () => {
         validTargets.forEach(id => {
