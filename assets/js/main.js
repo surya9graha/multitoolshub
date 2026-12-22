@@ -56,6 +56,7 @@ const TOOLS_DATA = {
         ["word-counter", "Word Counter", "Count words, characters, and sentences instantly."],
         ["char-counter", "Character Counter", "Specialized tool to count characters with/without spaces."],
         ["sentence-counter", "Sentence Counter", "Analyze the number of sentences in your text."],
+        ["paragraph-counter", "Paragraph Counter", "Count paragraphs, words, sentences, and characters instantly."],
         ["case-converter", "Case Converter", "Convert text between UPPERCASE, lowercase, and Title Case."],
         ["title-case", "Title Case", "Convert text to standard Title Case format."],
         ["slug-generator", "Slug Generator", "Convert titles into SEO-friendly URL slugs."],
@@ -274,6 +275,7 @@ function initToolGrid() {
         "robots-generator": "fas fa-robot", "keyword-density": "fas fa-search-dollar",
         // Text
         "word-counter": "fas fa-file-alt",
+        "paragraph-counter": "fas fa-paragraph",
         // Time
         "timestamp-converter": "fas fa-history", "countdown-timer": "fas fa-hourglass-half",
         "stopwatch": "fas fa-stopwatch", "world-clock": "fas fa-clock",
@@ -1145,7 +1147,7 @@ function initToolEngine() {
         
         // Dedicated Tool Routing (handled by dedicated scripts)
         if (h1.includes('pdf') || h1.includes('word to') || h1.includes('to word') || h1.includes('to excel') ||
-            h1.includes('background remover') || h1.includes('ai content writer') || h1.includes('qr generator') || h1.includes('qr code generator')) {
+            h1.includes('background remover') || h1.includes('ai content writer') || h1.includes('qr generator') || h1.includes('qr code generator') || h1.includes('paragraph counter')) {
             return;
         }
 
@@ -5786,35 +5788,6 @@ MM/DD/YYYY:         ${(d.getMonth()+1).toString().padStart(2, '0')}/${d.getDate(
             } catch (err) {
                 toggleLoader(false);
                 result = "Error fetching DNS records. Please check your domain name or internet connection.";
-            }
-        }
-    } else if (tool.includes('whois')) {
-        const domain = input.trim().replace(/^https?:\/\//i, '').split('/')[0];
-        if (!domain) {
-            result = "Please enter a valid domain name.";
-        } else {
-            toggleLoader(true, "Fetching WHOIS (RDAP) Information...");
-            try {
-                const response = await fetch(`https://rdap.org/domain/${domain}`);
-                toggleLoader(false);
-                if (response.ok) {
-                    const data = await response.json();
-                    const registrar = data.port43 || (data.entities && data.entities[0] ? data.entities[0].handle : "Unknown");
-                    const events = data.events || [];
-                    let dates = "";
-                    events.forEach(e => {
-                        dates += `${e.eventAction.toUpperCase()}: ${new Date(e.eventActor ? e.eventActor : e.eventDate).toLocaleDateString()}\n`;
-                    });
-                    result = `WHOIS (RDAP) Result for ${domain}:\n\n` +
-                             `Registrar Entity: ${registrar}\n` +
-                             `Domain RDAP Status: ${data.status ? data.status.join(', ') : 'Unknown'}\n\n` +
-                             `Registration Events:\n${dates || 'No dates returned by registry.'}`;
-                } else {
-                    result = `Could not fetch WHOIS data for ${domain}. The domain might be unregistered or registry API returned an error.`;
-                }
-            } catch (err) {
-                toggleLoader(false);
-                result = `Error connecting to RDAP server: ${err.message}. Showing simulated data instead:\n\nSimulated WHOIS for ${domain}:\nRegistrar: GoDaddy.com, LLC\nCreated: 2012-05-15\nExpires: 2027-05-15\nStatus: clientTransferProhibited`;
             }
         }
     } else if (tool.includes('source viewer')) {
