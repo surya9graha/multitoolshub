@@ -1,5 +1,13 @@
 User-agent: *
 Allow: /
+Allow: /assets/css/
+Allow: /assets/js/
+Allow: /assets/img/
+Allow: /tools/
+Allow: /blog/
+Allow: /games/
 
-# Sitemap
+User-agent: Googlebot
+Allow: /
+
 Sitemap: https://www.multitoolshub.co.in/sitemap.xml

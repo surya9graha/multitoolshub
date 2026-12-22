@@ -5524,7 +5524,7 @@ MM/DD/YYYY:         ${(d.getMonth()+1).toString().padStart(2, '0')}/${d.getDate(
         const urlPattern = /^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$/i;
         
         if (!url || !url.startsWith('http') || !urlPattern.test(url)) {
-            result = "Validation Error: Please enter a valid destination URL starting with http:// or https://\nExample: https://multitoolshub.co.in";
+            result = "Validation Error: Please enter a valid destination URL starting with http:// or https://\nExample: https://www.multitoolshub.co.in";
         } else {
             toggleLoader(true, "Shortening URL...");
             try {
