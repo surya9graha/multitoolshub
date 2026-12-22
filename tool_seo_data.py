@@ -621,28 +621,12 @@ TOOL_SEO_DATA = {
             "Checking TXT security records for verification.",
         ]
     },
-    "whois": {
-        "intro": "Lookup domain registration profiles. Identify owners, contact lists, and registrar update details.",
-        "use_cases": [
-            "Identifying domain ownership parameters.",
-            "Checking domain expiration timelines.",
-            "Researching potential domain purchase contacts.",
-        ]
-    },
     "source-viewer": {
         "intro": "Inspect website source code without debugging panels. View page layouts and script definitions directly.",
         "use_cases": [
             "Analyzing third-party page configurations.",
             "Checking page structures for specific script setups.",
             "Debugging mobile pages without developer devices.",
-        ]
-    },
-    "redirect-checker": {
-        "intro": "Trace URL redirection paths. Identify redirect chains, status codes, and server parameters.",
-        "use_cases": [
-            "Tracing affiliate link destination paths.",
-            "Debugging redirect loop errors on custom domains.",
-            "Auditing link configurations for security checks.",
         ]
     },
     "favicon-grabber": {
