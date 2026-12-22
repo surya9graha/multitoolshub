@@ -4,7 +4,7 @@
  */
 
 const PDF_LIBS = {
-    pdfLib: "https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js",
+    pdfLib: "https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib/dist/pdf-lib.min.js",
     pdfJS: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js",
     pdfJSWorker: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js",
     docx: "https://unpkg.com/docx@8.1.0/build/index.js",
@@ -207,14 +207,32 @@ async function handleRotatePDF() {
 
 async function handleProtectPDF() {
     const pwdInput = document.getElementById('toolInput');
-    const password = (pwdInput && pwdInput.value) ? pwdInput.value : "1234";
+    const password = (pwdInput && pwdInput.value) ? pwdInput.value.trim() : "";
+    if (!password) {
+        alert("Please enter a password to encrypt the PDF.");
+        updateStatus("Validation Error: Please enter a password first.", false);
+        return;
+    }
     const bytes = await PDF_CURRENT_FILES[0].arrayBuffer();
     const pdf = await PDFLib.PDFDocument.load(bytes);
-    // Note: PDF-lib doesn't support writing encrypted PDFs natively without lower level manipulation.
-    // Setting title is a placeholder as in original code.
-    pdf.setTitle("Encrypted with MultiTools Hub");
-    const pdfBytes = await pdf.save();
-    showDownload(new Blob([pdfBytes], { type: 'application/pdf' }), 'secured.pdf');
+    if (typeof pdf.encrypt !== 'function') {
+        throw new Error("Encryption module failed to load. Please refresh and try again.");
+    }
+    await pdf.encrypt({
+        userPassword: password,
+        ownerPassword: password,
+        permissions: {
+            printing: 'highResolution',
+            modifying: false,
+            copying: false,
+            annotating: false,
+            fillingForms: true,
+            contentAccessibility: true,
+            documentAssembly: false
+        }
+    });
+    const pdfBytes = await pdf.save({ useObjectStreams: false });
+    showDownload(new Blob([pdfBytes], { type: 'application/pdf' }), 'protected.pdf');
 }
 
 async function handleUnlockPDF() {
@@ -222,12 +240,12 @@ async function handleUnlockPDF() {
     const password = (pwdInput && pwdInput.value) ? pwdInput.value : "";
     try {
         const bytes = await PDF_CURRENT_FILES[0].arrayBuffer();
-        const pdf = await PDFLib.PDFDocument.load(bytes, { password });
-        const pdfBytes = await pdf.save();
+        const pdf = await PDFLib.PDFDocument.load(bytes, password ? { password } : {});
+        const pdfBytes = await pdf.save({ useObjectStreams: false });
         showDownload(new Blob([pdfBytes], { type: 'application/pdf' }), 'unlocked.pdf');
-    } catch (e) { 
-        alert("Incorrect password or file not encrypted."); 
-        updateStatus("Error: Incorrect password or file not encrypted.", false);
+    } catch (e) {
+        alert("Incorrect password or unsupported encryption algorithm.");
+        updateStatus("Error: Incorrect password or unsupported encryption.", false);
     }
 }
 
@@ -364,11 +382,61 @@ async function handlePdfToWord() {
 async function handleWordToPdf() {
     await loadScript(PDF_LIBS.mammoth);
     const bytes = await PDF_CURRENT_FILES[0].arrayBuffer();
-    const result = await mammoth.convertToHtml({ arrayBuffer: bytes });
+    const extracted = await mammoth.extractRawText({ arrayBuffer: bytes });
+    const rawText = (extracted.value || "").replace(/\r\n/g, '\n').trim();
+    if (!rawText) {
+        throw new Error("Could not extract readable text from this DOCX file.");
+    }
+
     const pdfDoc = await PDFLib.PDFDocument.create();
-    const page = pdfDoc.addPage();
-    page.drawText("Word to PDF (Text extraction beta):", { x: 50, y: 750, size: 15 });
-    page.drawText(result.value.substring(0, 1000).replace(/<[^>]*>/g, ''), { x: 50, y: 700, size: 10 });
+    const font = await pdfDoc.embedFont(PDFLib.StandardFonts.Helvetica);
+    const fontSize = 11;
+    const lineHeight = 16;
+    const margin = 50;
+    const pageW = 595.28;
+    const pageH = 841.89;
+    const maxWidth = pageW - margin * 2;
+
+    let page = pdfDoc.addPage([pageW, pageH]);
+    let y = pageH - margin;
+
+    const paragraphs = rawText.split('\n');
+    for (const para of paragraphs) {
+        const words = para.split(/\s+/).filter(Boolean);
+        if (words.length === 0) {
+            y -= lineHeight * 0.7;
+            if (y < margin) {
+                page = pdfDoc.addPage([pageW, pageH]);
+                y = pageH - margin;
+            }
+            continue;
+        }
+        let line = "";
+        for (const word of words) {
+            const candidate = line ? `${line} ${word}` : word;
+            const safeCandidate = candidate.replace(/[^\x20-\x7E]/g, '?');
+            if (font.widthOfTextAtSize(safeCandidate, fontSize) > maxWidth && line) {
+                page.drawText(line.replace(/[^\x20-\x7E]/g, '?'), { x: margin, y, size: fontSize, font });
+                y -= lineHeight;
+                if (y < margin) {
+                    page = pdfDoc.addPage([pageW, pageH]);
+                    y = pageH - margin;
+                }
+                line = word;
+            } else {
+                line = candidate;
+            }
+        }
+        if (line) {
+            page.drawText(line.replace(/[^\x20-\x7E]/g, '?'), { x: margin, y, size: fontSize, font });
+            y -= lineHeight;
+            if (y < margin) {
+                page = pdfDoc.addPage([pageW, pageH]);
+                y = pageH - margin;
+            }
+        }
+    }
+
     const pdfBytes = await pdfDoc.save();
     showDownload(new Blob([pdfBytes], { type: 'application/pdf' }), 'converted.pdf');
 }

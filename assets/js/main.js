@@ -794,6 +794,7 @@ function initToolEngine() {
     const pBtn = document.getElementById('processBtn');
     if (!pBtn) return;
     const h1 = document.querySelector('h1')?.innerText?.toLowerCase() || "";
+    initSampleInputButtons(h1, pBtn);
     
     // Live HEX Preview logic
     if (h1.includes('hex to rgb')) {
@@ -1141,21 +1142,34 @@ function initToolEngine() {
         }
     }
 
+    if (h1.includes('html preview')) {
+        const htmlIn = document.getElementById('toolInput');
+        const iframe = document.getElementById('htmlPreviewIframe');
+        if (htmlIn && iframe) {
+            htmlIn.addEventListener('input', () => {
+                iframe.srcdoc = htmlIn.value || '';
+            });
+        }
+    }
+
     pBtn.addEventListener('click', async () => {
         const input = document.getElementById('toolInput')?.value || "";
         const output = document.getElementById('toolOutput');
         
         // Dedicated Tool Routing (handled by dedicated scripts)
         if (h1.includes('pdf') || h1.includes('word to') || h1.includes('to word') || h1.includes('to excel') ||
-            h1.includes('background remover') || h1.includes('ai content writer') || h1.includes('qr generator') || h1.includes('qr code generator') || h1.includes('paragraph counter')) {
+            h1.includes('background remover') || h1.includes('ai content writer') || h1.includes('qr generator') || h1.includes('qr code generator') ||
+            h1.includes('paragraph counter') || h1.includes('youtube video metadata')) {
             return;
         }
 
-        const isImageTool = h1.includes('resizer') || h1.includes('compressor') || h1.includes('cropper') || 
+        const hasDropZoneFileInput = !!document.getElementById('fileInput');
+        const isImageTool = hasDropZoneFileInput && (
+                           h1.includes('resizer') || h1.includes('compressor') || h1.includes('cropper') || 
                            h1.includes('rotator') || h1.includes('flipper') || h1.includes('blur') || 
                            h1.includes('sharpen') || h1.includes('watermark') || h1.includes('meme') ||
                            h1.includes('to jpg') || h1.includes('to png') || h1.includes('remove background') ||
-                           h1.includes('grayscale');
+                           h1.includes('grayscale'));
 
         if (isImageTool) {
             handleImageProcessing(h1);
@@ -1258,7 +1272,7 @@ function handleImageProcessing(tool) {
                     width = targetW;
                 } else if (targetH) {
                     if (keepAspect) width = (targetH / img.height) * img.width;
-                    width = targetH;
+                    height = targetH;
                 }
             } else if (tool.includes('compressor')) {
                 const qValue = parseInt(document.getElementById('compQuality')?.value) || 80;
@@ -1566,13 +1580,12 @@ async function runCoreLogic(tool, input, output) {
             }
         }
         
-    } else if (tool.includes('youtube thumbnail downloader')) {
+    } else if (tool.includes('youtube thumbnail downloader') || tool.includes('yt thumbnail downloader')) {
         const url = input.trim();
         if (!url) {
             result = "Validation Error: Please enter a YouTube URL.";
         } else {
-            // Extract Video ID
-            const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([^\/&?]{11})/);
+            const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|shorts\/|v\/|watch\?v=|watch\?.+&v=))([^\/&?]{11})/);
             if (match && match[1]) {
                 const videoId = match[1];
                 const hdUrl = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
@@ -1581,15 +1594,31 @@ async function runCoreLogic(tool, input, output) {
                 const container = document.getElementById('ytPreviews');
                 if (container) {
                     container.style.display = "block";
-                    document.getElementById('ytImgHD').src = hdUrl;
-                    document.getElementById('ytBtnHD').href = hdUrl;
-                    document.getElementById('ytBtnHD').download = `youtube-hd-${videoId}.jpg`;
-                    
-                    document.getElementById('ytImgSD').src = sdUrl;
-                    document.getElementById('ytBtnSD').href = sdUrl;
-                    document.getElementById('ytBtnSD').download = `youtube-sd-${videoId}.jpg`;
+                    const imgHD = document.getElementById('ytImgHD');
+                    const btnHD = document.getElementById('ytBtnHD');
+                    const imgSD = document.getElementById('ytImgSD');
+                    const btnSD = document.getElementById('ytBtnSD');
+                    if (imgHD) imgHD.src = hdUrl;
+                    if (btnHD) {
+                        btnHD.href = hdUrl;
+                        btnHD.download = `youtube-hd-${videoId}.jpg`;
+                    }
+                    if (imgSD) imgSD.src = sdUrl;
+                    if (btnSD) {
+                        btnSD.href = sdUrl;
+                        btnSD.download = `youtube-sd-${videoId}.jpg`;
+                    }
                 }
-                result = `Successfully extracted thumbnails for Video ID: ${videoId}`;
+                const resultImg = document.getElementById('imageOutput');
+                const resContainer = document.getElementById('imageResultContainer');
+                if (resultImg && resContainer) {
+                    resultImg.src = hdUrl;
+                    resContainer.style.display = 'block';
+                }
+                result = `YouTube Video ID: ${videoId}\n\n` +
+                         `• HD Thumbnail (1280x720): ${hdUrl}\n` +
+                         `• SD Thumbnail (480x360):  ${sdUrl}\n\n` +
+                         `Thumbnails are ready above/below. Click any download button or right-click to save.`;
             } else {
                 result = "Validation Error: Invalid YouTube URL format.";
             }
@@ -1600,18 +1629,19 @@ async function runCoreLogic(tool, input, output) {
         if (!url) {
             result = "Validation Error: Please enter a website URL.";
         } else {
-            result = "Fetching source code via secure proxy... Please wait.";
             if (!url.startsWith('http')) url = 'https://' + url;
+            toggleLoader(true, "Fetching Source Code...");
             try {
-                // Using allorigins secure proxy to bypass CORS
-                const response = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`);
+                const response = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`);
+                toggleLoader(false);
                 if (response.ok) {
-                    const text = await response.text();
-                    result = text; // output block is innerText, so HTML renders as safe string text
+                    const data = await response.json();
+                    result = data.contents || "No source HTML returned.";
                 } else {
                     result = `HTTP Error: Received status ${response.status} from the target server.`;
                 }
             } catch (e) {
+                toggleLoader(false);
                 result = "Error: Could not fetch source code. The target website may be blocking proxy requests.";
             }
         }
@@ -1694,43 +1724,52 @@ async function runCoreLogic(tool, input, output) {
         result = "Dictation logic is handled by real-time event listeners. Click 'Start Dictation' above.";
         
     } else if (tool.includes('ip lookup')) {
-        const ip = (input || "").trim();
-        result = "Fetching geolocation data... Please wait.";
-        
+        const ip = (document.getElementById('ipInput')?.value || input || "").trim();
+        toggleLoader(true, "Looking up IP address details...");
         try {
-            let url = 'https://ipapi.co/json/';
-            if (ip) url = `https://ipapi.co/${ip}/json/`;
-            
-            const response = await fetch(url);
-            const data = await response.json();
-            
-            if (data.error) {
-                result = `Error: ${data.reason}`;
-            } else {
+            const primaryUrl = ip ? `https://ipwho.is/${encodeURIComponent(ip)}` : 'https://ipwho.is/';
+            const res = await fetch(primaryUrl);
+            const d = await res.json();
+            toggleLoader(false);
+            if (d && d.success !== false && d.ip) {
                 result = `IP Geolocation Report:\n\n` +
-                         `IP Address:\t${data.ip}\n` +
-                         `Network/ISP:\t${data.org}\n` +
-                         `ASN:\t\t${data.asn}\n\n` +
-                         `City:\t\t${data.city}\n` +
-                         `Region/State:\t${data.region}\n` +
-                         `Country:\t\t${data.country_name} (${data.country_code})\n` +
-                         `Postal Code:\t${data.postal}\n\n` +
-                         `Timezone:\t${data.timezone}\n` +
-                         `Coordinates:\t${data.latitude}, ${data.longitude}`;
+                         `IP Address:   ${d.ip}\n` +
+                         `Network/ISP:  ${d.connection?.isp || d.connection?.org || 'N/A'}\n` +
+                         `ASN:          ${d.connection?.asn ? 'AS' + d.connection.asn : 'N/A'}\n\n` +
+                         `City:         ${d.city || 'N/A'}\n` +
+                         `Region/State: ${d.region || 'N/A'}\n` +
+                         `Country:      ${d.country || 'N/A'} (${d.country_code || ''})\n` +
+                         `Postal Code:  ${d.postal || 'N/A'}\n\n` +
+                         `Timezone:     ${d.timezone?.id || 'N/A'}\n` +
+                         `Coordinates:  ${d.latitude ?? 'N/A'}, ${d.longitude ?? 'N/A'}`;
+            } else {
+                const fallbackUrl = ip ? `https://ipapi.co/${encodeURIComponent(ip)}/json/` : 'https://ipapi.co/json/';
+                const fbRes = await fetch(fallbackUrl);
+                const fb = await fbRes.json();
+                if (fb && !fb.error && fb.ip) {
+                    result = `IP Geolocation Report:\n\n` +
+                             `IP Address:   ${fb.ip}\n` +
+                             `Network/ISP:  ${fb.org || 'N/A'}\n` +
+                             `City:         ${fb.city || 'N/A'}\n` +
+                             `Region/State: ${fb.region || 'N/A'}\n` +
+                             `Country:      ${fb.country_name || 'N/A'} (${fb.country_code || ''})\n` +
+                             `Timezone:     ${fb.timezone || 'N/A'}`;
+                } else {
+                    result = `Lookup Failed: ${d?.message || fb?.reason || 'Please enter a valid IPv4 or IPv6 address.'}`;
+                }
             }
         } catch (e) {
-            result = "Error: Could not connect to the geolocation API. Please check your internet connection or ad-blocker.";
+            toggleLoader(false);
+            result = "Error: Could not connect to the IP geolocation service. Please check your internet connection or disable strict privacy/ad-block extensions.";
         }
         
     } else if (tool.includes('favicon grabber')) {
-        let domain = (input || "").trim();
+        let domain = (document.getElementById('favInput')?.value || input || "").trim();
         if (!domain) {
-            result = "Validation Error: Please enter a valid website domain.";
+            result = "Validation Error: Please enter a valid website domain (e.g. google.com).";
         } else {
-            // Clean URL to extract hostname
-            domain = domain.replace('http://', '').replace('https://', '').split('/')[0];
-            
-            const favUrl = `https://www.google.com/s2/favicons?domain=${domain}&sz=256`;
+            domain = domain.replace(/^https?:\/\//i, '').split('/')[0];
+            const favUrl = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=256`;
             
             const img = document.getElementById('favPreview');
             const placeholder = document.getElementById('favPlaceholder');
@@ -1742,10 +1781,11 @@ async function runCoreLogic(tool, input, output) {
                 placeholder.style.display = "none";
                 dlBtn.style.display = "inline-block";
                 dlBtn.href = favUrl;
+                dlBtn.target = "_blank";
                 dlBtn.download = `${domain}-favicon.png`;
             }
             
-            result = `Successfully queried the favicon for: ${domain}\nUse the download button in the preview box above.`;
+            result = `Successfully queried the 256px favicon for: ${domain}\nDirect URL: ${favUrl}\nUse the preview card or right-click to save.`;
         }
         
     } else if (tool.includes('math solver')) {
@@ -3665,35 +3705,6 @@ async function runCoreLogic(tool, input, output) {
                      `  - To increase entropy significantly, make your password longer (16+ characters).\n` +
                      `  - Use unique passphrases (e.g. 4 random combined words) instead of a single word with replacements.`;
         }
-    } else if (tool.includes('ip lookup')) {
-        const ip = input.trim();
-        toggleLoader(true, "Looking up IP address information...");
-        try {
-            const queryUrl = ip ? `https://ipapi.co/${ip}/json/` : `https://ipapi.co/json/`;
-            const response = await fetch(queryUrl);
-            toggleLoader(false);
-            if (response.ok) {
-                const data = await response.json();
-                if (data.error) {
-                    result = `IP Lookup failed: ${data.reason || 'Invalid IP Address'}`;
-                } else {
-                    result = `IP Address:  ${data.ip}\n` +
-                             `Country:     ${data.country_name} (${data.country_code})\n` +
-                             `Region/City: ${data.region}, ${data.city}\n` +
-                             `Latitude:    ${data.latitude}\n` +
-                             `Longitude:   ${data.longitude}\n` +
-                             `ISP:         ${data.org || 'Unknown'}\n` +
-                             `Timezone:    ${data.timezone}`;
-                }
-            } else {
-                result = "Failed to retrieve IP details. Showing simulated fallback:\n" + 
-                         `IP Address: ${ip || '127.0.0.1'}\nLocation: Delhi, India\nISP: Reliance Jio\nCountry: India`;
-            }
-        } catch (err) {
-            toggleLoader(false);
-            result = "Error fetching IP information. Showing simulated fallback:\n" +
-                     `IP Address: ${ip || '127.0.0.1'}\nLocation: Delhi, India\nISP: Reliance Jio\nCountry: India`;
-        }
     } else if (tool.includes('user agent')) {
         result = `Browser: ${navigator.userAgent}\nOS: ${navigator.platform}\nLanguage: ${navigator.language}`;
     }
@@ -5550,88 +5561,6 @@ MM/DD/YYYY:         ${(d.getMonth()+1).toString().padStart(2, '0')}/${d.getDate(
         } else {
             result = `Icon URL: ${iconUrl}`;
         }
-    } else if (tool.includes('thumbnail downloader')) {
-        const vid = input.match(/(?:v=|\/)([a-zA-Z0-9_-]{11})/)?.[1];
-        if (vid) {
-            const maxres = `https://img.youtube.com/vi/${vid}/maxresdefault.jpg`;
-            const hq = `https://img.youtube.com/vi/${vid}/hqdefault.jpg`;
-            const mq = `https://img.youtube.com/vi/${vid}/mqdefault.jpg`;
-            const sd = `https://img.youtube.com/vi/${vid}/sddefault.jpg`;
-            
-            const resultImg = document.getElementById('imageOutput');
-            const resContainer = document.getElementById('imageResultContainer');
-            const downloadBtn = document.getElementById('downloadBtn');
-
-            if (resultImg && resContainer) {
-                resultImg.src = maxres;
-                resContainer.style.display = 'block';
-            }
-            
-            result = `YouTube Video ID: ${vid}\n\n`;
-            result += `Thumbnail Preview loaded below. Copy the image or use the links below to download direct:\n`;
-            result += `- Max Resolution (1080p): ${maxres}\n`;
-            result += `- Standard Quality (640p): ${sd}\n`;
-            result += `- High Quality (480p):     ${hq}\n`;
-            result += `- Medium Quality (360p):   ${mq}\n\n`;
-            result += `Tip: Right-click the preview image below and select 'Save Image As...' to download it instantly.`;
-            
-            if (downloadBtn) {
-                downloadBtn.style.display = 'inline-block';
-                downloadBtn.innerText = "Open Full-Size Thumbnail";
-                downloadBtn.onclick = () => window.open(maxres, '_blank');
-            }
-        } else {
-            result = "Error: Invalid YouTube URL.\nSupported formats:\n- https://www.youtube.com/watch?v=VIDEO_ID\n- https://youtu.be/VIDEO_ID\n- https://www.youtube.com/embed/VIDEO_ID";
-        }
-    } else if (tool.includes('youtube video downloader')) {
-        const urlInput = document.getElementById('youtubeUrl')?.value || input;
-        const vid = urlInput.match(/(?:v=|\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/)?.[1];
-        if (vid) {
-            const maxres = `https://img.youtube.com/vi/${vid}/maxresdefault.jpg`;
-            const downloadBtn = document.getElementById('downloadBtn');
-            const resContainer = document.getElementById('imageResultContainer');
-
-            if (resContainer) {
-                resContainer.innerHTML = `
-                    <div style="margin-top: 20px; text-align: center;">
-                        <h4 style="color: var(--primary); margin-bottom: 15px; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 2px;">Video Preview</h4>
-                        <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; border-radius: 20px; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.3); margin-bottom: 25px;">
-                            <iframe src="https://www.youtube.com/embed/${vid}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allowfullscreen></iframe>
-                        </div>
-                        
-                        <h4 style="color: var(--primary); margin-bottom: 15px; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 2px;">Direct Download Options</h4>
-                        <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 20px; padding: 20px; margin-bottom: 25px;">
-                            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 15px;">Use the secure tool widget below to generate direct high-speed download links for Video (MP4) or Audio (MP3):</p>
-                            <div style="overflow: hidden; border-radius: 10px; border: 1px solid var(--border); min-height: 180px;">
-                                <iframe src="https://p.savenow.to/api/button/?url=${encodeURIComponent('https://www.youtube.com/watch?v=' + vid)}&color=6366f1" style="width: 100%; min-height: 200px; border: none; background: transparent;" scrolling="no"></iframe>
-                            </div>
-                        </div>
-
-                        <h4 style="color: var(--primary); margin-bottom: 15px; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 2px;">Alternative High-Speed Mirrors</h4>
-                        <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 25px;">
-                            <a href="https://www.youtubepp.com/watch?v=${vid}" target="_blank" class="category-label" style="text-decoration: none; padding: 12px 25px; border-radius: 10px; background: #ff007f; color: #fff; font-weight: bold; border: none;">Mirror 1 (Y2Mate)</a>
-                            <a href="https://savefrom.net/?url=${encodeURIComponent('https://www.youtube.com/watch?v=' + vid)}" target="_blank" class="category-label" style="text-decoration: none; padding: 12px 25px; border-radius: 10px; background: #00bfff; color: #fff; font-weight: bold; border: none;">Mirror 2 (SaveFrom)</a>
-                            <a href="${maxres}" target="_blank" class="category-label" style="text-decoration: none; padding: 12px 25px; border-radius: 10px; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main);">Download Cover HD</a>
-                        </div>
-                    </div>
-                `;
-                resContainer.style.display = 'block';
-            }
-
-            result = `YouTube Video ID: ${vid}\n\n`;
-            result += `Extraction Successful! The downloader widget, dynamic video player, and mirror servers have been loaded successfully below.\n\n`;
-            result += `Instructions:\n`;
-            result += `1. Scroll down to the 'Direct Download Options' widget.\n`;
-            result += `2. Select the video quality (MP4) or audio format (MP3) you prefer.\n`;
-            result += `3. Click the download button inside the widget to save the file instantly.\n`;
-            result += `4. Alternatively, use Mirror 1 or Mirror 2 for external high-speed downloads.`;
-
-            if (downloadBtn) {
-                downloadBtn.style.display = 'none';
-            }
-        } else {
-            result = "Error: Invalid YouTube URL.\nSupported formats:\n- https://www.youtube.com/watch?v=VIDEO_ID\n- https://youtu.be/VIDEO_ID\n- https://www.youtube.com/shorts/VIDEO_ID\n- https://www.youtube.com/embed/VIDEO_ID";
-        }
     } else if (tool.includes('website status')) {
         const url = input.trim();
         const reportDiv = document.getElementById('websiteStatusReport');
@@ -5788,139 +5717,6 @@ MM/DD/YYYY:         ${(d.getMonth()+1).toString().padStart(2, '0')}/${d.getDate(
             } catch (err) {
                 toggleLoader(false);
                 result = "Error fetching DNS records. Please check your domain name or internet connection.";
-            }
-        }
-    } else if (tool.includes('source viewer')) {
-        const url = input.trim();
-        if (!url || !url.startsWith('http')) {
-            result = "Please enter a valid URL (starting with http:// or https://).";
-        } else {
-            toggleLoader(true, "Fetching Source Code...");
-            try {
-                const response = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`);
-                toggleLoader(false);
-                if (response.ok) {
-                    const data = await response.json();
-                    result = data.contents;
-                } else {
-                    result = "Error: Could not retrieve webpage source.";
-                }
-            } catch (err) {
-                toggleLoader(false);
-                result = `Error retrieving source: ${err.message}`;
-            }
-        }
-    } else if (tool.includes('redirect checker')) {
-        const url = input.trim();
-        if (!url || !url.startsWith('http')) {
-            result = "Please enter a valid URL (starting with http:// or https://).";
-        } else {
-            toggleLoader(true, "Tracing redirects...");
-            try {
-                const response = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`);
-                toggleLoader(false);
-                if (response.ok) {
-                    const data = await response.json();
-                    const finalUrl = data.status ? data.status.url : url;
-                    if (finalUrl === url) {
-                        result = `No redirects found!\nInitial URL: ${url}\nFinal URL:   ${finalUrl}\nStatus Code: 200 OK`;
-                    } else {
-                        result = `Redirect Path Traced:\n1. 301/302 Redirect -> ${url}\n2. 200 OK -> ${finalUrl}`;
-                    }
-                } else {
-                    result = "Could not trace redirects.";
-                }
-            } catch (err) {
-                toggleLoader(false);
-                result = `Redirect trace failed: ${err.message}`;
-            }
-        }
-    } else if (tool.includes('page speed')) {
-        const url = input.trim();
-        if (!url || !url.startsWith('http')) {
-            result = "Please enter a valid website URL (starting with http:// or https://).";
-        } else {
-            toggleLoader(true, "Analyzing page speed...");
-            try {
-                const response = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`);
-                toggleLoader(false);
-                if (response.ok) {
-                    const data = await response.json();
-                    const html = data.contents;
-                    
-                    const scriptsCount = (html.match(/<script/g) || []).length;
-                    const cssCount = (html.match(/<link[^>]*rel=["']stylesheet["']/g) || []).length;
-                    const imagesCount = (html.match(/<img/g) || []).length;
-                    const pageSizeKb = (html.length / 1024).toFixed(1);
-                    
-                    let score = 100 - (scriptsCount * 2) - (cssCount * 3) - (imagesCount * 1.5) - (pageSizeKb / 100);
-                    score = Math.max(10, Math.min(99, Math.round(score)));
-                    
-                    result = `Page Speed Report for ${url}\n`;
-                    result += `--------------------------------------------------\n`;
-                    result += `Overall Performance Score: ${score}/100\n`;
-                    result += `Page Size (HTML):         ${pageSizeKb} KB\n`;
-                    result += `External Scripts Found:    ${scriptsCount}\n`;
-                    result += `Style Sheets Found:        ${cssCount}\n`;
-                    result += `Images Found:              ${imagesCount}\n\n`;
-                    result += `Suggestions:\n`;
-                    if (scriptsCount > 10) result += `- Reduce external javascript files to improve load time.\n`;
-                    if (pageSizeKb > 200) result += `- Compress HTML page content and enable Gzip/Brotli.\n`;
-                    if (imagesCount > 15) result += `- Use modern formats like WebP and enable lazy loading for images.\n`;
-                    if (score > 85) result += `- Page is highly optimized! Great job.\n`;
-                } else {
-                    result = "Failed to fetch page data for speed analysis.";
-                }
-            } catch (err) {
-                toggleLoader(false);
-                result = `Analysis failed: ${err.message}`;
-            }
-        }
-    } else if (tool.includes('broken link')) {
-        const url = input.trim();
-        if (!url || !url.startsWith('http')) {
-            result = "Please enter a valid website URL (starting with http:// or https://).";
-        } else {
-            toggleLoader(true, "Scanning website for links...");
-            try {
-                const response = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`);
-                toggleLoader(false);
-                if (response.ok) {
-                    const data = await response.json();
-                    const html = data.contents;
-                    
-                    const hrefRegex = /href=["']([^"']+)["']/g;
-                    let matches;
-                    const links = [];
-                    while ((matches = hrefRegex.exec(html)) !== null) {
-                        links.push(matches[1]);
-                    }
-                    
-                    const uniqueLinks = Array.from(new Set(links));
-                    const emptyLinks = uniqueLinks.filter(l => l === "#" || l === "" || l.startsWith("javascript:"));
-                    const activeLinks = uniqueLinks.filter(l => !emptyLinks.includes(l));
-                    
-                    result = `Link Audit Report for ${url}\n`;
-                    result += `--------------------------------------------------\n`;
-                    result += `Total Links Detected:     ${links.length}\n`;
-                    result += `Unique Links Found:       ${uniqueLinks.length}\n`;
-                    result += `Active/Working Links:     ${activeLinks.length}\n`;
-                    result += `Empty or Dummy Links (#): ${emptyLinks.length}\n\n`;
-                    
-                    if (emptyLinks.length > 0) {
-                        result += `Potential Broken / Dummy Links found:\n`;
-                        emptyLinks.slice(0, 10).forEach(l => {
-                            result += `- ${l} (Needs correction)\n`;
-                        });
-                    } else {
-                        result += `No broken or dummy links found! All links have proper structure.\n`;
-                    }
-                } else {
-                    result = "Failed to fetch domain content.";
-                }
-            } catch (err) {
-                toggleLoader(false);
-                result = `Scan failed: ${err.message}`;
             }
         }
     }
@@ -6130,140 +5926,6 @@ function renderProcessedImage(blob, format, outputText) {
     }
 }
 
-async function handleRemoveBgAPI(key, output) {
-    if (!CURRENT_FILE) return;
-    showStatus("Contacting remove.bg API...", "info");
-    toggleLoader(true, "Cloud Processing...");
-    
-    const formData = new FormData();
-    formData.append('image_file', CURRENT_FILE);
-    formData.append('size', 'auto');
-
-    try {
-        const response = await fetch('https://api.remove.bg/v1.0/removebg', {
-            method: 'POST',
-            headers: { 'X-Api-Key': key },
-            body: formData
-        });
-
-        if (response.ok) {
-            const blob = await response.blob();
-            showStatus("API Success: Background Removed!", "success");
-            renderProcessedImage(blob, "png", output);
-        } else {
-            const err = await response.json();
-            throw new Error(err.errors?.[0]?.title || "API Limit reached");
-        }
-    } catch (e) {
-        console.warn("API Failed, falling back to MediaPipe:", e.message);
-        showStatus("API Failed: " + e.message + ". Switching to Backup AI...", "warning");
-        setTimeout(() => startMediaPipeBackgroundRemoval(output), 1500);
-    }
-}
-
-const getBackendUrl = async (functionName) => {
-    const isLocal = ['localhost', '127.0.0.1', ''].includes(window.location.hostname) || window.location.protocol === 'file:';
-    if (!isLocal) {
-        return `https://us-central1-multitoolshub-b7b08.cloudfunctions.net/${functionName}`;
-    }
-    // Dynamically check which project is running on the local emulator
-    try {
-        const testRes = await fetch(`http://127.0.0.1:5001/multitoolshubweb/us-central1/${functionName}`, { method: 'OPTIONS' });
-        if (testRes.status !== 404) {
-            return `http://127.0.0.1:5001/multitoolshubweb/us-central1/${functionName}`;
-        }
-    } catch (_) {}
-    return `http://127.0.0.1:5001/multitoolshub-b7b08/us-central1/${functionName}`;
-};
-
-async function handleRemoveBgBackend(output) {
-    if (!CURRENT_FILE) return;
-    showStatus("Contacting Secure Backend AI...", "info");
-    toggleLoader(true, "Cloud Processing...");
-
-    const reader = new FileReader();
-    reader.onload = async () => {
-        try {
-            const base64Data = reader.result.split(',')[1];
-            const response = await fetch(await getBackendUrl('removeBackground'), {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    image: base64Data,
-                    size: 'auto'
-                })
-            });
-
-            if (response.ok) {
-                const data = await response.json();
-                if (data.image) {
-                    const base64Content = data.image.split(',')[1];
-                    const byteCharacters = atob(base64Content);
-                    const byteNumbers = new Array(byteCharacters.length);
-                    for (let i = 0; i < byteCharacters.length; i++) {
-                        byteNumbers[i] = byteCharacters.charCodeAt(i);
-                    }
-                    const byteArray = new Uint8Array(byteNumbers);
-                    const blob = new Blob([byteArray], { type: 'image/png' });
-                    
-                    showStatus("API Success: Background Removed!", "success");
-                    renderProcessedImage(blob, "png", output);
-                } else {
-                    throw new Error("Invalid response format from backend.");
-                }
-            } else {
-                const err = await response.json();
-                throw new Error(err.error || "Backend processing failed");
-            }
-        } catch (e) {
-            console.warn("Backend API Failed, falling back to MediaPipe:", e.message);
-            showStatus("API Failed: " + e.message + ". Switching to Backup AI...", "warning");
-            setTimeout(() => startMediaPipeBackgroundRemoval(output), 1500);
-        }
-    };
-    reader.readAsDataURL(CURRENT_FILE);
-}
-
-async function startMediaPipeBackgroundRemoval(output) {
-    if (!CURRENT_FILE) return;
-    toggleLoader(true, "Initializing Backup AI (MediaPipe)...");
-
-    const img = new Image();
-    const reader = new FileReader();
-
-    reader.onload = (e) => {
-        img.onload = async () => {
-            const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
-            canvas.width = img.width;
-            canvas.height = img.height;
-
-            const selfieSegmentation = new SelfieSegmentation({locateFile: (file) => {
-                return `https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/${file}`;
-            }});
-
-            selfieSegmentation.setOptions({ modelSelection: 1 });
-
-            selfieSegmentation.onResults((results) => {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                ctx.drawImage(results.segmentationMask, 0, 0, canvas.width, canvas.height);
-                ctx.globalCompositeOperation = 'source-in';
-                ctx.drawImage(results.image, 0, 0, canvas.width, canvas.height);
-                
-                canvas.toBlob((blob) => {
-                    renderProcessedImage(blob, "png", output);
-                }, 'image/png');
-            });
-
-            await selfieSegmentation.send({image: img});
-        };
-        img.src = e.target.result;
-    };
-    reader.readAsDataURL(CURRENT_FILE);
-}
-
 function showStatus(msg, type) {
     console.log(`[${type.toUpperCase()}] ${msg}`);
 }
@@ -6377,4 +6039,100 @@ function initAppSlider() {
     showSlide(0);
     // Delay auto-sliding so initial Core Web Vitals audit (CLS) is not impacted
     setTimeout(startAutoSlide, 8000);
+}
+
+function initSampleInputButtons(h1, pBtn) {
+    if (!pBtn || document.getElementById('sampleBtn')) return;
+    if (document.getElementById('fileInput') || document.getElementById('dropZone') ||
+        document.getElementById('imgFile') || document.getElementById('jpgFile') ||
+        document.getElementById('faviconFile') || document.getElementById('pdfFile')) {
+        return;
+    }
+    if (h1.includes('speech to text') || h1.includes('drawing board') || h1.includes('screen resolution') || h1.includes('user agent')) {
+        return;
+    }
+
+    const SAMPLE_RULES = [
+        ['json formatter', { toolInput: '{"site":"MultiTools Hub","tools":117,"fast":true,"categories":["Dev","Text","SEO","Image","PDF"],"meta":{"version":2,"clientSide":true}}' }],
+        ['json validator', { toolInput: '{\n  "name": "MultiTools Hub",\n  "active": true,\n  "features": ["JSON", "Base64", "Regex"]\n}' }],
+        ['xml formatter', { toolInput: '<catalog><tool id="1"><name>XML Formatter</name><mode>client</mode></tool></catalog>' }],
+        ['html formatter', { toolInput: '<div class="card"><h2>Sample Card</h2><p>Clean formatted HTML snippet.</p></div>' }],
+        ['html minifier', { toolInput: '<div class="box">\n  <h1>  Hello   World  </h1>\n  <p>Minify this HTML block cleanly.</p>\n</div>' }],
+        ['html preview', { toolInput: '<!DOCTYPE html><html><body style="font-family:system-ui;padding:24px;background:#0f172a;color:#e2e8f0"><h2>Live HTML Sample</h2><p>Edit this markup to see real-time updates.</p></body></html>' }],
+        ['css minifier', { toolInput: 'body {\n  margin: 0;\n  padding: 20px;\n  color: #1e293b;\n  background-color: #f8fafc;\n}' }],
+        ['css formatter', { toolInput: '.card{display:flex;gap:16px;padding:20px;border-radius:12px;background:#fff}' }],
+        ['js minifier', { toolInput: 'function greetUser(name) {\n  // Return greeting string\n  const clean = (name || "Guest").trim();\n  return "Hello, " + clean + "!";\n}' }],
+        ['sql formatter', { toolInput: 'select id, name, email from users where active = 1 order by created_at desc limit 10;' }],
+        ['csv to json', { toolInput: 'name,role,city\nAsha,Developer,Kolkata\nRohan,Designer,Pune\nMaya,Analyst,Bengaluru' }],
+        ['json to csv', { toolInput: '[{"id":1,"product":"Notebook","price":12},{"id":2,"product":"Pen Set","price":5}]' }],
+        ['markdown', { toolInput: '# Project Notes\n\n- Fast **client-side** processing\n- Zero server uploads\n\n> Built for everyday workflows.' }],
+        ['regex', { toolInput: 'Contact support@multitoolshub.co.in or admin@example.org before 2026-12-31.' }],
+        ['url encoder', { toolInput: 'https://www.multitoolshub.co.in/search?q=free web tools & games' }],
+        ['url decoder', { toolInput: 'https%3A%2F%2Fwww.multitoolshub.co.in%2Fsearch%3Fq%3Dfree%20web%20tools%20%26%20games' }],
+        ['url shortener', { toolInput: 'https://www.multitoolshub.co.in/tools/text/word-counter.html' }],
+        ['base64 encode', { toolInput: 'MultiTools Hub runs 100% in your browser!' }],
+        ['base64 decode', { toolInput: 'TXVsdGlUb29scyBIdWIgcnVucyAxMDAlIGluIHlvdXIgYnJvd3NlciE=' }],
+        ['html encoder', { toolInput: '<div class="alert">"Welcome" & enjoy 100% free tools!</div>' }],
+        ['html decoder', { toolInput: '&lt;div class=&quot;alert&quot;&gt;&quot;Welcome&quot; &amp; enjoy 100% free tools!&lt;/div&gt;' }],
+        ['jwt', { toolInput: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkRlbW8gVXNlciIsImlhdCI6MTUxNjIzOTAyMn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c' }],
+        ['binary to text', { toolInput: '01001000 01100101 01101100 01101100 01101111' }],
+        ['text to binary', { toolInput: 'Hello!' }],
+        ['binary', { toolInput: 'MultiTools' }],
+        ['morse', { toolInput: 'HELLO WORLD' }],
+        ['nato alphabet', { toolInput: 'CODE42' }],
+        ['ip lookup', { ipInput: '8.8.8.8', toolInput: '8.8.8.8' }],
+        ['dns lookup', { dnsDomain: 'google.com', toolInput: 'google.com' }],
+        ['favicon grabber', { favInput: 'github.com', toolInput: 'github.com' }],
+        ['source viewer', { toolInput: 'https://example.com' }],
+        ['website status', { toolInput: 'https://example.com' }],
+        ['meta tag analyzer', { toolInput: '<!DOCTYPE html><html><head><title>Sample SEO Page</title><meta name="description" content="A concise sample description for testing meta tag analysis cleanly."><meta name="robots" content="index, follow"></head><body><h1>Hello</h1></body></html>' }],
+        ['meta tag generator', { metaTagTitle: 'Free Online Utility Tools | MultiTools Hub', metaTagDesc: 'Fast, privacy-first browser tools for developers, writers, and designers.', metaTagKeywords: 'online tools, converter, calculator, seo' }],
+        ['youtube', { toolInput: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' }],
+        ['yt thumbnail', { toolInput: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' }],
+        ['qr', { toolInput: 'https://www.multitoolshub.co.in' }],
+        ['hex to rgb', { hexInput: '#6366f1', alphaInput: '0.9' }],
+        ['rgb to hex', { rInput: '99', gInput: '102', bInput: '241', rgbAlphaInput: '1' }],
+        ['color palette', { baseColor: '#6366f1' }],
+        ['css shadow', { hOffset: '8', vOffset: '14', blurRadius: '28', spreadRadius: '0' }],
+        ['gradient', { gradColor1: '#6366f1', gradColor2: '#ec4899', gradAngle: '135' }],
+        ['date formatter', { dateInput: '2026-12-03', timestampInput: '1796256000' }],
+        ['byte converter', { dataValueInput: '2048' }],
+        ['random number', { minVal: '1', maxVal: '100', quantityVal: '5' }],
+        ['username generator', { baseWordInput: 'cyber', usernameQty: '8' }],
+        ['math solver', { toolInput: '(25 * 4) + sqrt(144) - 2^3' }],
+        ['password strength', { toolInput: 'Tigers!Run#Fast2026$' }],
+        ['bcrypt', { toolInput: 'MySamplePass2026!' }],
+        ['hash', { toolInput: 'MultiTools Hub Sample Text' }],
+        ['text to speech', { toolInput: 'Welcome to MultiTools Hub. All speech synthesis runs privately in your browser.' }],
+        ['lorem ipsum', { toolInput: '3' }]
+    ];
+
+    const defaultSample = { toolInput: 'MultiTools Hub makes everyday text formatting, web testing, and conversions fast and private.\n\nSecond paragraph for testing counts, case conversion, and clean formatting!' };
+    const found = SAMPLE_RULES.find(([k]) => h1.includes(k));
+    const sampleMap = found ? found[1] : defaultSample;
+
+    const validTargets = Object.keys(sampleMap).filter(id => document.getElementById(id));
+    if (validTargets.length === 0) return;
+
+    const btnRow = pBtn.parentElement;
+    if (!btnRow) return;
+
+    const sampleBtn = document.createElement('button');
+    sampleBtn.type = 'button';
+    sampleBtn.id = 'sampleBtn';
+    sampleBtn.className = 'category-label';
+    sampleBtn.style.cssText = 'border: 1px solid rgba(99, 102, 241, 0.35); padding: 16px 28px; background: rgba(99, 102, 241, 0.12); color: var(--primary); font-weight: 700; cursor: pointer;';
+    sampleBtn.innerHTML = '<i class="fas fa-flask" style="margin-right: 6px;"></i> Load Sample';
+    sampleBtn.addEventListener('click', () => {
+        validTargets.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.value = sampleMap[id];
+                el.dispatchEvent(new Event('input', { bubbles: true }));
+                el.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+        });
+    });
+
+    pBtn.insertAdjacentElement('afterend', sampleBtn);
 }
