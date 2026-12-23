@@ -114,6 +114,7 @@ const TOOLS_DATA = {
         ["youtube-metadata-inspector", "YouTube Metadata Inspector", "Inspect YouTube video metadata, title, tags, description, and SEO data online."],
         ["favicon-generator", "Favicon Generator", "Create multi-size favicons from images."],
         ["website-status", "Website Status", "Check if a website is up or down."],
+        ["broken-link", "Broken Link Checker", "Audit webpages or HTML for dummy #, HTTP, and broken anchors."],
         ["dns-lookup", "DNS Lookup", "Look up DNS records for any domain name."],
         ["source-viewer", "Source Viewer", "View and inspect the source code of any URL."],
         ["favicon-grabber", "Favicon Grabber", "Extract favicons from any website easily."]
@@ -282,7 +283,7 @@ function initToolGrid() {
         // Web
         "html-preview": "fas fa-eye", "markdown-converter": "fab fa-markdown",
         "url-shortener": "fas fa-link", "yt-thumbnail-downloader": "fab fa-youtube",
-        "youtube-metadata-inspector": "fab fa-youtube",
+        "youtube-metadata-inspector": "fab fa-youtube", "broken-link": "fas fa-unlink",
         // Misc
         "morse-code": "fas fa-ellipsis-h", "nato-alphabet": "fas fa-microphone-alt",
         "text-to-speech": "fas fa-volume-up", "color-picker": "fas fa-eye-dropper",
@@ -1159,7 +1160,7 @@ function initToolEngine() {
         // Dedicated Tool Routing (handled by dedicated scripts)
         if (h1.includes('pdf') || h1.includes('word to') || h1.includes('to word') || h1.includes('to excel') ||
             h1.includes('background remover') || h1.includes('ai content writer') || h1.includes('qr generator') || h1.includes('qr code generator') ||
-            h1.includes('paragraph counter') || h1.includes('youtube video metadata')) {
+            h1.includes('paragraph counter') || h1.includes('youtube video metadata') || h1.includes('broken link')) {
             return;
         }
 

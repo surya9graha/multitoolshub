@@ -852,6 +852,75 @@ header {
     font-family: 'JetBrains Mono', monospace;
 }
 
+/* Related Tools Internal Linking Grid */
+.related-tools {
+    margin-top: 50px;
+    padding: 36px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+}
+
+.related-tools-header {
+    margin-bottom: 22px;
+}
+
+.related-tools-header h3 {
+    margin-bottom: 8px;
+    font-size: 1.45rem;
+    color: var(--text-main);
+}
+
+.related-tools-header p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.related-tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.related-tool-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 20px;
+    background: var(--btn-sec-bg);
+    border: 1px solid var(--btn-sec-border);
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--btn-sec-text);
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.related-tool-card:hover {
+    transform: translateY(-2px);
+    background: var(--btn-sec-hover-bg);
+    border-color: var(--primary);
+}
+
+.related-tool-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text-main);
+}
+
+.related-tool-title i {
+    color: var(--primary);
+}
+
+.related-tool-desc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
 /* App Promotion Banner & Slider */
 .app-promo-banner {
     background: #ffffff;
