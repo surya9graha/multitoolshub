@@ -1,13 +1,13 @@
+User-agent: Mediapartners-Google
+Allow: /
+
 User-agent: *
 Allow: /
-Allow: /assets/css/
-Allow: /assets/js/
-Allow: /assets/img/
-Allow: /tools/
-Allow: /blog/
-Allow: /games/
-
-User-agent: Googlebot
-Allow: /
+Disallow: /functions/
+Disallow: /scripts/
+Disallow: /public/
+Disallow: /multitool/
+Disallow: /.firebase/
+Disallow: /__pycache__/
 
 Sitemap: https://www.multitoolshub.co.in/sitemap.xml
